@@ -1,0 +1,84 @@
+# Anti-Slop: Rendimiento Web y Core Web Vitals
+
+> Especificación autoritativa para rendimiento web en tiempo de ejecución. Parte del Sistema Definitivo Anti-Slop.
+> Alinea la implementación técnica con los estándares Core Web Vitals de Google y los pipelines modernos de renderizado del navegador.
+
+---
+
+## 1. Los Tres Core Web Vitals (Estándar p75)
+
+Todos los Core Web Vitals se miden en el **percentil 75** de las visitas de usuarios reales (CrUX):
+
+| Métrica | Meta (Bueno) | Requiere Mejora | Pobre | Enfoque Operativo |
+| :--- | :--- | :--- | :--- | :--- |
+| **LCP** (Largest Contentful Paint) | **$\le$ 2.5s** | 2.5s – 4.0s | > 4.0s | Velocidad de carga percibida del elemento visual principal. |
+| **INP** (Interaction to Next Paint) | **$\le$ 200ms** | 200ms – 500ms | > 500ms | Capacidad de respuesta de la interfaz ante clics/pulsaciones. |
+| **CLS** (Cumulative Layout Shift) | **$\le$ 0.10** | 0.10 – 0.25 | > 0.25 | Estabilidad visual durante el ciclo de vida de la página. |
+
+> **Directiva R-40:** Jamás reportes puntuaciones sintéticas o no medidas de Web Vitals como verdades absolutas. Si no hay datos de campo en producción, indícalo explícitamente: "No medido en producción".
+
+---
+
+## 2. Directivas de Optimización de LCP
+
+1. **Imagen Principal (Hero) Descubrible (R-40):**
+   - El recurso visual principal debe existir en el marcado HTML inicial como una etiqueta `<img>` nativa, nunca inyectada dinámicamente con JavaScript ni escondida en `background-image` de CSS.
+   - Declara `fetchpriority="high"` y jamás uses carga perezosa (`loading="lazy"`):
+     ```html
+     <!-- ✅ Elemento LCP descubrible y priorizado -->
+     <img src="/assets/hero.webp" alt="Arquitectura del Sistema"
+          width="1200" height="630" fetchpriority="high">
+     ```
+2. **Eliminar Recursos que Bloquean el Renderizado:**
+   - Inserta el CSS crítico (< 14KB) en línea dentro de `<head>`.
+   - Difiere hojas de estilo y scripts no esenciales: `<script defer src="...">`.
+3. **Speculation Rules API para Navegación Instantánea:**
+   Prerenderiza páginas siguientes altamente predecibles dentro del mismo origen:
+   ```html
+   <script type="speculationrules">
+   {
+     "prerender": [{
+       "where": { "href_matches": "/docs/*" },
+       "eagerness": "moderate"
+     }]
+   }
+   </script>
+   ```
+   *Precaución: Condiciona analíticas y llamadas que muten estado en el cliente a `document.prerendering` para evitar dispararlas mientras la página se procesa en segundo plano.*
+
+---
+
+## 3. Directivas de Optimización de INP
+
+1. **Dividir Tareas Largas (> 50ms):**
+   Devuelve el control al hilo principal del navegador utilizando `scheduler.yield()` o `setTimeout`:
+   ```ts
+   async function processLargeDataset(items: Item[]) {
+     for (const item of items) {
+       transform(item);
+       if (scheduler?.yield) {
+         await scheduler.yield();
+       } else {
+         await new Promise((resolve) => setTimeout(resolve, 0));
+       }
+     }
+   }
+   ```
+2. **Evitar Re-renderizados Pesados en Respuestas a Entradas:**
+   Aplica debounce en campos de búsqueda y gestiona actualizaciones masivas de interfaz mediante `React.startTransition`, Signals de Angular o Web Workers.
+
+---
+
+## 4. Directivas de Estabilidad CLS
+
+1. **Dimensiones Intrínsecas en Medios:**
+   Cada `<img>`, `<video>` e `<iframe>` debe declarar atributos explícitos `width` y `height`, o la propiedad CSS `aspect-ratio` para reservar el espacio antes de la descarga de los activos:
+   ```css
+   img {
+     aspect-ratio: 16 / 9;
+     width: 100%;
+     height: auto;
+   }
+   ```
+2. **Espacio Reservado para Inyecciones Dinámicas:**
+   Declara contenedores con altura mínima (`min-height`) para alertas, banners o widgets asíncronos para evitar saltos bruscos en el contenido inferior.
