@@ -1,7 +1,8 @@
 # Anti-Slop: Especificación de Diseño UI, Visual y de Componentes
 
 > Especificación autoritativa para ingeniería de UI y diseño visual. Parte del Sistema Definitivo Anti-Slop.
-> Reemplaza todas las guías parciales previas. Somete cada decisión visual a la **Prueba del Propósito** y a la **Barra de Vitalidad**.
+> Reemplaza todas las guías parciales previas. Somete cada decisión visual a la **Prueba del Propósito**, a la **Barra de Vitalidad** y al estándar de **Quiet Chrome**.
+> Integra los principios y herramientas de artesano de [10-visual-craft-unslopping.md](10-visual-craft-unslopping.md).
 
 ---
 
@@ -11,6 +12,8 @@
 
 - **Sin dogmas estéticos:** No se imponen colores, tipografías, maquetaciones o estilos rígidos.
 - **Las técnicas son herramientas, no defectos:** Los degradados, el glassmorphism, las insignias, las cuadrículas bento y las sombras están permitidos cuando cumplen un propósito articulable. Lo que se rechaza categóricamente es la **técnica sin propósito**.
+- **Quiet Chrome y Concentración de Riqueza:** El slop dispersa saturación y efectos sobre el cromo (fondos, bordes, barras y botones). La artesanía mantiene el cromo en silencio (*Quiet Chrome*) y concentra la riqueza visual en uno o dos momentos de contenido (*Moments*). Consulta la especificación detallada en [10-visual-craft-unslopping.md](10-visual-craft-unslopping.md).
+- **El Pipeline de 9 Pasos Secuenciales:** Para refactorizar o construir pantallas sin retrabajos, ejecuta en orden: `Spacing` ➔ `Color` ➔ `Icons` ➔ `Copy` ➔ `Type` ➔ `Layout` ➔ `Details` ➔ `Visuals` ➔ `Motion`.
 - **La Pregunta de Oro (R-20):**
   > *"Si se intercambiaran el logotipo y el nombre del producto, ¿seguiría este diseño sintiéndose único y con carácter propio?"*
   Si la respuesta es no, el diseño es genérico: vuelve a empezar.
@@ -86,8 +89,13 @@ Incumplir cualquier regla de este grupo genera un FALLO inmediato sin importar l
 - **R-36 — Cero Afirmaciones Falsas:**
   - **PROHIBIDO:** Inventar insignias de cumplimiento normativo ("SOC 2 Tipo II", "ISO 27001", "Preparado para HIPAA") o métricas de velocidad ("300% más rápido") sin evidencia documental.
 - **R-37 — Dirección de Diseño y Protocolo de Conflicto:**
-  - El trabajo de UI requiere dirección de estilo (`DESIGN.md` o brief).
-  - Si no existe dirección y no es posible consultar, la entrega DEBE etiquetarse como *"borrador sin dirección"* y ceñirse a los selectores **ENERGY 1 / RHYTHM 1 / MOTION 1**.
+  - El trabajo de UI requiere dirección de estilo articulada mediante la **Fórmula de Dirección en 5 Líneas**:
+    1. *Product* (qué hace y para quién en 1 oración sobria).
+    2. *Character* (2-3 palabras concretas; prohíbe *clean, modern, sleek, minimal, premium*).
+    3. *World* (entorno físico: papel/tinta, instrumentos/noche, mapas, etc.).
+    4. *Moments* (1-2 puntos focales con riqueza visual real).
+    5. *Signature* (1 micro-detalle de identidad único).
+  - Si no existe dirección previa y no es posible consultar, la entrega DEBE etiquetarse como *"borrador sin dirección"* y ceñirse a los selectores **ENERGY 1 / RHYTHM 1 / MOTION 1**.
   - Si la guía de marca del cliente solicita un patrón considerado slop, no lo apliques ni lo descartes en silencio: cita la regla, señala el elemento y pregunta.
 - **R-38 — Contenido Real o Marcador Transparente:**
   - Todos los textos y componentes deben basarse en información real o ser marcadores honestos (`[REAL DATA]`, `Próximamente`).
@@ -106,18 +114,27 @@ Incumplir cualquier regla de este grupo genera un FALLO inmediato sin importar l
 ### Grupo 2: Purpose-Gate (Técnica Permitida, Justificación Escrita Obligatoria)
 La técnica está permitida, pero FALLA si se aplica por inercia o sin una justificación de una sola línea en las notas de entrega.
 
-- **R-01 — Degradados y Colores:** Los degradados azul-púrpura o azul-cian, orbes de neón y fondos con resplandor están prohibidos por defecto; permitidos cuando sirven a la identidad de marca o a la jerarquía visual con motivo escrito.
-- **R-04 — Iconos:** Iconos genéricos de destellos, estrellas, rayos, robots o sets uniformes de Lucide están prohibidos por defecto; permitidos cuando representan de forma específica el concepto del dominio.
-- **R-06 — Tipografía:** Encabezados en monospace y mayúsculas con espaciado exagerado están prohibidos por defecto; permitidos cuando el carácter de marca lo exige.
+- **R-01 — Degradados y Colores (Quiet Chrome):**
+  - Los degradados azul-púrpura o azul-cian, orbes de neón y fondos con resplandor están prohibidos por defecto.
+  - Aplica el estándar de **Quiet Chrome**: cromo neutro (rampas *Graphite*, *Warm* o *Ink* en [10-visual-craft-unslopping.md](10-visual-craft-unslopping.md)), bordes capilares al 6–10% de opacidad y acentos reservados para la acción principal o el dato clave.
+  - El color rico se reserva exclusivamente para los *Moments* del contenido (gráficos o renders del producto).
+- **R-04 — Iconos:** Iconos genéricos de destellos, estrellas, rayos, robots o sets uniformes de Lucide están prohibidos por defecto; permitidos cuando representan de forma específica el concepto del dominio. Se prohíben emojis en navegación y etiquetas de conteo.
+- **R-06 — Tipografía:** Encabezados en monospace y mayúsculas con espaciado exagerado están prohibidos por defecto; permitidos cuando el carácter de marca lo exige. Escala de 2 pesos principales (400 y 500) con `tabular-nums` en cifras.
 - **R-07 — Fondos:** Cuadrículas, planos técnicos o tramas de puntos están prohibidos por inercia; permitidos cuando refuerzan el motivo de identidad del producto.
 - **R-08 — Flechas en Botones:** Colocar flechas (`→` o `↗`) en cada botón como decoración está prohibido; permitido solo en acciones que indiquen avance real de flujo.
 - **R-09 — Insignias y Píldoras:** Insignias de IA ("Impulsado por IA", "Beta", "Nuevo" con borde delgado + brillo + punto) están prohibidas; permitidas cuando comunican estado real del sistema.
 - **R-10 — Glassmorphism:** Limitado a un **máximo de 1 a 2 elementos** (límite de dosis). Prohibido en barra de navegación, tarjetas, modales y barra lateral al mismo tiempo.
 - **R-12 — Elevación y Sombras:** Las sombras deben reflejar jerarquía de elevación, no hacer flotar la página entera en una nube blanda.
 - **R-13 — Acentos de Brillo (Glow):** Limitado a un máximo de 1 a 2 elementos focales. Prohibido en todos los bordes, botones y tarjetas a la vez.
-- **R-14 — Tarjetas de Características:** Cuadrículas idénticas copiadas y pegadas están prohibidas; el tamaño y diseño de las tarjetas debe reflejar la jerarquía del contenido (p. ej. característica estrella frente a secundarias).
-- **R-19 — Movimiento y Animaciones:** Apilar animaciones predeterminadas (Fade Up + Scale + Bounce) está prohibido; el movimiento debe facilitar la comprensión de UX y coincidir con el selector de MOTION.
-- **R-22 — Ilustraciones:** Ilustraciones genéricas tipo Undraw, Storyset o personajes 3D amorfos están prohibidas; usa capturas de pantalla reales o arte contextual a medida.
+- **R-14 — Tarjetas de Características y Métricas (Stat Cards & Charts):**
+  - Cuadrículas idénticas copiadas y pegadas están prohibidas; el tamaño y diseño de las tarjetas debe reflejar la jerarquía del contenido.
+  - **Stat Cards sin ruido:** Cifra principal grande, etiqueta y delta comparativo (`+12% vs mes anterior`). Prohibido colocar micro-sparklines o barras decorativas en cada tarjeta.
+  - **Jerarquía de Gráficos:** Un solo gráfico dominante en la pantalla ($\ge 2/3$ de ancho, 280–360px de alto). Si hay datos secundarios, deben presentarse en tablas o listas ranqueadas, nunca compitiendo con un segundo gráfico idéntico. Un solo color de acento para la serie principal; las demás en tonos neutros.
+- **R-19 — Movimiento y Animaciones:** Apilar animaciones predeterminadas (Fade Up + Scale + Bounce) está prohibido; el movimiento debe facilitar la comprensión de UX y coincidir con el selector de MOTION. Curva unificada: `cubic-bezier(0.22, 1, 0.36, 1)`.
+- **R-22 — Ilustraciones y Visuales de Producto:**
+  - Ilustraciones genéricas tipo Undraw, Storyset, orbes 3D o personajes amorfos están prohibidas.
+  - Usa capturas de pantalla reales o una vista previa funcional construida en código.
+  - Si se genera una escena mediante IA, sigue la **Receta de Prompts de 7 Partes** de [10-visual-craft-unslopping.md](10-visual-craft-unslopping.md), difumina los bordes con máscaras radiales CSS y aplica tratamientos de código (glifos ASCII, semitonos) cuando corresponda al dominio.
 
 ---
 
@@ -126,8 +143,11 @@ La técnica está permitida, pero FALLA si se aplica por inercia o sin una justi
 - **R-05 — Estructura Guiada por el Contenido:**
   - Prohibiciones por defecto: "Cómo funciona" en 3 pasos fijos, cuadrículas bento por defecto, terminal falsa como hero, tablas de precios fijas en 3 columnas y pies de página genéricos de 4 columnas.
   - La estructura de la página debe derivarse del viaje del usuario y la narrativa del producto.
-- **R-11 — Disciplina en Radios de Borde:**
-  - Define una escala coherente de radios en los tokens de diseño. Prohibido hacer todo con forma de píldora (`rounded-full` en botones, entradas, tarjetas e insignias).
+- **R-11 — Disciplina en Radios de Borde (Ley del Radio Anidado):**
+  - Define una escala coherente de radios en los tokens de diseño (controles 8–10px, tarjetas 12–16px, paneles 14–20px). Prohibido hacer todo con forma de píldora (`rounded-full` en botones, entradas, tarjetas e insignias).
+  - **Fórmula Matemática Obligatoria de Radio Anidado:**
+    $$\text{radius}_{\text{inner}} = \text{radius}_{\text{outer}} - \text{padding} \quad (\text{con un piso mínimo de } 4\text{px})$$
+    *Ejemplo:* Una tarjeta con `rounded-2xl` (16px) y `p-2` (8px) debe contener elementos internos con radio de exactamente 8px (`rounded-lg`), nunca píldoras ni esquinas en punta.
 - **R-15 — CTAs Específicos de la Acción:**
   - Prohibido: "Empezar", "Saber más", "Probar ahora", "Descubrir".
   - Requerido: Verbos contextuales ("Comenzar prueba gratis de 14 días", "Descargar CLI de migración", "Explorar documentación de API").
@@ -139,7 +159,7 @@ La técnica está permitida, pero FALLA si se aplica por inercia o sin una justi
 - **R-21 — Justificación del Tema:**
   - Selecciona modo claro u oscuro con base en la ergonomía del usuario y la marca. Si es neutro, implementa un alternador funcional.
 - **R-29 — Disciplina en la Paleta de Color:**
-  - Máximo de 2 a 3 colores principales + 1 color de acento.
+  - Máximo de 2 a 3 colores principales + 1 color de acento, construidos sobre una rampa neutra (*Graphite*, *Warm*, *Ink*).
 - **R-30 — Prohibición de Clonar Productos:**
   - Prohibido: Imitar la estética de Linear, Vercel, Stripe o Notion sin solicitud explícita del usuario.
 - **R-31 — Regla Clave (Cada Decisión Debe Tener una Razón Escrita):**
@@ -166,14 +186,15 @@ Cada interfaz debe declarar sus 3 selectores al inicio:
 | **MOTION** | Estados de hover y foco únicamente | Aparición con scroll, transiciones suaves | Transiciones coreografiadas, física interactiva | ¿Cuánto movimiento existe y cuál es su función de UX? |
 
 ### La Lectura de Diseño (Design Read)
-Antes de generar código de UI, declara la lectura en una línea:
-> `Lectura de diseño: <tipo de página> para <audiencia>, en estilo <lenguaje visual>, selectores ENERGY <1-3> / RHYTHM <1-3> / MOTION <1-3>.`
+Antes de generar código de UI, declara la lectura combinando los selectores con la Dirección de Producto:
+> `Lectura de diseño: <tipo de página> para <audiencia>, en estilo <lenguaje visual>, selectores ENERGY <1-3> / RHYTHM <1-3> / MOTION <1-3>.`  
+> `Dirección de producto: [World: <entorno>] / [Moments: <puntos focales>] / [Signature: <micro-detalle>].`
 
-### Palancas Visuales
+### Palancas Visuales de Artesanía
 - **Un Punto Focal por Pantalla:** Solo una prioridad visual dominante en cada vista; los demás elementos ceden protagonismo.
-- **Espacio en Blanco Estructural:** El espaciado se utiliza como elemento arquitectónico de ritmo, no como margen sobrante.
-- **Un Acento Deliberado:** Un solo gesto de acento intencional en momentos clave de decisión.
-- **Motivo de Identidad:** Una firma tipográfica o geométrica recurrente y única que da identidad propia al software.
+- **Espacio en Blanco Estructural:** El espaciado se utiliza como elemento arquitectónico de ritmo basado en la cuadrícula de 4px, no como margen sobrante.
+- **Un Acento Deliberado:** Un solo gesto de acento intencional en momentos clave de decisión o selección.
+- **Motivo de Identidad y Firma (*Signature*):** Una firma tipográfica, geométrica o de estado recurrente que da autenticidad técnica.
 
 ---
 
@@ -197,35 +218,38 @@ Antes de entregar cualquier trabajo de UI, el agente debe compilar y adjuntar el
 - R-28 (Preguntas Frecuentes): PASS - Preguntas específicas que responden a inquietudes reales del producto.
 - R-32 (Accesibilidad por Teclado): PASS - Navegación lógica con Tab, anillo de foco visible, Escape cierra modales.
 - R-33 (Sin Parcheo de Cadenas): PASS - Todos los estilos creados de forma nativa en código fuente.
-- R-34 (Completitud de Temas): PASS - Modos claro y oscuro auditados con cero regresiones de contraste.
+- R-34 (Completitud de Temas): PASS - Modos claro y oscuro auditados con cero regresiones de contraste sobre rampa neutra.
 - R-35 (Evidencia en Tiempo de Ejecución): PASS - Compilación limpia; consola sin errores; clics verificados:
   * Botón de Registro -> abre modal de autenticación
   * Menú móvil -> abre panel con trampa de foco activa
   * Enviar formulario -> muestra errores de validación en campos vacíos
 - R-36 (Veracidad de Afirmaciones): PASS - Sin certificaciones falsas ni métricas no comprobadas.
-- R-37 (Dirección Resuelta): PASS - Basado en DESIGN.md / brief; selectores fijados en ENERGY X / RHYTHM Y / MOTION Z.
+- R-37 (Dirección Resuelta): PASS - 5 Líneas articuladas (Product, Character, World, Moments, Signature); selectores ENERGY X / RHYTHM Y / MOTION Z.
 - R-38 (Contenido Real): PASS - Todo el texto representa datos reales del dominio o marcadores transparentes.
 - R-39 (Affordances): PASS - Cursor tipo puntero en capa base, etiquetas ARIA en iconos, soporte a prefers-reduced-motion.
 - R-40 (Rendimiento): PASS - Dimensiones intrínsecas en medios, hero con fetchpriority="high", cero scripts bloqueantes.
 
 #### Bloque 2: Purpose-Gate (Auditoría de Justificaciones)
-- R-01 (Paleta): PASS - Gradiente aplicado exclusivamente al contenedor principal para jerarquía focal.
-- R-04 (Iconos): PASS - Iconos contextuales que reflejan directamente operaciones del dominio.
-- R-06 (Tipografía): PASS - Fuente seleccionada para soportar lectura densa de datos de ingeniería.
+- R-01 (Paleta & Quiet Chrome): PASS - Cromo neutro en rampa Graphite/Warm/Ink; saturación concentrada exclusivamente en los Moments.
+- R-04 (Iconos): PASS - Iconos contextuales alineados de trazo 1.5px; cero emojis en navegación o etiquetas.
+- R-06 (Tipografía): PASS - Dos pesos principales (400/500); cifras con tabular-nums; sentence case estricto.
 - R-10 (Glassmorphism): PASS - Aplicado únicamente a la barra superior fija (1 elemento, dentro del límite de dosis).
 - R-13 (Glow / Brillo): PASS - Brillo de acento aplicado exclusivamente al indicador de estado activo.
-- R-14 (Jerarquía de Tarjetas): PASS - Disposición asimétrica que refleja métricas primarias frente a secundarias.
-- R-19 (Movimiento): PASS - Transiciones de 150ms ease-out que respetan prefers-reduced-motion.
+- R-14 (Jerarquía de Tarjetas & Gráficos): PASS - Stat cards solo con cifras y deltas comparativos; exactamente 1 gráfico dominante.
+- R-19 (Movimiento): PASS - Transiciones con curva cúbica única respetando prefers-reduced-motion.
 
-#### Bloque 3: Auditoría de Vitalidad
+#### Bloque 3: Auditoría de Vitalidad y Artesanía
+- Fórmula de Dirección en 5 Líneas Cumplida: SÍ
 - Selectores Declarados y Honrados: SÍ (ENERGY X / RHYTHM Y / MOTION Z)
-- Punto Focal Único por Pantalla: SÍ
-- Espacio en Blanco Estructural Aplicado: SÍ
-- Un Solo Acento Deliberado Ejecutado: SÍ
-- Motivo de Identidad Propio Presente: SÍ
+- Punto Focal Único por Pantalla (Moments): SÍ
+- Espacio en Blanco Estructural Aplicado (Grilla 4px): SÍ
+- Un Solo Acento Deliberado en Cromo: SÍ
+- Motivo de Identidad y Firma (Signature) Presente: SÍ
 
-#### Bloque 4: Artesanía y Cierres de Calidad
+#### Bloque 4: Cierres de Calidad y Geometría
 - Principios C-1 a C-5 Satisfechos: SÍ
+- Ley del Radio Anidado Cumplida (inner = outer - padding >= 4px): SÍ
+- Pipeline de 9 Pasos Ejecutado Secuencialmente: SÍ
 - R-05, R-11, R-15, R-16, R-20, R-21, R-29, R-30, R-31 Verificados: SÍ
 - Razones Clave Escritas Registradas: SÍ
 ```

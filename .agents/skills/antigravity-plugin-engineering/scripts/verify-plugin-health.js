@@ -103,6 +103,15 @@ async function main() {
 
       if (disabledCount > 0) {
         console.log(`   ⚠️ TOOLS BLOQUEADAS (${disabledCount}): ${spec.disabledTools.join(', ')}`);
+        const overflowTools = spec.disabledTools.filter(t => `mcp_${spec.serverName}_${t}`.length > 64);
+        if (overflowTools.length > 0) {
+          console.log(`   🚨 VIOLACIÓN LEY 6 DETECTADA: ${overflowTools.length} tool(s) superan 64 caracteres en su identificador eager (regex ^[a-zA-Z0-9_-]{1,64}$):`);
+          for (const t of overflowTools) {
+            const full = `mcp_${spec.serverName}_${t}`;
+            console.log(`      * "${t}" -> "${full}" (${full.length} chars > 64)`);
+          }
+          console.log(`      👉 REMEDIACIÓN: Acortar el pluginId o la clave del servidor para que len(pluginId) + len(serverKey) <= 24.`);
+        }
       } else {
         console.log(`   ✅ 100% de herramientas activas.`);
       }

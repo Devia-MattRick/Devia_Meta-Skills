@@ -1,0 +1,1674 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeviaCRM — Socials Chats Rediseño Canónico Anti-Slop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       RESET Y VARIABLES CANÓNICAS (Quiet Graphite Ramp para Socials Chats)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Superficies del Sistema */
+      --bg-desktop:       #07080a;
+      --bg-canvas:        #0d0e13;
+      --bg-header:        #101117;
+      --bg-card:          #14151e;
+      --bg-card-hover:    #181925;
+      --bg-raised:        #1d1f2c;
+      --bg-active:        #212332;
+      --bg-input:         #13141c;
+      --bg-bubble-in:     #161722;
+      --bg-bubble-out:    #1f2231;
+      --bg-keycap:        #222432;
+
+      /* Bordes y Resaltes Capilares */
+      --border-hairline:  rgba(255, 255, 255, 0.08);
+      --border-subtle:    rgba(255, 255, 255, 0.04);
+      --border-raised:    rgba(255, 255, 255, 0.12);
+      --highlight-top:    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+      /* Tipografía y Roles de Color */
+      --text-primary:     #f0f0f3;
+      --text-secondary:   #9a9ba6;
+      --text-muted:       #666773;
+
+      /* Colores Instrumentales de Contenido (No de Cromo) */
+      --color-whatsapp:   #34d399; /* Esmeralda suave */
+      --color-instagram:  #f472b6; /* Rosa / Coral sutil */
+      --color-ai:         #38bdf8; /* Cian instrumental */
+      --color-amber:      #f5c451; /* Ámbar de advertencia de ventana */
+      --color-deal:       #f5c451; /* Finanzas / Tratos */
+
+      /* Radios Anidados Matemáticos */
+      --radius-frame:    16px;
+      --radius-card:     12px;
+      --radius-row:       8px;
+      --radius-badge:     5px;
+      --radius-keycap:    4px;
+
+      /* Curva de Aceleración Cinemática Unificada */
+      --ease-craft: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      background-color: var(--bg-desktop);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Regla Estricta: Cifras Tabulares para Alineación */
+    .tabular-num {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+
+    .font-mono {
+      font-family: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+    }
+
+    /* ==========================================================================
+       MARCO PRINCIPAL DEL MÓDULO SOCIALS (1400px x 900px)
+       ========================================================================== */
+    .socials-app-frame {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 1400px;
+      height: 92vh;
+      min-height: 860px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-frame);
+      overflow: hidden;
+      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.8);
+    }
+
+    /* ==========================================================================
+       CABECERA DEL MÓDULO — QUIET CHROME (SIN ARCOÍRIS)
+       ========================================================================== */
+    .socials-top-header {
+      height: 56px;
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .header-left-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Selector Discreto de Canal Oficial Meta */
+    .channel-selector-button {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-row);
+      height: 36px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 140ms var(--ease-craft), background-color 140ms var(--ease-craft);
+    }
+    .channel-selector-button:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      background-color: var(--bg-card-hover);
+    }
+
+    .channel-icon-pill {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--color-whatsapp);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .channel-text-meta {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    .channel-title-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+    .channel-sub-status {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* Pestañas de Navegación del Módulo (Quiet Tabs) */
+    .socials-nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 8px;
+    }
+
+    .module-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-row);
+      height: 32px;
+      padding: 0 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 140ms var(--ease-craft);
+    }
+    .module-tab-btn:hover {
+      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    /* Tab Activa con Resalte Superior */
+    .module-tab-btn.active {
+      background-color: var(--bg-raised);
+      border-color: var(--border-raised);
+      box-shadow: var(--highlight-top);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .tab-badge-pill {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .header-right-telemetry {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+    }
+
+    .telemetry-node {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+    }
+    .status-pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--color-whatsapp);
+      box-shadow: 0 0 6px rgba(52, 211, 153, 0.5);
+    }
+
+    /* ==========================================================================
+       CONTENEDOR DE 3 COLUMNAS DEL CHAT
+       ========================================================================== */
+    .socials-three-columns {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 310px 1fr 310px;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+    }
+
+    /* ==========================================================================
+       COLUMNA 1: LISTA DE CONVERSACIONES (310px)
+       ========================================================================== */
+    .conversations-sidebar-col {
+      background-color: var(--bg-canvas);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .col-header-bar {
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .col-title-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .count-tag-quiet {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .col-actions-cluster {
+      display: flex;
+      gap: 4px;
+    }
+
+    .icon-ghost-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 140ms var(--ease-craft);
+    }
+    .icon-ghost-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-hairline);
+    }
+
+    /* Buscador Rápido de Conversaciones */
+    .search-filter-box {
+      padding: 12px 14px 8px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .chat-search-input-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-row);
+      height: 32px;
+      padding: 0 10px;
+      gap: 8px;
+    }
+    .chat-search-input {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 12px;
+      width: 100%;
+      outline: none;
+      font-family: inherit;
+    }
+    .chat-search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Píldoras de Filtro Rápido (Sin Emojis Saturados) */
+    .filter-pills-row {
+      display: flex;
+      gap: 5px;
+    }
+    .pill-filter-item {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 140ms var(--ease-craft);
+    }
+    .pill-filter-item:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .pill-filter-item.active {
+      background: var(--bg-raised);
+      border-color: var(--border-hairline);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Lista Scrolleable de Conversaciones */
+    .conversations-cards-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .conversations-cards-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .conversations-cards-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+    }
+
+    /* Tarjeta Individual de Conversación */
+    .chat-card-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-card);
+      border: 1px solid transparent;
+      background: transparent;
+      display: flex;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 140ms var(--ease-craft);
+      text-decoration: none;
+    }
+    .chat-card-item:hover {
+      background-color: var(--bg-card-hover);
+    }
+
+    /* Estado Activo con Superficie Elevada y Resalte Superior */
+    .chat-card-item.active {
+      background-color: var(--bg-active);
+      border-color: var(--border-raised);
+      box-shadow: var(--highlight-top);
+    }
+
+    .card-avatar-wrapper {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+    .card-avatar-circle {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2b2e3e 0%, #161722 100%);
+      border: 1px solid var(--border-raised);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .card-online-dot {
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--color-whatsapp);
+      border: 2px solid var(--bg-canvas);
+    }
+
+    .card-content-block {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-contact-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-timestamp-text {
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .card-message-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-preview-text {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+
+    .unread-bubble-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      background: var(--color-whatsapp);
+      color: #080a0e;
+      border-radius: 10px;
+      padding: 0 6px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-tags-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+    .channel-micro-tag {
+      font-size: 9px;
+      font-weight: 600;
+      padding: 1px 4px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .channel-micro-tag.wa {
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--color-whatsapp);
+      border: 1px solid rgba(52, 211, 153, 0.2);
+    }
+    .channel-micro-tag.ig {
+      background: rgba(244, 114, 182, 0.1);
+      color: var(--color-instagram);
+      border: 1px solid rgba(244, 114, 182, 0.2);
+    }
+
+    .lead-status-micro-tag {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    /* ==========================================================================
+       COLUMNA 2: VENTANA DE CHAT ACTIVO (MAIN VIEWPORT)
+       ========================================================================== */
+    .active-chat-window-col {
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Header del Chat Activo */
+    .chat-active-header {
+      height: 56px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-header);
+      flex-shrink: 0;
+    }
+
+    .active-contact-profile-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .active-avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #373a4c 0%, #1c1d29 100%);
+      border: 1px solid var(--border-raised);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .active-name-phone-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .active-contact-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .active-contact-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .meta-verified-check-icon {
+      width: 13px;
+      height: 13px;
+      fill: var(--color-whatsapp);
+    }
+    .active-contact-phone {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .chat-header-actions-deck {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Selector de Agente Autónomo IA */
+    .agent-selector-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-row);
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 140ms var(--ease-craft);
+    }
+    .agent-selector-pill:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      color: var(--text-primary);
+    }
+    .agent-ai-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--color-ai);
+    }
+
+    /* ==========================================================================
+       VITALITY SELECTOR / MOMENTO FÍSICO: CONSOLA DE VENTANA OFICIAL META 24H
+       ========================================================================== */
+    .meta-session-guard-banner {
+      background: rgba(245, 196, 81, 0.05);
+      border-bottom: 1px solid rgba(245, 196, 81, 0.15);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .guard-message-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .guard-icon-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: rgba(245, 196, 81, 0.12);
+      border: 1px solid rgba(245, 196, 81, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-amber);
+      flex-shrink: 0;
+    }
+
+    .guard-text-content {
+      display: flex;
+      flex-direction: column;
+    }
+    .guard-title-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: #f7d274;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .guard-desc-text {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .guard-hsm-button {
+      background: #25231c;
+      border: 1px solid rgba(245, 196, 81, 0.3);
+      box-shadow: var(--highlight-top);
+      border-radius: var(--radius-row);
+      padding: 6px 14px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #f7d274;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-craft);
+      white-space: nowrap;
+    }
+    .guard-hsm-button:hover {
+      background: #312e24;
+    }
+
+    /* ==========================================================================
+       FLUJO DE MENSAJES (STREAM)
+       ========================================================================== */
+    .chat-messages-stream {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .chat-messages-stream::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-messages-stream::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+    }
+
+    /* Divisor de Fecha Temporal */
+    .stream-date-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0;
+    }
+    .date-label-pill {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 10px;
+      border-radius: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Filas y Burbujas de Mensaje */
+    .message-bubble-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 68%;
+    }
+
+    .message-bubble-row.inbound {
+      align-self: flex-start;
+    }
+    .message-bubble-row.outbound {
+      align-self: flex-end;
+    }
+
+    .bubble-container {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-primary);
+      position: relative;
+    }
+
+    .message-bubble-row.inbound .bubble-container {
+      background-color: var(--bg-bubble-in);
+      border: 1px solid var(--border-hairline);
+      border-bottom-left-radius: 3px;
+    }
+
+    .message-bubble-row.outbound .bubble-container {
+      background-color: var(--bg-bubble-out);
+      border: 1px solid var(--border-raised);
+      border-bottom-right-radius: 3px;
+      box-shadow: var(--highlight-top);
+    }
+
+    /* Tarjeta de Plantilla HSM Aprobada */
+    .hsm-template-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .hsm-template-header {
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-amber);
+      background: rgba(245, 196, 81, 0.06);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hsm-template-body {
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+    .hsm-buttons-row {
+      display: flex;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .hsm-action-btn {
+      flex: 1;
+      padding: 8px 10px;
+      background: transparent;
+      border: none;
+      color: var(--color-ai);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 140ms var(--ease-craft);
+    }
+    .hsm-action-btn:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .hsm-action-btn + .hsm-action-btn {
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .bubble-meta-footer {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      justify-content: flex-end;
+      margin-top: 4px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+    .double-check-icon {
+      width: 13px;
+      height: 13px;
+      color: var(--color-whatsapp);
+    }
+
+    /* ==========================================================================
+       COMPOSITOR DE ENTRADA (CHAT INPUT AREA)
+       ========================================================================== */
+    .chat-composer-bar {
+      padding: 12px 20px;
+      background: var(--bg-header);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .composer-suggestions-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .suggestion-chip {
+      font-size: 11px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 2px 9px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 140ms var(--ease-craft);
+    }
+    .suggestion-chip:hover {
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.2);
+      background: var(--bg-card-hover);
+    }
+
+    .composer-input-row {
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-row);
+      padding: 0 10px;
+      height: 42px;
+      gap: 8px;
+      transition: border-color 140ms var(--ease-craft);
+    }
+    .composer-input-row:focus-within {
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .composer-textarea {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+      font-family: inherit;
+    }
+    .composer-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .composer-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .send-submit-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--bg-raised);
+      border: 1px solid var(--border-raised);
+      box-shadow: var(--highlight-top);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 140ms var(--ease-craft);
+    }
+    .send-submit-btn:hover {
+      background: #2a2c3d;
+    }
+
+    /* ==========================================================================
+       COLUMNA 3: FICHA DE DETALLES DEL CONTACTO (310px)
+       ========================================================================== */
+    .contact-details-sidebar-col {
+      background-color: var(--bg-canvas);
+      border-left: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .contact-details-sidebar-col::-webkit-scrollbar {
+      width: 4px;
+    }
+    .contact-details-sidebar-col::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+    }
+
+    .details-top-header {
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+    .details-title-heading {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .profile-hero-section {
+      padding: 18px 16px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .profile-large-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #373a4c 0%, #191a25 100%);
+      border: 1px solid var(--border-raised);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .profile-contact-fullname {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+    .profile-contact-role {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .profile-phone-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Pestañas de la Ficha: Datos vs Timeline */
+    .details-tab-nav {
+      display: flex;
+      padding: 8px 16px 0 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .details-tab-item {
+      flex: 1;
+      text-align: center;
+      padding: 8px 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: all 140ms var(--ease-craft);
+    }
+    .details-tab-item:hover {
+      color: var(--text-secondary);
+    }
+    .details-tab-item.active {
+      color: var(--text-primary);
+      border-bottom-color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Secciones de Datos del Contacto */
+    .details-body-scroll {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .form-field-label {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .select-status-input {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-row);
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    /* Momento de Datos: Lead Score Radial Limpio */
+    .lead-score-stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .score-meta-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .score-title-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .score-big-val {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .score-qual-ref {
+      font-size: 10px;
+      color: var(--color-whatsapp);
+    }
+
+    /* Caja de Identificadores Oficiales de Meta */
+    .meta-identifiers-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11px;
+    }
+    .meta-id-row {
+      display: flex;
+      justify-content: space-between;
+    }
+    .id-key-text {
+      color: var(--text-muted);
+    }
+    .id-val-text {
+      color: var(--text-primary);
+      font-family: "JetBrains Mono", monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       MARCO PRINCIPAL DEL MÓDULO SOCIALS CHATS
+       ========================================================================== -->
+  <div class="socials-app-frame">
+
+    <!-- ========================================================================
+         CABECERA DEL MÓDULO — QUIET CHROME (SIN EFECTOS ARCOÍRIS)
+         ======================================================================== -->
+    <header class="socials-top-header">
+
+      <div class="header-left-group">
+        <!-- Selector Discreto de Canal Oficial Meta -->
+        <button class="channel-selector-button" aria-label="Cambiar canal de mensajería" title="Cambiar canal">
+          <div class="channel-icon-pill">W</div>
+          <div class="channel-text-meta">
+            <span class="channel-title-text">WhatsApp Business</span>
+            <span class="channel-sub-status tabular-num">+54 9 11 6907-3777</span>
+          </div>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+
+        <!-- Pestañas de Navegación del Módulo (Monocromo Silencioso) -->
+        <nav class="socials-nav-tabs" aria-label="Herramientas del módulo Socials">
+          <button class="module-tab-btn active">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>Chats</span>
+            <span class="tab-badge-pill tabular-num">28</span>
+          </button>
+          <button class="module-tab-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+            </svg>
+            <span>Agenda</span>
+          </button>
+          <button class="module-tab-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span>Citas</span>
+          </button>
+          <button class="module-tab-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+            <span>Plantillas HSM</span>
+          </button>
+          <button class="module-tab-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"/>
+              <rect x="14" y="3" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+            </svg>
+            <span>Flujos</span>
+          </button>
+          <button class="module-tab-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+            </svg>
+            <span>Catálogo</span>
+          </button>
+          <button class="module-tab-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10"/>
+              <line x1="12" y1="20" x2="12" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+            <span>Analítica</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="header-right-telemetry">
+        <div class="telemetry-node">
+          <span class="status-pulse-dot"></span>
+          <span>Meta Cloud API v26 · 38ms</span>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- ========================================================================
+         CONTENEDOR DE 3 COLUMNAS DEL CHAT
+         ======================================================================== -->
+    <div class="socials-three-columns">
+
+      <!-- ======================================================================
+           COLUMNA 1: LISTA DE CONVERSACIONES (310px)
+           ====================================================================== -->
+      <aside class="conversations-sidebar-col" aria-label="Bandeja de conversaciones">
+
+        <!-- Barra de Título de la Columna -->
+        <div class="col-header-bar">
+          <div class="col-title-badge">
+            <span>Conversaciones</span>
+            <span class="count-tag-quiet tabular-num">48</span>
+          </div>
+
+          <div class="col-actions-cluster">
+            <button class="icon-ghost-btn" aria-label="Filtrar" title="Filtrar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+              </svg>
+            </button>
+            <button class="icon-ghost-btn" aria-label="Nueva conversación" title="Nueva conversación">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Buscador y Filtros -->
+        <div class="search-filter-box">
+          <div class="chat-search-input-wrap">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#666773" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" class="chat-search-input" placeholder="Buscar contactos..." aria-label="Buscar contactos" />
+          </div>
+
+          <div class="filter-pills-row">
+            <button class="pill-filter-item active">Abiertas (14)</button>
+            <button class="pill-filter-item">Sin Asignar (8)</button>
+            <button class="pill-filter-item">Pospuestas (3)</button>
+          </div>
+        </div>
+
+        <!-- Lista Scrolleable de Conversaciones -->
+        <div class="conversations-cards-scroll">
+
+          <!-- Conversación 1: ACTIVA (Matias Riscossa) -->
+          <div class="chat-card-item active">
+            <div class="card-avatar-wrapper">
+              <div class="card-avatar-circle">MR</div>
+              <div class="card-online-dot"></div>
+            </div>
+            <div class="card-content-block">
+              <div class="card-title-row">
+                <span class="card-contact-name">Matias Riscossa</span>
+                <span class="card-timestamp-text font-mono tabular-num">11:11 PM</span>
+              </div>
+              <div class="card-message-row">
+                <span class="card-preview-text">Quedo a la espera del enlace de Meet.</span>
+                <span class="unread-bubble-badge tabular-num">9</span>
+              </div>
+              <div class="card-tags-row">
+                <span class="channel-micro-tag wa">WA</span>
+                <span class="lead-status-micro-tag">Lead Calificado</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conversación 2: Dra. Elena Ramos (Instagram) -->
+          <div class="chat-card-item">
+            <div class="card-avatar-wrapper">
+              <div class="card-avatar-circle">ER</div>
+            </div>
+            <div class="card-content-block">
+              <div class="card-title-row">
+                <span class="card-contact-name">Dra. Elena Ramos</span>
+                <span class="card-timestamp-text font-mono tabular-num">10:45 PM</span>
+              </div>
+              <div class="card-message-row">
+                <span class="card-preview-text">¿Qué costo tiene la licencia multi-agente?</span>
+                <span class="unread-bubble-badge tabular-num">2</span>
+              </div>
+              <div class="card-tags-row">
+                <span class="channel-micro-tag ig">IG</span>
+                <span class="lead-status-micro-tag">Diagnóstico</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conversación 3: Carlos Benítez (Logística Sur) -->
+          <div class="chat-card-item">
+            <div class="card-avatar-wrapper">
+              <div class="card-avatar-circle">CB</div>
+            </div>
+            <div class="card-content-block">
+              <div class="card-title-row">
+                <span class="card-contact-name">Carlos Benítez</span>
+                <span class="card-timestamp-text font-mono tabular-num">09:30 PM</span>
+              </div>
+              <div class="card-message-row">
+                <span class="card-preview-text">Ya enviamos la documentación requerida.</span>
+              </div>
+              <div class="card-tags-row">
+                <span class="channel-micro-tag wa">WA</span>
+                <span class="lead-status-micro-tag">Legal</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conversación 4: Martín Morales (FinTech AR) -->
+          <div class="chat-card-item">
+            <div class="card-avatar-wrapper">
+              <div class="card-avatar-circle">MM</div>
+            </div>
+            <div class="card-content-block">
+              <div class="card-title-row">
+                <span class="card-contact-name">Martín Morales</span>
+                <span class="card-timestamp-text font-mono tabular-num">Ayer</span>
+              </div>
+              <div class="card-message-row">
+                <span class="card-preview-text">Confirmamos la demo para el jueves.</span>
+              </div>
+              <div class="card-tags-row">
+                <span class="channel-micro-tag wa">WA</span>
+                <span class="lead-status-micro-tag">Demo Agendada</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conversación 5: Sofía Valenzuela (Retail Hub) -->
+          <div class="chat-card-item">
+            <div class="card-avatar-wrapper">
+              <div class="card-avatar-circle">SV</div>
+            </div>
+            <div class="card-content-block">
+              <div class="card-title-row">
+                <span class="card-contact-name">Sofía Valenzuela</span>
+                <span class="card-timestamp-text font-mono tabular-num">28 Oct</span>
+              </div>
+              <div class="card-message-row">
+                <span class="card-preview-text">Gracias por resolver la consulta tan rápido.</span>
+              </div>
+              <div class="card-tags-row">
+                <span class="channel-micro-tag wa">WA</span>
+                <span class="lead-status-micro-tag">Cerrado</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </aside>
+
+      <!-- ======================================================================
+           COLUMNA 2: VENTANA DE CHAT ACTIVO (MAIN VIEWPORT)
+           ====================================================================== -->
+      <main class="active-chat-window-col">
+
+        <!-- Encabezado del Chat Activo -->
+        <div class="chat-active-header">
+          <div class="active-contact-profile-meta">
+            <div class="active-avatar-circle">MR</div>
+            <div class="active-name-phone-group">
+              <div class="active-contact-name-row">
+                <span class="active-contact-name">Matias Riscossa</span>
+                <svg class="meta-verified-check-icon" viewBox="0 0 24 24" title="Meta Verified Contact">
+                  <path d="M12 2L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-3zm-2 16l-4-4 1.41-1.41L10 15.17l6.59-6.59L18 10l-8 8z"/>
+                </svg>
+              </div>
+              <span class="active-contact-phone font-mono tabular-num">+54 9 11 6907-3777 · Devia Agency</span>
+            </div>
+          </div>
+
+          <div class="chat-header-actions-deck">
+            <!-- Selector de Agente Autónomo -->
+            <div class="agent-selector-pill" title="Agente IA Despachador">
+              <span class="agent-ai-dot"></span>
+              <span>Agente Comercial IA</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
+
+            <!-- Botón de Búsqueda -->
+            <button class="icon-ghost-btn" aria-label="Buscar en el chat" title="Buscar en mensajes">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </button>
+
+            <!-- Botón de Opciones -->
+            <button class="icon-ghost-btn" aria-label="Más opciones" title="Opciones">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="1"/>
+                <circle cx="12" cy="5" r="1"/>
+                <circle cx="12" cy="19" r="1"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ====================================================================
+             VITALITY SELECTOR / MOMENTO FÍSICO: CONSOLA DE SESIÓN OFICIAL META 24H
+             ==================================================================== -->
+        <section class="meta-session-guard-banner" aria-label="Estado de la ventana de sesión Meta">
+          <div class="guard-message-group">
+            <div class="guard-icon-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="guard-text-content">
+              <div class="guard-title-text">
+                <span>Ventana de 24h Expirada</span>
+                <span style="font-size: 10px; color: var(--text-muted); font-family: 'JetBrains Mono';">(Última respuesta hace 26h)</span>
+              </div>
+              <span class="guard-desc-text">Para reanudar la comunicación según políticas de Meta Cloud API, envía una plantilla HSM aprobada.</span>
+            </div>
+          </div>
+
+          <button class="guard-hsm-button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+            <span>Enviar Plantilla HSM</span>
+          </button>
+        </section>
+
+        <!-- Stream de Mensajes -->
+        <div class="chat-messages-stream">
+
+          <div class="stream-date-divider">
+            <span class="date-label-pill">Hoy, 2 de Noviembre 2026</span>
+          </div>
+
+          <!-- Mensaje Inbound (Matias) -->
+          <div class="message-bubble-row inbound">
+            <div class="bubble-container">
+              Hola equipo Devia, estuvimos revisando la propuesta de DeviaCRM y queremos avanzar con la integración de WhatsApp Cloud API para nuestras 4 líneas operativas.
+            </div>
+            <div class="bubble-meta-footer font-mono tabular-num">
+              <span>02:09 AM</span>
+            </div>
+          </div>
+
+          <!-- Mensaje Outbound (DeviaCRM AI Agent) -->
+          <div class="message-bubble-row outbound">
+            <div class="bubble-container">
+              ¡Excelente Matías! Hemos preparado el entorno de pruebas con las credenciales WABA ya validadas. ¿Prefieres una llamada de diagnóstico técnico de 15 minutos hoy a las 11:00 AM o a las 3:00 PM?
+            </div>
+            <div class="bubble-meta-footer font-mono tabular-num">
+              <span>07:28 AM</span>
+              <svg class="double-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"/>
+                <polyline points="24 10 13 21 11 19"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Mensaje Inbound (Matias) -->
+          <div class="message-bubble-row inbound">
+            <div class="bubble-container">
+              A las 3:00 PM nos queda perfecto. Quedo a la espera del enlace.
+            </div>
+            <div class="bubble-meta-footer font-mono tabular-num">
+              <span>11:10 PM</span>
+            </div>
+          </div>
+
+          <!-- Plantilla HSM Oficial de Reactivación (Outbound) -->
+          <div class="message-bubble-row outbound" style="max-width: 78%;">
+            <div class="hsm-template-card">
+              <div class="hsm-template-header">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                </svg>
+                <span>Plantilla HSM Aprobada: confirmacion_reunion_v2</span>
+              </div>
+              <div class="hsm-template-body">
+                Hola Matías, confirmamos tu sesión técnica para hoy a las 3:00 PM. Tu enlace directo a Google Meet es: <strong>meet.google.com/dva-crm-sync</strong>.
+              </div>
+              <div class="hsm-buttons-row">
+                <button class="hsm-action-btn">Confirmar Asistencia</button>
+                <button class="hsm-action-btn">Reprogramar Cita</button>
+              </div>
+            </div>
+            <div class="bubble-meta-footer font-mono tabular-num">
+              <span>11:11 PM</span>
+              <svg class="double-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"/>
+                <polyline points="24 10 13 21 11 19"/>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Compositor de Entrada -->
+        <footer class="chat-composer-bar">
+          <!-- Sugerencias de Respuesta Rápida -->
+          <div class="composer-suggestions-row">
+            <span style="font-size: 10.5px; color: var(--text-muted);">Sugerencias IA:</span>
+            <button class="suggestion-chip">"Enlace enviado"</button>
+            <button class="suggestion-chip">"¿Necesitas invitar a otro miembro?"</button>
+            <button class="suggestion-chip">"Compartir ficha técnica"</button>
+          </div>
+
+          <!-- Input con Atajos -->
+          <div class="composer-input-row">
+            <button class="icon-ghost-btn" aria-label="Adjuntar archivo" title="Adjuntar documento">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+              </svg>
+            </button>
+
+            <button class="icon-ghost-btn" aria-label="Plantillas HSM" title="Catálogo de Plantillas HSM">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </button>
+
+            <input type="text" class="composer-textarea" placeholder="Escribe un mensaje o presiona '/' para atajos..." aria-label="Mensaje" />
+
+            <div class="composer-actions-right">
+              <button class="icon-ghost-btn" aria-label="Grabar nota de voz" title="Nota de voz">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" y1="19" x2="12" y2="23"/>
+                  <line x1="8" y1="23" x2="16" y2="23"/>
+                </svg>
+              </button>
+
+              <button class="send-submit-btn" aria-label="Enviar mensaje" title="Enviar (⌘+Enter)">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </footer>
+
+      </main>
+
+      <!-- ======================================================================
+           COLUMNA 3: FICHA DE DETALLES DEL CONTACTO (310px)
+           ====================================================================== -->
+      <aside class="contact-details-sidebar-col" aria-label="Ficha de detalles del contacto">
+
+        <div class="details-top-header">
+          <span class="details-title-heading">Ficha del Contacto</span>
+          <button class="icon-ghost-btn" aria-label="Colapsar panel" title="Colapsar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Perfil Principal -->
+        <div class="profile-hero-section">
+          <div class="profile-large-avatar">MR</div>
+          <h2 class="profile-contact-fullname">Matias Riscossa</h2>
+          <span class="profile-contact-role">Devia Agency · CEO</span>
+          <div class="profile-phone-pill font-mono tabular-num">
+            <span>+54 9 11 6907-3777</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="cursor: pointer;" title="Copiar">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Pestañas de la Ficha -->
+        <div class="details-tab-nav">
+          <button class="details-tab-item active">Detalles del Lead</button>
+          <button class="details-tab-item">Historial & Notas</button>
+        </div>
+
+        <!-- Cuerpo de Información -->
+        <div class="details-body-scroll">
+
+          <!-- Estado del Lead -->
+          <div class="form-group-field">
+            <span class="form-field-label">Estado del Lead</span>
+            <div class="select-status-input">
+              <span style="display: flex; align-items: center; gap: 6px;">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--color-whatsapp);"></span>
+                <span>Calificado (Design Partner)</span>
+              </span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Prioridad -->
+          <div class="form-group-field">
+            <span class="form-field-label">Nivel de Prioridad</span>
+            <div class="select-status-input">
+              <span style="display: flex; align-items: center; gap: 6px;">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--color-amber);"></span>
+                <span>P1 · Alta Relevancia</span>
+              </span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Momento de Datos: Lead Score Sobrio -->
+          <div class="lead-score-stat-card">
+            <div class="score-meta-text">
+              <span class="score-title-label">Lead Score SPICED</span>
+              <span class="score-big-val font-mono tabular-num">85<span style="font-size: 13px; color: var(--text-muted);">/100</span></span>
+              <span class="score-qual-ref">ICP Enterprise Validado</span>
+            </div>
+            <!-- Anillo SVG Matemático sin Glare -->
+            <svg width="44" height="44" viewBox="0 0 44 44">
+              <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255, 255, 255, 0.08)" stroke-width="3"/>
+              <circle cx="22" cy="22" r="18" fill="none" stroke="var(--color-whatsapp)" stroke-width="3"
+                      stroke-dasharray="113" stroke-dashoffset="17" stroke-linecap="round" transform="rotate(-90 22 22)"/>
+            </svg>
+          </div>
+
+          <!-- Identificadores Oficiales de Meta -->
+          <div class="meta-identifiers-box">
+            <div style="font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Identificadores Meta Graph</div>
+            <div class="meta-id-row">
+              <span class="id-key-text">BSUID:</span>
+              <span class="id-val-text">bsuid_9471254_ar</span>
+            </div>
+            <div class="meta-id-row">
+              <span class="id-key-text">WABA ID:</span>
+              <span class="id-val-text">WABA-9471254</span>
+            </div>
+            <div class="meta-id-row">
+              <span class="id-key-text">Opt-In Consent:</span>
+              <span class="id-val-text" style="color: var(--color-whatsapp);">Verificado (2026)</span>
+            </div>
+          </div>
+
+          <!-- Trato Vinculado en CRM -->
+          <div class="form-group-field">
+            <span class="form-field-label">Trato Asociado en Pipeline</span>
+            <div style="background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: var(--radius-card); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px;">
+              <span style="font-size: 12px; font-weight: 600; color: var(--text-primary);">Implementación SwaS Enterprise</span>
+              <span style="font-size: 11px; color: var(--color-deal); font-family: 'JetBrains Mono';" class="tabular-num">$24,500 USD · En Cierre</span>
+            </div>
+          </div>
+
+        </div>
+
+      </aside>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

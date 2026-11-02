@@ -1,6 +1,6 @@
 ---
 name: anti-slop
-description: Sistema Definitivo de Ingeniería Anti-Slop para Desarrolladores FullStack y Agentes de Código de IA. Fusiona, unifica y reemplaza todos los repositorios anti-slop previos. Elimina patrones genéricos de IA en diseño de UI/Visual (40 reglas, Estándar de Artesanía C-1..C-5, Selectores de Vitalidad, Puerta de Entrega), código y arquitectura TypeScript/JavaScript (18 reglas AST de Oxlint, no-widening, no-module-mocking, no reductores cuadráticos, reglas Effect, comentarios de seguridad), redacción y copywriting (Prueba del Horóscopo, más de 50 patrones léxicos y estructurales, puntuación cuantificable de slop, actualización con Wikipedia), higiene de comentarios de código, accesibilidad WCAG 2.2, diseño adaptable y rendimiento Web Vitals.
+description: Sistema Definitivo de Ingeniería Anti-Slop para Desarrolladores FullStack y Agentes de Código de IA. Fusiona, unifica y reemplaza todos los repositorios anti-slop previos. Elimina patrones genéricos de IA en diseño de UI/Visual (40 reglas, Estándar de Artesanía C-1..C-5, Fórmula de Dirección en 5 Líneas, Pipeline de Rediseño en 9 Pasos, Quiet Chrome, Ley del Radio Anidado, Selectores de Vitalidad, Puerta de Entrega), código y arquitectura TypeScript/JavaScript (18 reglas AST de Oxlint, no-widening, no-module-mocking, no reductores cuadráticos, reglas Effect, comentarios de seguridad), redacción y copywriting (Prueba del Horóscopo, más de 50 patrones léxicos y estructurales, puntuación cuantificable de slop, actualización con Wikipedia), higiene de comentarios de código, accesibilidad WCAG 2.2, diseño adaptable, rendimiento Web Vitals y herramientas Playwright (snapshot y story video).
 user-invocable: true
 allowed-tools: Read Write Edit Glob Grep Bash
 ---
@@ -19,9 +19,10 @@ Los asistentes de programación basados en IA recurren habitualmente a patrones 
 `anti-slop` establece un estándar riguroso de ingeniería:
 1. **"No ser slop" es el suelo, no la meta:** Eliminar el contenido genérico deja un vacío; el diseño intencional, la evidencia específica y la voz humana deben añadirse deliberadamente.
 2. **Técnica con Propósito (R-31 Regla Clave):** Las técnicas (gradientes, glassmorphism, sombras, bento grids) son herramientas. Están prohibidas como valores predeterminados irreflexivos, pero se permiten siempre que su propósito específico de arquitectura, jerarquía o identidad se exponga en una sola línea escrita.
-3. **La Prueba del Horóscopo para Textos:** *"¿Podría cualquiera haber escrito esto, para cualquiera?"* Si la respuesta es sí, es slop.
-4. **Evidencia Estricta en AST para el Código:** Los tipos deben reflejar la realidad; nada de aserciones de tipos dobles (`as object as T`), nada de mockeo de módulos en lugar de costuras reales, y comentarios `// SAFETY:` obligatorios para las aserciones.
-5. **Cero Contratos Rotos:** Los botones muertos, los enlaces fantasma en barras de navegación, los estados de interfaz no manejados y las métricas de rendimiento no medidas son defectos, no entregables.
+3. **Quiet Chrome y Dónde Reside la Riqueza:** El slop dispersa saturación y efectos sobre el cromo de la interfaz. La artesanía mantiene el cromo en silencio (*Quiet Chrome*) y concentra la riqueza visual en uno o dos momentos de contenido (*Moments*).
+4. **La Prueba del Horóscopo para Textos:** *"¿Podría cualquiera haber escrito esto, para cualquiera?"* Si la respuesta es sí, es slop.
+5. **Evidencia Estricta en AST para el Código:** Los tipos deben reflejar la realidad; nada de aserciones de tipos dobles (`as object as T`), nada de mockeo de módulos en lugar de costuras reales, y comentarios `// SAFETY:` obligatorios para las aserciones.
+6. **Cero Contratos Rotos:** Los botones muertos, los enlaces fantasma en barras de navegación, los estados de interfaz no manejados y las métricas de rendimiento no medidas son defectos, no entregables.
 
 ---
 
@@ -38,19 +39,20 @@ En la primera activación de anti-slop en cualquier sesión, resuelve el modo de
 3. **Resolución Interactiva de Modo (Por defecto si no está configurado):**
    Si no existe configuración previa, formula la pregunta:
    > **¿Cómo deseas ejecutar anti-slop para esta tarea?**
-   > 1. **DURING (Constructor Activo):** Aplica todas las reglas en tiempo real durante el diseño y la implementación; concluye con el reporte obligatorio de la Puerta de Entrega en 4 Bloques.
-   > 2. **AFTER / EDITOR (Remediación Directa):** Escanea los archivos existentes, aplica reescrituras automáticas anti-slop (UI, código, textos, comentarios) y presenta diffs antes/después con reducción del puntaje de Slop.
+   > 1. **DURING (Constructor Activo):** Aplica todas las reglas en tiempo real durante el diseño y la implementación bajo el **Pipeline de 9 Pasos Secuenciales**; concluye con el reporte obligatorio de la Puerta de Entrega en 4 Bloques.
+   > 2. **AFTER / EDITOR (Remediación Directa):** Escanea los archivos existentes, formula la **Dirección en 5 Líneas**, aplica reescrituras automáticas anti-slop en 9 pasos (UI, código, textos, comentarios) y presenta diffs antes/después con reducción del puntaje de Slop.
    > 3. **AUDIT ONLY (Reporte de Diagnóstico):** Genera un registro numerado de hallazgos (`anti-slop/audit-XXX.md`) con niveles de severidad sin modificar archivos.
 
 ---
 
 ## 3. Directorio de Referencias Autoritativas
 
-Esta skill principal se apoya en 9 módulos de referencia completos en [references/](references/). Consúltalos y aplícalos según el dominio activo:
+Esta skill principal se apoya en 10 módulos de referencia completos en [references/](references/). Consúltalos y aplícalos según el dominio activo:
 
 | Dominio | Referencia Autoritativa | Cuándo Consultar |
 | :--- | :--- | :--- |
 | **Diseño de UI y Visual** | [01-ui-design-rules.md](references/01-ui-design-rules.md) | Al diseñar interfaces, paletas de colores, layouts, sombras, iconos, botones, tarjetas, temas y ejecutar la Puerta de Entrega. |
+| **Artesanía Visual & Rediseño** | [10-visual-craft-unslopping.md](references/10-visual-craft-unslopping.md) | Al formular la Dirección en 5 Líneas, aplicar el Pipeline de 9 Pasos, rampas Quiet Chrome, radios anidados, prompts visuales y morphing story. |
 | **Código y Reglas Oxlint AST** | [02-code-architecture-oxlint.md](references/02-code-architecture-oxlint.md) | Al escribir TypeScript/JavaScript, tipar límites de datos, escribir reductores, diseñar costuras de prueba y arquitectura Effect. |
 | **Redacción y Textos** | [03-copywriting-prose-patterns.md](references/03-copywriting-prose-patterns.md) | Al redactar landing pages, titulares, llamadas a la acción (CTAs), documentación, eliminar dejos de IA y calcular puntuación de slop. |
 | **Comentarios de Código** | [04-code-comment-hygiene.md](references/04-code-comment-hygiene.md) | Al limpiar comentarios en el código, retirar narraciones/banners de IA y preservar invariantes arquitectónicas y de seguridad. |
@@ -77,12 +79,41 @@ Las herramientas automatizadas se encuentran en [scripts/](scripts/) listas para
   node skills/anti-slop/scripts/oxlint-installer.mjs tools/oxlint/anti-slop
   ```
 - **`scripts/pattern-refresh.py`:** Se conecta a la API de Wikipedia (`Wikipedia:Signs_of_AI_writing` y `Wikipedia:WikiProject_AI_Cleanup`) para recolectar patrones lingüísticos emergentes de IA.
+- **`scripts/snapshot.mjs`:** Descarga cualquier página web en vivo y la convierte en un archivo HTML completamente autocontenido con Data URIs y captura testigo `.live.png` para rediseños offline:
+  ```bash
+  node skills/anti-slop/scripts/snapshot.mjs https://ejemplo.com original.html --dark
+  ```
+- **`scripts/story.mjs`:** Renderiza un video de morphing (10s, Playwright + ffmpeg) con reglas dinámicas de medición roja (`data-gap`, `data-radius`, `data-slop`):
+  ```bash
+  node skills/anti-slop/scripts/story.mjs story.html story.mp4
+  node skills/anti-slop/scripts/story.mjs story.html --play
+  ```
 
 ---
 
 ## 5. Dominio 1: Diseño de UI, Visual y Componentes
 
-Gobernado por [references/01-ui-design-rules.md](references/01-ui-design-rules.md).
+Gobernado por [references/01-ui-design-rules.md](references/01-ui-design-rules.md) y [references/10-visual-craft-unslopping.md](references/10-visual-craft-unslopping.md).
+
+### El Pipeline de Rediseño en 9 Pasos Secuenciales
+Toda construcción o refactorización de UI se ejecuta en este orden estricto de capas:
+1. **Spacing:** Grilla canónica de 4px, paddings consistentes entre hermanos, alineación estricta de iconos, etiquetas y cifras.
+2. **Color (Quiet Chrome):** Una sola rampa neutra (*Graphite*, *Warm*, *Ink*), 3 roles de texto, un acento moderado con contraste $\ge 4.5:1$, bordes capilares al 6–10%.
+3. **Icons:** Erradicación total de emojis decorativos; un set de línea único a 16 o 18px con trazo uniforme 1.5px en color secundario o atenuado.
+4. **Copy:** Titulares orientados a hechos y contexto; eliminación de saludos genéricos ("Welcome back 👋"), exclamaciones, hype words y puntos finales en etiquetas.
+5. **Type:** Escala restringida y dos pesos (400 y 500); cifras con `tabular-nums`; sentence case generalizado; cero tracking negativo en texto menor a 16px.
+6. **Layout:** Proporciones reales de app de escritorio (sidebar 240–280px, max-width 1440–1600px); hero de landing con escena asimétrica o producto en código emergiendo del borde inferior.
+7. **Details:** Ley del Radio Anidado ($\text{inner} = \text{outer} - \text{padding} \ge 4\text{px}$); atajos como keycaps; stat cards solo con números y deltas; un solo gráfico dominante ($\ge 2/3$).
+8. **Visuals:** Reemplazo de orbes/blobs por vistas previas del producto en código o escenas generadas con la receta de prompts de 7 partes y blending por máscara radial CSS.
+9. **Motion:** Curva cúbica única `cubic-bezier(0.22, 1, 0.36, 1)`; eliminación de `animate-pulse` y `transition-all`; transición exclusiva de propiedades GPU.
+
+### La Fórmula de Dirección en 5 Líneas
+Antes de editar código, redacta:
+- **Product:** Qué hace y para quién en una oración sobria.
+- **Character:** 2 o 3 palabras concretas (prohibido: *clean, modern, sleek, minimal, premium*).
+- **World:** El entorno físico material (papel/tinta, instrumentos/noche, mapas, finanzas).
+- **Moments:** 1 o 2 puntos específicos donde la pantalla concentra color rico y detalle.
+- **Signature:** Exactamente un micro-detalle característico y único del producto.
 
 ### Resumen de las 40 Reglas (R-01 a R-40)
 - **Grupo 1: Hard Gate (Fallo Absoluto si se Incumple):**
@@ -98,15 +129,15 @@ Gobernado por [references/01-ui-design-rules.md](references/01-ui-design-rules.m
   - **R-28:** Cero plantillas genéricas de preguntas frecuentes (FAQ).
   - **R-32:** Operatividad total por teclado (Tab, Enter, Espacio, Escape); anillos de foco visibles y de alto contraste; nada de `outline: none`.
   - **R-33:** Prohibidos los scripts de reemplazo de cadenas (`str.replace`) que modifiquen CSS o código fuente.
-  - **R-34:** Cada tema distribuido (claro/oscuro) debe estar 100% completo y contrastado.
+  - **R-34:** Cada tema distribuido (claro/oscuro) debe estar 100% completo y contrastado sobre rampa neutra.
   - **R-35:** Verificar antes de entregar: compilar/ejecutar app, revisar consola, registrar log de auditoría de clics.
   - **R-36:** Cero afirmaciones inventadas de seguridad, cumplimiento normativo o rendimiento.
-  - **R-37:** Dirección de estilo requerida (`DESIGN.md` o brief); si no existe, etiquetar como "borrador sin dirección" y diales 1/1/1.
+  - **R-37:** Dirección en 5 Líneas obligatoria (Product, Character, World, Moments, Signature).
   - **R-38:** Contenido real o marcadores de posición honestos (`[REAL DATA]`, `Próximamente`).
   - **R-39:** `cursor: pointer` en la capa CSS base para todos los controles interactivos; nombres accesibles en botones de iconos; respetar `prefers-reduced-motion`.
   - **R-40:** Dimensiones explícitas en medios; imagen principal con `fetchpriority="high"`; cero scripts bloqueantes en `<head>`.
 - **Grupo 2: Purpose-Gate (Permitido Únicamente con Razón Escrita de Una Línea):**
-  - **R-01:** Colores y Degradados (nada de degradados azul-púrpura por defecto).
+  - **R-01:** Colores y Degradados (Quiet Chrome obligatorio; saturación solo en Moments).
   - **R-04:** Iconos (nada de destellos, rayos o robots genéricos ni clones uniformes de Lucide).
   - **R-06:** Tipografía (carácter de marca sobre fuentes mono o mayúsculas con espaciado exagerado por defecto).
   - **R-07:** Fondos (nada de cuadrículas, planos técnicos o puntos sin propósito).
@@ -115,23 +146,23 @@ Gobernado por [references/01-ui-design-rules.md](references/01-ui-design-rules.m
   - **R-10:** Glassmorphism (límite de dosis: máximo 1 a 2 elementos).
   - **R-12:** Sombras (marcador de elevación jerárquica, no una página flotante).
   - **R-13:** Brillo / Glow (límite de dosis: máximo 1 a 2 elementos focales).
-  - **R-14:** Tarjetas de Características (variación visual que refleje la jerarquía, no cuadrículas clonadas).
-  - **R-19:** Animaciones (propósito claro de UX; coincidir con el selector de MOTION).
-  - **R-22:** Ilustraciones (relevancia directa con el dominio o capturas de pantalla reales).
+  - **R-14:** Tarjetas de Características & Analítica (Stat cards limpias sin sparklines decorativas; 1 gráfico dominante).
+  - **R-19:** Animaciones (curva cúbica unificada; coincidir con el selector de MOTION).
+  - **R-22:** Ilustraciones y Visuales (receta de prompts de 7 partes, máscaras de blending o capturas de producto en código).
 - **Grupo 3: Quality Locks (Consistencia y Originalidad):**
-  - **R-05:** Estructura guiada por el contenido (nada de "Cómo funciona" en 3 pasos fijos, bento grids por defecto, terminales falsas o tablas de precios de 3 columnas fijas).
-  - **R-11:** Disciplina en radios de borde (no hacer todo con forma de píldora).
+  - **R-05:** Estructura guiada por el contenido (nada de plantillas fijas de 3 pasos o bento grids por defecto).
+  - **R-11:** Disciplina en radios de borde (fórmula matemática de radio anidado obligatoria).
   - **R-15:** CTAs específicos de la acción (evitar "Empezar", "Saber más").
   - **R-16:** Erradicación de palabras de moda ("Impulsado por IA", "Revolucionario", "Sin fisuras").
   - **R-20:** Verificación de identidad visual (carácter único incluso si se cambia el logotipo).
   - **R-21:** Justificación del tema (modo oscuro por ergonomía del usuario, no por moda).
-  - **R-29:** Moderación en la paleta (máximo 2-3 colores base + 1 color de acento).
+  - **R-29:** Moderación en la paleta (rampa neutra + 1 color de acento).
   - **R-30:** Prohibición de clonar productos populares (sin clones no solicitados de Linear, Vercel, Stripe o Notion).
   - **R-31:** Regla Clave (escribir una justificación de una sola línea para cada decisión visual importante).
 
 ### El Kit de Vitalidad (Liveliness Toolkit)
 - **Los 3 Selectores (Dials):** Declara `ENERGY (1-3)`, `RHYTHM (1-3)` y `MOTION (1-3)`.
-- **La Lectura de Diseño:** Declarar antes de escribir código:
+- **La Lectura de Diseño:** Declarar antes de escribir código combinada con la Dirección:
   `Lectura de diseño: <tipo de página> para <audiencia>, en estilo <lenguaje visual>, selectores ENERGY <1-3> / RHYTHM <1-3> / MOTION <1-3>.`
 
 ---
@@ -221,33 +252,36 @@ Antes de entregar cualquier tarea, ejecuta y emite el **Reporte de Puerta de Ent
 - R-28 (Preguntas Frecuentes): PASS - Preguntas específicas que responden a dudas reales del producto.
 - R-32 (Accesibilidad por Teclado): PASS - Orden lógico de tabulación, anillos de foco visibles, Escape cierra modales.
 - R-33 (Sin Parcheo de Cadenas): PASS - Todos los estilos y componentes creados directamente en código fuente.
-- R-34 (Completitud de Temas): PASS - Modos claro y oscuro verificados con cero defectos de contraste.
+- R-34 (Completitud de Temas): PASS - Modos claro y oscuro verificados sobre rampas neutras con cero defectos de contraste.
 - R-35 (Evidencia en Tiempo de Ejecución): PASS - Compilación exitosa; consola limpia; auditoría de clics verificada:
   * Acción Principal -> ejecuta flujo previsto
   * Menú Móvil -> abre panel con trampa de foco activa
   * Validación -> formulario vacío muestra alertas por campo
 - R-36 (Veracidad de Afirmaciones): PASS - Sin certificaciones falsas ni métricas de rendimiento no medidas.
-- R-37 (Dirección Resuelta): PASS - Guiado por DESIGN.md / brief; selectores fijados en ENERGY X / RHYTHM Y / MOTION Z.
+- R-37 (Dirección Resuelta): PASS - 5 Líneas articuladas (Product, Character, World, Moments, Signature); selectores ENERGY X / RHYTHM Y / MOTION Z.
 - R-38 (Contenido Real): PASS - Todo el texto representa datos reales o marcadores transparentes.
 - R-39 (Affordances): PASS - Cursor tipo puntero en capa base, etiquetas ARIA en iconos, soporte a prefers-reduced-motion.
 - R-40 (Rendimiento): PASS - Dimensiones intrínsecas en medios, hero con fetchpriority="high", cero scripts bloqueantes.
 
 #### Bloque 2: Purpose-Gate (Auditoría de Justificaciones)
-- R-01 (Paleta): PASS - Gradiente aplicado exclusivamente al contenedor principal para jerarquía focal.
-- R-04 (Iconos): PASS - Iconos contextuales que reflejan directamente operaciones del dominio.
-- R-06 (Tipografía): PASS - Fuente seleccionada para soportar lectura densa de datos de ingeniería.
+- R-01 (Paleta & Quiet Chrome): PASS - Cromo neutro; saturación concentrada exclusivamente en los Moments.
+- R-04 (Iconos): PASS - Iconos contextuales alineados de trazo 1.5px; cero emojis en navegación o etiquetas.
+- R-06 (Tipografía): PASS - Dos pesos principales (400/500); cifras con tabular-nums; sentence case estricto.
 - R-10 (Glassmorphism): PASS - Aplicado únicamente a la barra superior fija (1 elemento, dentro del límite de dosis).
 - R-13 (Glow / Brillo): PASS - Brillo de acento aplicado exclusivamente al indicador de estado activo.
-- R-14 (Jerarquía de Tarjetas): PASS - Disposición asimétrica que refleja métricas primarias frente a secundarias.
-- R-19 (Movimiento): PASS - Transiciones de 150ms ease-out que respetan prefers-reduced-motion.
+- R-14 (Jerarquía de Tarjetas & Gráficos): PASS - Stat cards sin sparklines decorativas; exactamente 1 gráfico dominante.
+- R-19 (Movimiento): PASS - Transiciones con curva cúbica única respetando prefers-reduced-motion.
 
 #### Bloque 3: Vitalidad y Artesanía
+- Fórmula de Dirección en 5 Líneas Cumplida: SÍ
 - Tres Selectores Declarados y Cumplidos: SÍ (ENERGY X / RHYTHM Y / MOTION Z)
-- Punto Focal Único por Pantalla: SÍ
-- Espacio en Blanco Estructural Aplicado: SÍ
+- Punto Focal Único por Pantalla (Moments): SÍ
+- Espacio en Blanco Estructural Aplicado (Grilla 4px): SÍ
 - Un Solo Acento Deliberado Ejecutado: SÍ
-- Motivo de Identidad Propio Presente: SÍ
+- Motivo de Identidad y Firma (Signature) Presente: SÍ
 - Principios de Artesanía C-1 a C-5 Satisfechos: SÍ
+- Ley del Radio Anidado Verificada (inner = outer - padding >= 4px): SÍ
+- Pipeline de 9 Pasos Ejecutado Secuencialmente: SÍ
 
 #### Bloque 4: Calidad en Arquitectura de Código y Texto
 - Reglas AST Aplicadas vía Oxlint: PASS (no-array-filter-map, no-reduce-accumulator-copy, no-known-value-widening)

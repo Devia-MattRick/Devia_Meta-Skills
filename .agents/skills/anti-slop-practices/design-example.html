@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ember Dashboard — Anti-Slop Canonical Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       RESET Y VARIABLES CANÓNICAS (Quiet Graphite Ramp)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Superficies */
+      --bg-desktop:   #0a0a0c;
+      --bg-sidebar:   #101012;
+      --bg-canvas:    #131315;
+      --bg-card:      #18181b;
+      --bg-raised:    #222226;
+      --bg-input:     #17171a;
+      --bg-keycap:    #222226;
+
+      /* Bordes y Resaltes Capilares */
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-subtle:   rgba(255, 255, 255, 0.05);
+      --border-raised:   rgba(255, 255, 255, 0.10);
+      --highlight-top:   inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+      /* Tipografía y Roles de Color */
+      --text-primary:   #ededed;
+      --text-secondary: #a1a1a6;
+      --text-muted:     #73737a;
+      --text-green:     #4cc38a;
+
+      /* Cohortes de Planes (Moments) */
+      --color-enterprise: #f5c451;
+      --color-business:   #34d399;
+      --color-pro:        #38bdf8;
+      --color-starter:    #f472b6;
+      --color-free:       #a78bfa;
+
+      /* Radios Anidados (Outer 16px -> Pad 20px -> Inner 8px -> Keycap 4px) */
+      --radius-frame:  16px;
+      --radius-card:   16px;
+      --radius-row:    8px;
+      --radius-keycap: 4px;
+
+      /* Curva de Aceleración Unificada */
+      --ease-craft: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      background-color: var(--bg-desktop);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Regla Estricta: Cifras Tabulares para Alineación */
+    .tabular-num {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+
+    .font-mono {
+      font-family: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+    }
+
+    /* ==========================================================================
+       MARCO PRINCIPAL DEL DASHBOARD
+       ========================================================================== */
+    .dashboard-frame {
+      display: flex;
+      width: 100%;
+      max-width: 1080px;
+      min-height: 860px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-frame);
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ==========================================================================
+       SIDEBAR IZQUIERDO (260px)
+       ========================================================================== */
+    .sidebar {
+      width: 260px;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-subtle);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    /* Header de Marca */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 32px;
+      margin-bottom: 18px;
+    }
+
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-logo-mark {
+      width: 18px;
+      height: 18px;
+      fill: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .sidebar-collapse-toggle {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      transition: color 140ms var(--ease-craft), background-color 140ms var(--ease-craft);
+    }
+    .sidebar-collapse-toggle:hover {
+      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    .sidebar-collapse-toggle:focus-visible {
+      outline: 2px solid var(--text-muted);
+      outline-offset: 1px;
+    }
+
+    /* Caja de Búsqueda con Keycaps */
+    .search-container {
+      display: flex;
+      align-items: center;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-row);
+      height: 36px;
+      padding: 0 10px;
+      gap: 8px;
+      margin-bottom: 22px;
+      transition: border-color 140ms var(--ease-craft);
+    }
+    .search-container:focus-within {
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .search-icon {
+      width: 14px;
+      height: 14px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 13px;
+      width: 100%;
+      outline: none;
+      font-family: inherit;
+    }
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .keycap-container {
+      display: flex;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .keycap {
+      background: var(--bg-keycap);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-keycap);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      padding: 2px 5px;
+      line-height: 1;
+    }
+
+    /* Secciones de Navegación */
+    .sidebar-section-label {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      padding: 0 8px;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-items-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 24px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-row);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13.5px;
+      transition: background-color 140ms var(--ease-craft), color 140ms var(--ease-craft);
+    }
+    .nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+    }
+    .nav-link:focus-visible {
+      outline: 2px solid var(--text-muted);
+      outline-offset: 1px;
+    }
+
+    /* Estado Activo con Resalte Superior */
+    .nav-link.active {
+      background-color: var(--bg-raised);
+      color: var(--text-primary);
+      font-weight: 500;
+      border: 1px solid var(--border-raised);
+      box-shadow: var(--highlight-top);
+    }
+
+    .nav-item-icon {
+      width: 16px;
+      height: 16px;
+      color: inherit;
+      flex-shrink: 0;
+    }
+
+    .nav-badge-count {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .nav-chevron {
+      margin-left: auto;
+      width: 12px;
+      height: 12px;
+      color: var(--text-muted);
+      stroke-width: 2;
+    }
+
+    /* Lista de Planes */
+    .plans-items-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .plan-row {
+      display: flex;
+      align-items: center;
+      height: 30px;
+      padding: 0 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .plan-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+
+    .plan-count-value {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       CANVAS PRINCIPAL (DERECHO)
+       ========================================================================== */
+    .main-viewport {
+      flex: 1;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .breadcrumb-icon {
+      width: 14px;
+      height: 14px;
+      color: inherit;
+    }
+
+    /* Titular Bimodal */
+    .temporal-headline {
+      font-size: 32px;
+      line-height: 1.1;
+      margin-bottom: 22px;
+      letter-spacing: -0.015em;
+    }
+    .month-accent {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .year-muted {
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+
+    /* Fila de Stat Cards */
+    .stat-cards-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .dashboard-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 22px 24px;
+      position: relative;
+    }
+
+    .card-label-heading {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .card-primary-number {
+      font-size: 30px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.1;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-delta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .delta-positive-val {
+      color: var(--text-green);
+      font-weight: 500;
+    }
+    .delta-context-ref {
+      color: var(--text-muted);
+    }
+
+    /* Momento Físico: Tarjetas de Pago Mate Isométricas */
+    .paid-metric-layout {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .cards-3d-stage {
+      position: relative;
+      width: 145px;
+      height: 86px;
+      flex-shrink: 0;
+    }
+
+    .payment-plastic {
+      position: absolute;
+      width: 118px;
+      height: 74px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #27272a 0%, #161618 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6);
+    }
+    .plastic-rear {
+      right: 0;
+      top: 0;
+      transform: rotate(-10deg) scale(0.92);
+      opacity: 0.5;
+    }
+    .plastic-front {
+      right: 14px;
+      top: 12px;
+      transform: rotate(5deg);
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .plastic-chip {
+      width: 13px;
+      height: 10px;
+      background: #7a756b;
+      border-radius: 2px;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+    }
+    .plastic-contactless {
+      position: absolute;
+      right: 9px;
+      top: 8px;
+      width: 13px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .plastic-pan {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 7.5px;
+      color: rgba(255, 255, 255, 0.7);
+      letter-spacing: 0.08em;
+    }
+
+    /* Card Principal: Gráfico de Ingresos */
+    .revenue-chart-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .chart-container-stage {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      margin-top: 14px;
+    }
+
+    .svg-graphic-canvas {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Ejes Tipográficos */
+    .axis-y-values {
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .axis-x-months {
+      position: absolute;
+      left: 54px;
+      right: 20px;
+      bottom: 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Marco de la Aplicación -->
+  <div class="dashboard-frame" role="region" aria-label="Ember Financial Intelligence Dashboard">
+    
+    <!-- Barra Lateral -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <a href="#dashboard" class="brand-identity">
+          <svg class="brand-logo-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12c0 3.66 1.99 6.86 4.96 8.57C6.35 18.9 6 17.02 6 15c0-4.42 3.58-8 8-8 1.48 0 2.87.41 4.07 1.11C17.47 4.78 14.94 2 12 2z"></path>
+          </svg>
+          <span class="brand-name">Ember</span>
+        </a>
+        <button class="sidebar-collapse-toggle" aria-label="Colapsar barra lateral">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Buscador -->
+      <div class="search-container">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" placeholder="Search" class="search-input" aria-label="Buscar en dashboard" />
+        <div class="keycap-container" aria-hidden="true">
+          <kbd class="keycap">⌘</kbd>
+          <kbd class="keycap">K</kbd>
+        </div>
+      </div>
+
+      <!-- Navegación Primaria -->
+      <div class="sidebar-section-label">Navigation</div>
+      <ul class="nav-items-list">
+        <li>
+          <a href="#overview" class="nav-link active" aria-current="page">
+            <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span>Overview</span>
+          </a>
+        </li>
+        <li>
+          <a href="#inbox" class="nav-link">
+            <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="M22 7l-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>Inbox</span>
+            <span class="nav-badge-count tabular-num font-mono">12</span>
+          </a>
+        </li>
+        <li>
+          <a href="#projects" class="nav-link">
+            <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <span>Projects</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+        </li>
+        <li>
+          <a href="#customers" class="nav-link">
+            <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>Customers</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+        </li>
+        <li>
+          <a href="#invoices" class="nav-link">
+            <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span>Invoices</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+        </li>
+        <li>
+          <a href="#reports" class="nav-link">
+            <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>Reports</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Lista de Cohortes / Planes -->
+      <div class="sidebar-section-label">Plans</div>
+      <ul class="plans-items-list">
+        <li class="plan-row">
+          <span class="plan-status-dot" style="background-color: var(--color-enterprise);"></span>
+          <span>Enterprise</span>
+          <span class="plan-count-value tabular-num font-mono">18</span>
+        </li>
+        <li class="plan-row">
+          <span class="plan-status-dot" style="background-color: var(--color-business);"></span>
+          <span>Business</span>
+          <span class="plan-count-value tabular-num font-mono">64</span>
+        </li>
+        <li class="plan-row">
+          <span class="plan-status-dot" style="background-color: var(--color-pro);"></span>
+          <span>Pro</span>
+          <span class="plan-count-value tabular-num font-mono">210</span>
+        </li>
+        <li class="plan-row">
+          <span class="plan-status-dot" style="background-color: var(--color-starter);"></span>
+          <span>Starter</span>
+          <span class="plan-count-value tabular-num font-mono">480</span>
+        </li>
+        <li class="plan-row">
+          <span class="plan-status-dot" style="background-color: var(--color-free);"></span>
+          <span>Free</span>
+          <span class="plan-count-value tabular-num font-mono">1.2k</span>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Canvas Principal -->
+    <main class="main-viewport">
+      
+      <!-- Migas de Pan -->
+      <div class="breadcrumb-row">
+        <svg class="breadcrumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>Overview</span>
+      </div>
+
+      <!-- Título de Contexto Temporal -->
+      <h1 class="temporal-headline">
+        <span class="month-accent">October</span><span class="year-muted">2026</span>
+      </h1>
+
+      <!-- Fila de Tarjetas Superiores -->
+      <div class="stat-cards-grid">
+        
+        <!-- Card 1: Paid this month con Momento Físico -->
+        <div class="dashboard-card paid-metric-layout">
+          <div>
+            <div class="card-label-heading">Paid this month</div>
+            <div class="card-primary-number tabular-num">$48,210</div>
+            <div class="card-delta-row">
+              <span class="delta-positive-val tabular-num">+12%</span>
+              <span class="delta-context-ref">vs last month</span>
+            </div>
+          </div>
+          
+          <div class="cards-3d-stage" aria-hidden="true">
+            <div class="payment-plastic plastic-rear"></div>
+            <div class="payment-plastic plastic-front">
+              <div class="plastic-chip"></div>
+              <div class="plastic-contactless"></div>
+              <div class="plastic-pan font-mono">•••• •••• 4821</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Overdue -->
+        <div class="dashboard-card">
+          <div class="card-label-heading">Overdue</div>
+          <div class="card-primary-number tabular-num">07</div>
+          <div class="card-delta-row">
+            <span class="delta-positive-val">3 fewer</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Card Dominante: Gráfico de Ingresos -->
+      <div class="revenue-chart-card">
+        <div class="card-label-heading">Revenue</div>
+        <div class="card-primary-number tabular-num">$124,860</div>
+        <div class="card-delta-row">
+          <span class="delta-positive-val">4.2% ↑</span>
+          <span class="delta-context-ref">vs September</span>
+        </div>
+
+        <div class="chart-container-stage">
+          <svg class="svg-graphic-canvas" viewBox="0 0 760 270" preserveAspectRatio="none">
+            <defs>
+              <!-- Resplandor sutil exclusivo de la cohorte superior Enterprise -->
+              <filter id="luminous-gold-glow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#f5c451" flood-opacity="0.30" />
+              </filter>
+            </defs>
+
+            <!-- Guías Horizontales de Precisión -->
+            <line x1="50" y1="30" x2="740" y2="30" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
+            <line x1="50" y1="65" x2="740" y2="65" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
+            <line x1="50" y1="100" x2="740" y2="100" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
+            <line x1="50" y1="135" x2="740" y2="135" stroke="rgba(255,255,255,0.08)" stroke-width="1" /> <!-- Eje Cero -->
+            <line x1="50" y1="170" x2="740" y2="170" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
+            <line x1="50" y1="205" x2="740" y2="205" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
+            <line x1="50" y1="240" x2="740" y2="240" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
+
+            <!-- Curvas Gaussianas Superiores Activas (Moments) -->
+            <!-- 1. Enterprise (Dorado - Curva Cúspide) -->
+            <path d="M 100 135 C 240 135, 320 32, 420 32 C 520 32, 600 135, 680 135"
+                  fill="none" stroke="#f5c451" stroke-width="2.5" filter="url(#luminous-gold-glow)" />
+
+            <!-- 2. Business (Verde Esmeralda) -->
+            <path d="M 100 135 C 240 135, 330 58, 420 58 C 510 58, 600 135, 680 135"
+                  fill="none" stroke="#34d399" stroke-width="2" />
+
+            <!-- 3. Pro (Azul Cielo) -->
+            <path d="M 100 135 C 240 135, 340 82, 420 82 C 500 82, 600 135, 680 135"
+                  fill="none" stroke="#38bdf8" stroke-width="2" />
+
+            <!-- 4. Starter (Rosa Magenta) -->
+            <path d="M 100 135 C 240 135, 350 104, 420 104 C 490 104, 600 135, 680 135"
+                  fill="none" stroke="#f472b6" stroke-width="1.75" />
+
+            <!-- 5. Free (Violeta Suave) -->
+            <path d="M 100 135 C 240 135, 360 120, 420 120 C 480 120, 600 135, 680 135"
+                  fill="none" stroke="#a78bfa" stroke-width="1.5" />
+
+            <!-- Curvas Inferiores Espejadas (Comparativa Histórica Neutral en Grises) -->
+            <path d="M 100 135 C 240 135, 360 150, 420 150 C 480 150, 600 135, 680 135"
+                  fill="none" stroke="#303036" stroke-width="1.5" />
+            <path d="M 100 135 C 240 135, 350 168, 420 168 C 490 168, 600 135, 680 135"
+                  fill="none" stroke="#3d3d46" stroke-width="1.5" />
+            <path d="M 100 135 C 240 135, 340 190, 420 190 C 500 190, 600 135, 680 135"
+                  fill="none" stroke="#4a4a54" stroke-width="1.5" />
+            <path d="M 100 135 C 240 135, 320 220, 420 220 C 520 220, 600 135, 680 135"
+                  fill="none" stroke="#5a5a66" stroke-width="1.75" />
+          </svg>
+
+          <!-- Eje Y -->
+          <div class="axis-y-values font-mono tabular-num">
+            <span>160k</span>
+            <span>120k</span>
+            <span>80k</span>
+            <span>40k</span>
+            <span>0</span>
+            <span>40k</span>
+            <span>80k</span>
+            <span>120k</span>
+          </div>
+
+          <!-- Eje X -->
+          <div class="axis-x-months font-mono">
+            <span>Aug</span>
+            <span>Sep</span>
+            <span>Oct</span>
+            <span>Nov</span>
+            <span>Dec</span>
+            <span>Jan</span>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeviaCRM — Settings Socials & Syncs Rediseño Canónico Anti-Slop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       RESET Y VARIABLES CANÓNICAS (Quiet Graphite Ramp para Settings Socials)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Superficies del Sistema */
+      --bg-desktop:       #07080a;
+      --bg-canvas:        #0c0d12;
+      --bg-header:        #101117;
+      --bg-card:          #13141d;
+      --bg-card-hover:    #171824;
+      --bg-raised:        #1d1f2e;
+      --bg-active:        #212334;
+      --bg-input:         #12131b;
+      --bg-keycap:        #202230;
+
+      /* Bordes y Resaltes Capilares */
+      --border-hairline:  rgba(255, 255, 255, 0.08);
+      --border-subtle:    rgba(255, 255, 255, 0.04);
+      --border-raised:    rgba(255, 255, 255, 0.12);
+      --highlight-top:    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+      /* Tipografía y Roles de Color */
+      --text-primary:     #f0f0f3;
+      --text-secondary:   #9a9ba6;
+      --text-muted:       #666773;
+
+      /* Colores Instrumentales de Contenido */
+      --color-whatsapp:   #34d399; /* Esmeralda suave */
+      --color-instagram:  #f472b6; /* Rosa / Coral sutil */
+      --color-ai:         #38bdf8; /* Cian instrumental */
+      --color-amber:      #f5c451; /* Advertencia / Rotación */
+
+      /* Radios Anidados Matemáticos */
+      --radius-frame:    16px;
+      --radius-card:     12px;
+      --radius-row:       8px;
+      --radius-badge:     5px;
+      --radius-keycap:    4px;
+
+      /* Curva de Aceleración Cinemática Unificada */
+      --ease-craft: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      background-color: var(--bg-desktop);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Regla Estricta: Cifras Tabulares para Alineación */
+    .tabular-num {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+
+    .font-mono {
+      font-family: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+    }
+
+    /* ==========================================================================
+       MARCO PRINCIPAL DE AJUSTES (1360px x 900px)
+       ========================================================================== */
+    .settings-app-frame {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 1360px;
+      height: 90vh;
+      min-height: 860px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-frame);
+      overflow: hidden;
+      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Cabecera de Ajustes y Breadcrumb */
+    .settings-top-header {
+      height: 60px;
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .settings-breadcrumb-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .crumb-faded { color: var(--text-muted); }
+    .crumb-current { color: var(--text-primary); font-weight: 600; }
+
+    /* Segmented Control Silencioso de Método de Conexión */
+    .connection-method-toggle-bar {
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-row);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .toggle-method-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 140ms var(--ease-craft);
+    }
+    .toggle-method-btn:hover {
+      color: var(--text-primary);
+    }
+    .toggle-method-btn.active {
+      background: var(--bg-raised);
+      border-color: var(--border-raised);
+      box-shadow: var(--highlight-top);
+      color: var(--text-primary);
+    }
+
+    /* Sub-barra de Pestañas de Ajustes Socials */
+    .settings-subnav-bar {
+      padding: 0 28px;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .subnav-tab-item {
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 140ms var(--ease-craft);
+    }
+    .subnav-tab-item:hover {
+      color: var(--text-primary);
+    }
+    .subnav-tab-item.active {
+      color: var(--text-primary);
+      border-bottom-color: var(--color-whatsapp);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       VIEWPORT PRINCIPAL DE CONTENIDO
+       ========================================================================== */
+    .settings-viewport-content {
+      flex: 1;
+      padding: 24px 28px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .settings-viewport-content::-webkit-scrollbar {
+      width: 6px;
+    }
+    .settings-viewport-content::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+    }
+
+    /* ==========================================================================
+       MOMENTO FÍSICO / VITALITY SELECTOR: BÓVEDA CRIPTOGRÁFICA DE TOKENS META
+       ========================================================================== */
+    .token-vault-hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+    }
+
+    .token-meta-info-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 650px;
+    }
+
+    .vault-status-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-verified-tag {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--color-whatsapp);
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.2);
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .vault-headline {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .vault-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .vault-token-sha-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+      font-size: 11px;
+    }
+
+    .token-fingerprint-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 8px;
+      border-radius: 4px;
+      color: var(--color-ai);
+    }
+
+    /* Tarjeta Criptográfica Mate Isométrica en CSS 3D */
+    .token-crypto-isometric-stage {
+      position: relative;
+      width: 220px;
+      height: 110px;
+      flex-shrink: 0;
+    }
+
+    .crypto-plastic-card {
+      position: absolute;
+      width: 200px;
+      height: 105px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #232534 0%, #13141c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      right: 0;
+      top: 0;
+      transform: rotate(2deg);
+      transition: transform 200ms var(--ease-craft);
+    }
+    .crypto-plastic-card:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .crypto-header-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .crypto-chip {
+      width: 14px;
+      height: 11px;
+      background: #737785;
+      border-radius: 2px;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3);
+    }
+
+    .crypto-token-timer {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .crypto-footer-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.5px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       FILA DE TARJETAS DE PLATAFORMA META (WHATSAPP, INSTAGRAM, MESSENGER)
+       ========================================================================== */
+    .platform-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .platform-status-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 140ms var(--ease-craft);
+    }
+    .platform-status-card:hover {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .platform-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .platform-title-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .platform-mark-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .platform-mark-icon.wa { background: rgba(52, 211, 153, 0.12); color: var(--color-whatsapp); }
+    .platform-mark-icon.ig { background: rgba(244, 114, 182, 0.12); color: var(--color-instagram); }
+    .platform-mark-icon.msg { background: rgba(56, 189, 248, 0.12); color: var(--color-ai); }
+
+    .platform-title-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .platform-status-dot-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--color-whatsapp);
+    }
+    .platform-status-dot-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-whatsapp);
+    }
+
+    /* Líneas de Información de la Tarjeta */
+    .platform-info-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11.5px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+    }
+
+    .key-value-info-row {
+      display: flex;
+      justify-content: space-between;
+    }
+    .info-label { color: var(--text-muted); }
+    .info-value { color: var(--text-primary); font-family: "JetBrains Mono", monospace; }
+
+    .platform-actions-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .card-footer-btn {
+      flex: 1;
+      height: 30px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 140ms var(--ease-craft);
+    }
+    .card-footer-btn:hover {
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.18);
+      background: var(--bg-card-hover);
+    }
+
+    /* ==========================================================================
+       TABLA HISTÓRICA DE ROTACIÓN DE TOKENS & WEBHOOKS
+       ========================================================================== */
+    .audit-table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .audit-table-header {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .audit-table-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .audit-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .audit-data-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.015);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .audit-data-table td {
+      padding: 11px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+    .audit-data-table tr:hover td {
+      background-color: var(--bg-card-hover);
+    }
+    .audit-data-table tr:last-child td {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       MARCO PRINCIPAL DE AJUSTES SOCIALS & SYNCS
+       ========================================================================== -->
+  <div class="settings-app-frame">
+
+    <!-- Cabecera de Ajustes y Breadcrumb -->
+    <header class="settings-top-header">
+      <div class="settings-breadcrumb-cluster">
+        <span class="crumb-faded">Ajustes</span>
+        <span>/</span>
+        <span class="crumb-faded">Canales & Mensajería</span>
+        <span>/</span>
+        <span class="crumb-current">Sincronización Meta Cloud</span>
+      </div>
+
+      <!-- Conmutador Silencioso de Método -->
+      <div class="connection-method-toggle-bar">
+        <button class="toggle-method-btn active">
+          <span>Meta Cloud API (Oficial v26)</span>
+        </button>
+        <button class="toggle-method-btn">
+          <span>QR Web Companion</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sub-barra de Pestañas de Ajustes Socials -->
+    <nav class="settings-subnav-bar" aria-label="Subsecciones de configuración">
+      <button class="subnav-tab-item active">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+        <span>Conexiones & Líneas (3)</span>
+      </button>
+      <button class="subnav-tab-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        <span>Salud de Webhooks</span>
+      </button>
+      <button class="subnav-tab-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        <span>Rotación Criptográfica SHA-256</span>
+      </button>
+      <button class="subnav-tab-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        <span>Límites de Tasa (Rate Limits)</span>
+      </button>
+      <button class="subnav-tab-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="1" x2="12" y2="23"/>
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+        <span>FinOps & Costos Cloud</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================================
+         VIEWPORT PRINCIPAL DE CONTENIDO
+         ======================================================================== -->
+    <main class="settings-viewport-content">
+
+      <!-- ====================================================================
+           MOMENTO FÍSICO / VITALITY SELECTOR: BÓVEDA CRIPTOGRÁFICA DE TOKENS
+           ==================================================================== -->
+      <section class="token-vault-hero-card" aria-label="Bóveda Criptográfica de Tokens Meta">
+        <div class="token-meta-info-block">
+          <div class="vault-status-badge-row">
+            <span class="meta-verified-tag">Meta Tech Provider v26</span>
+            <span style="font-size: 11px; color: var(--color-whatsapp); font-family: 'JetBrains Mono';">● Hardware HSM Activo</span>
+          </div>
+          <h2 class="vault-headline">Bóveda Criptográfica de System User Tokens</h2>
+          <p class="vault-desc">Las credenciales de acceso para WhatsApp Cloud API e Instagram Direct se almacenan bajo cifrado AES-256 en Supabase Vault y se rotan de forma determinista cada 60 días sin interrupción del servicio.</p>
+          <div class="vault-token-sha-row">
+            <span style="color: var(--text-muted);">Huella SHA-256:</span>
+            <span class="token-fingerprint-box font-mono tabular-num">sha256:7f3a8b29...c914e6d2</span>
+            <span style="color: var(--text-muted);">Caducidad:</span>
+            <span class="font-mono tabular-num" style="color: var(--text-primary); font-weight: 500;">58 días restantes</span>
+          </div>
+        </div>
+
+        <!-- Tarjeta Criptográfica Mate Isométrica -->
+        <div class="token-crypto-isometric-stage">
+          <div class="crypto-plastic-card">
+            <div class="crypto-header-line">
+              <span style="font-size: 8px; font-weight: 600; color: #34d399; letter-spacing: 0.04em;">META SYSTEM TOKEN</span>
+              <div class="crypto-chip"></div>
+            </div>
+            <div class="crypto-token-timer tabular-num">WABA-9471254</div>
+            <div class="crypto-footer-line font-mono">
+              <span>EXP: 2026-12-30</span>
+              <span>SHA-256 OK</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           FILA DE TARJETAS DE PLATAFORMA META
+           ==================================================================== -->
+      <section class="platform-cards-grid" aria-label="Plataformas Meta Conectadas">
+
+        <!-- Tarjeta 1: WhatsApp Business Cloud API -->
+        <article class="platform-status-card">
+          <div class="platform-card-header">
+            <div class="platform-title-group">
+              <div class="platform-mark-icon wa">W</div>
+              <span class="platform-title-text">WhatsApp Cloud API</span>
+            </div>
+            <div class="platform-status-dot-badge">
+              <span class="dot"></span>
+              <span>Conectado</span>
+            </div>
+          </div>
+
+          <div class="platform-info-rows">
+            <div class="key-value-info-row">
+              <span class="info-label">Teléfono Oficial:</span>
+              <span class="info-value tabular-num">+54 9 11 6907-3777</span>
+            </div>
+            <div class="key-value-info-row">
+              <span class="info-label">Capacidad de Envío:</span>
+              <span class="info-value" style="color: var(--color-whatsapp);">Tier Standard (10k/día)</span>
+            </div>
+            <div class="key-value-info-row">
+              <span class="info-label">Webhook S2S:</span>
+              <span class="info-value tabular-num">38ms · Uptime 99.98%</span>
+            </div>
+          </div>
+
+          <div class="platform-actions-footer">
+            <button class="card-footer-btn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Verificar Webhook</span>
+            </button>
+            <button class="card-footer-btn">
+              <span>Métricas</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Tarjeta 2: Instagram Messaging API -->
+        <article class="platform-status-card">
+          <div class="platform-card-header">
+            <div class="platform-title-group">
+              <div class="platform-mark-icon ig">IG</div>
+              <span class="platform-title-text">Instagram Direct</span>
+            </div>
+            <div class="platform-status-dot-badge">
+              <span class="dot"></span>
+              <span>Conectado</span>
+            </div>
+          </div>
+
+          <div class="platform-info-rows">
+            <div class="key-value-info-row">
+              <span class="info-label">Cuenta Vinculada:</span>
+              <span class="info-value">@deviaagency</span>
+            </div>
+            <div class="key-value-info-row">
+              <span class="info-label">Modo de Transporte:</span>
+              <span class="info-value">Instagram Login Direct</span>
+            </div>
+            <div class="key-value-info-row">
+              <span class="info-label">Eventos Suscritos:</span>
+              <span class="info-value font-mono">messages, postbacks</span>
+            </div>
+          </div>
+
+          <div class="platform-actions-footer">
+            <button class="card-footer-btn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Verificar Webhook</span>
+            </button>
+            <button class="card-footer-btn">
+              <span>Métricas</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Tarjeta 3: Messenger Business -->
+        <article class="platform-status-card">
+          <div class="platform-card-header">
+            <div class="platform-title-group">
+              <div class="platform-mark-icon msg">M</div>
+              <span class="platform-title-text">Messenger Business</span>
+            </div>
+            <div class="platform-status-dot-badge" style="color: var(--text-muted);">
+              <span class="dot" style="background: var(--text-muted);"></span>
+              <span>Standby</span>
+            </div>
+          </div>
+
+          <div class="platform-info-rows">
+            <div class="key-value-info-row">
+              <span class="info-label">Página de Facebook:</span>
+              <span class="info-value">Devia Agency Oficial</span>
+            </div>
+            <div class="key-value-info-row">
+              <span class="info-label">ID de Página:</span>
+              <span class="info-value font-mono">109284719283741</span>
+            </div>
+            <div class="key-value-info-row">
+              <span class="info-label">Recepción S2S:</span>
+              <span class="info-value">Activo (Baja Carga)</span>
+            </div>
+          </div>
+
+          <div class="platform-actions-footer">
+            <button class="card-footer-btn">
+              <span>Configurar Canal</span>
+            </button>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- ====================================================================
+           TABLA HISTÓRICA DE ROTACIÓN DE TOKENS & EVENTOS DE SINCRONIZACIÓN
+           ==================================================================== -->
+      <section class="audit-table-card" aria-label="Bitácora de Sincronización y Rotación">
+        <div class="audit-table-header">
+          <span class="audit-table-title">Bitácora Forense de Rotación de Credenciales</span>
+          <span style="font-size: 11px; font-family: 'JetBrains Mono'; color: var(--color-whatsapp);">100% Tasa de Éxito</span>
+        </div>
+
+        <table class="audit-data-table">
+          <thead>
+            <tr>
+              <th>Fecha y Hora (UTC-3)</th>
+              <th>Plataforma</th>
+              <th>Tipo de Credencial</th>
+              <th>Firma Criptográfica SHA-256</th>
+              <th>Estado</th>
+              <th style="text-align: right;">Origen</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-mono tabular-num">2026-11-01 03:00:12</td>
+              <td>WhatsApp Cloud API</td>
+              <td>System User Access Token</td>
+              <td class="font-mono tabular-num">sha256:7f3a8b29...c914e6d2</td>
+              <td><span style="color: var(--color-whatsapp);">● Rotado Exitosamente</span></td>
+              <td style="text-align: right;" class="font-mono">Cron Daemon</td>
+            </tr>
+            <tr>
+              <td class="font-mono tabular-num">2026-09-02 03:00:08</td>
+              <td>WhatsApp Cloud API</td>
+              <td>System User Access Token</td>
+              <td class="font-mono tabular-num">sha256:4a19e831...88f219bc</td>
+              <td><span style="color: var(--color-whatsapp);">● Rotado Exitosamente</span></td>
+              <td style="text-align: right;" class="font-mono">Cron Daemon</td>
+            </tr>
+            <tr>
+              <td class="font-mono tabular-num">2026-07-04 03:00:15</td>
+              <td>Instagram Direct</td>
+              <td>Long-Lived Page Token</td>
+              <td class="font-mono tabular-num">sha256:19bc2718...390a1f4e</td>
+              <td><span style="color: var(--color-whatsapp);">● Rotado Exitosamente</span></td>
+              <td style="text-align: right;" class="font-mono">Cron Daemon</td>
+            </tr>
+            <tr>
+              <td class="font-mono tabular-num">2026-05-05 03:00:10</td>
+              <td>WhatsApp Cloud API</td>
+              <td>System User Access Token</td>
+              <td class="font-mono tabular-num">sha256:88e219aa...10bc9312</td>
+              <td><span style="color: var(--color-whatsapp);">● Rotado Exitosamente</span></td>
+              <td style="text-align: right;" class="font-mono">Cron Daemon</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

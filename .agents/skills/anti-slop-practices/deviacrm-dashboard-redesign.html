@@ -1,0 +1,1581 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeviaCRM — Rediseño Canónico Anti-Slop (Dashboard & Sidebar)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       RESET Y VARIABLES CANÓNICAS (Quiet Graphite Ramp para DeviaCRM)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Superficies del Sistema */
+      --bg-desktop:     #08090b;
+      --bg-sidebar:     #0d0e13;
+      --bg-canvas:      #111218;
+      --bg-card:        #161720;
+      --bg-card-hover:  #1a1b26;
+      --bg-raised:      #1f212e;
+      --bg-input:       #14151c;
+      --bg-keycap:      #212330;
+
+      /* Bordes y Resaltes Capilares */
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-subtle:   rgba(255, 255, 255, 0.04);
+      --border-raised:   rgba(255, 255, 255, 0.12);
+      --highlight-top:   inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+      /* Tipografía y Roles de Color */
+      --text-primary:   #f0f0f3;
+      --text-secondary: #9c9da8;
+      --text-muted:     #686975;
+      
+      /* Canales y Métricas (Colores Sobrios de Contenido, No de Cromo) */
+      --color-whatsapp:  #34d399; /* Esmeralda suave */
+      --color-instagram: #f472b6; /* Rosa / Coral sutil */
+      --color-ai:        #38bdf8; /* Cian instrumental */
+      --color-inbound:   #a78bfa; /* Violeta atenuado */
+      --color-pipeline:  #f5c451; /* Ámbar financiero */
+
+      /* Radios Anidados Matemáticos (Ley del Radio Anidado) */
+      --radius-frame:  16px;
+      --radius-card:   14px;
+      --radius-row:    8px;
+      --radius-badge:  6px;
+      --radius-keycap: 4px;
+
+      /* Curva de Aceleración Cinemática Unificada */
+      --ease-craft: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      background-color: var(--bg-desktop);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Regla Estricta: Cifras Tabulares para Alineación */
+    .tabular-num {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+
+    .font-mono {
+      font-family: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+    }
+
+    /* ==========================================================================
+       MARCO PRINCIPAL DEL DASHBOARD (1280px x 940px)
+       ========================================================================== */
+    .dashboard-frame {
+      display: flex;
+      width: 100%;
+      max-width: 1320px;
+      min-height: 900px;
+      height: 92vh;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-frame);
+      overflow: hidden;
+      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.75);
+    }
+
+    /* ==========================================================================
+       SIDEBAR IZQUIERDO (260px) — QUIET CHROME PURO
+       ========================================================================== */
+    .sidebar {
+      width: 260px;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-subtle);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    /* Header de Marca DeviaCRM */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 36px;
+      margin-bottom: 18px;
+    }
+
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-monogram {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #272a38 0%, #15161f 100%);
+      border: 1px solid var(--border-raised);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--highlight-top);
+      font-weight: 600;
+      font-size: 11px;
+      color: #fff;
+      letter-spacing: -0.05em;
+    }
+
+    .brand-name-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-name span {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .meta-provider-pill {
+      font-size: 9px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(56, 189, 248, 0.08);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    .sidebar-collapse-toggle {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      transition: color 140ms var(--ease-craft), background-color 140ms var(--ease-craft);
+    }
+    .sidebar-collapse-toggle:hover {
+      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Caja de Búsqueda con Keycaps */
+    .search-container {
+      display: flex;
+      align-items: center;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-row);
+      height: 36px;
+      padding: 0 10px;
+      gap: 8px;
+      margin-bottom: 20px;
+      transition: border-color 140ms var(--ease-craft);
+    }
+    .search-container:focus-within {
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .search-icon {
+      width: 14px;
+      height: 14px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 12.5px;
+      width: 100%;
+      outline: none;
+      font-family: inherit;
+    }
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .keycap-container {
+      display: flex;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .keycap {
+      background: var(--bg-keycap);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-keycap);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+      padding: 2px 4px;
+      line-height: 1;
+    }
+
+    /* Contenedor de Navegación Scrolleable */
+    .sidebar-nav-scroll {
+      flex: 1;
+      overflow-y: auto;
+      margin-right: -4px;
+      padding-right: 4px;
+    }
+    .sidebar-nav-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .sidebar-nav-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+    }
+
+    /* Secciones de Navegación */
+    .sidebar-section-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 0 8px;
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-items-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 20px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-row);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 140ms var(--ease-craft), color 140ms var(--ease-craft);
+      border: 1px solid transparent;
+    }
+    .nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+    }
+
+    /* Estado Activo con Resalte Superior */
+    .nav-link.active {
+      background-color: var(--bg-raised);
+      color: var(--text-primary);
+      font-weight: 500;
+      border: 1px solid var(--border-raised);
+      box-shadow: var(--highlight-top);
+    }
+
+    .nav-item-icon {
+      width: 15px;
+      height: 15px;
+      color: inherit;
+      flex-shrink: 0;
+    }
+
+    .nav-badge-count {
+      margin-left: auto;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .nav-unread-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--color-whatsapp);
+      margin-left: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-chevron {
+      margin-left: auto;
+      width: 12px;
+      height: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Telemetría de Canales (Puntos de Estado Sobrios) */
+    .channel-status-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 2px 4px;
+    }
+
+    .channel-row {
+      display: flex;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .status-dot-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+    .status-dot-pulse.green {
+      background-color: var(--color-whatsapp);
+      box-shadow: 0 0 6px rgba(52, 211, 153, 0.4);
+    }
+    .status-dot-pulse.cyan {
+      background-color: var(--color-ai);
+      box-shadow: 0 0 6px rgba(56, 189, 248, 0.4);
+    }
+
+    .channel-latency {
+      margin-left: auto;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Footer del Sidebar con Perfil de Usuario */
+    .sidebar-footer {
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .user-profile-badge {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .user-avatar-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #373a4b 0%, #1c1d28 100%);
+      border: 1px solid var(--border-raised);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .user-meta-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .user-name-text {
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .user-role-text {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .footer-icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      transition: color 140ms var(--ease-craft), background-color 140ms var(--ease-craft);
+    }
+    .footer-icon-btn:hover {
+      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    /* ==========================================================================
+       CANVAS PRINCIPAL (DERECHO)
+       ========================================================================== */
+    .main-viewport {
+      flex: 1;
+      padding: 24px 32px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .main-viewport::-webkit-scrollbar {
+      width: 6px;
+    }
+    .main-viewport::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+    }
+
+    /* Barra Superior y Breadcrumb */
+    .top-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .breadcrumb-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+    }
+
+    .breadcrumb-segment {
+      color: var(--text-muted);
+    }
+    .breadcrumb-current {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .top-controls-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiet-select-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-row);
+      padding: 6px 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 140ms var(--ease-craft);
+    }
+    .quiet-select-pill:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      color: var(--text-primary);
+    }
+
+    .action-cta-button {
+      background: var(--bg-raised);
+      border: 1px solid var(--border-raised);
+      box-shadow: var(--highlight-top);
+      border-radius: var(--radius-row);
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-craft);
+    }
+    .action-cta-button:hover {
+      background: #282b3b;
+    }
+
+    /* Titular Bimodal */
+    .temporal-headline {
+      font-size: 30px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+    .month-accent {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .year-muted {
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+
+    /* ==========================================================================
+       FILA DE STAT CARDS (3 Tarjetas Limpias + 1 Momento Físico)
+       ========================================================================== */
+    .stat-cards-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .dashboard-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+      position: relative;
+      transition: border-color 140ms var(--ease-craft);
+    }
+    .dashboard-card:hover {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .card-label-heading {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-primary-number {
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.1;
+      margin-bottom: 8px;
+      letter-spacing: -0.015em;
+    }
+
+    .card-delta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+    .delta-positive-val {
+      color: var(--color-whatsapp);
+      font-weight: 500;
+    }
+    .delta-context-ref {
+      color: var(--text-muted);
+    }
+
+    /* Momento Físico: Terminal Isométrico de Línea Verificada WhatsApp */
+    .verified-line-layout {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .terminal-stage-3d {
+      position: relative;
+      width: 146px;
+      height: 82px;
+      flex-shrink: 0;
+    }
+
+    .meta-verified-card {
+      position: absolute;
+      width: 128px;
+      height: 72px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #242633 0%, #13141b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      right: 4px;
+      top: 5px;
+      transform: rotate(3deg);
+      transition: transform 200ms var(--ease-craft);
+    }
+    .meta-verified-card:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .verified-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .verified-meta-badge {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 8px;
+      font-weight: 600;
+      color: #34d399;
+      letter-spacing: 0.02em;
+    }
+
+    .verified-shield-icon {
+      width: 10px;
+      height: 10px;
+      fill: #34d399;
+    }
+
+    .verified-chip {
+      width: 11px;
+      height: 9px;
+      background: #737785;
+      border-radius: 2px;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+    }
+
+    .verified-id-number {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 8.5px;
+      color: rgba(255, 255, 255, 0.7);
+      letter-spacing: 0.08em;
+    }
+
+    .verified-footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.5px;
+      color: var(--text-muted);
+    }
+
+    .verified-signal-wave {
+      display: flex;
+      gap: 2px;
+      align-items: flex-end;
+      height: 8px;
+    }
+    .signal-bar {
+      width: 2px;
+      background: #34d399;
+      border-radius: 1px;
+    }
+    .signal-bar:nth-child(1) { height: 3px; }
+    .signal-bar:nth-child(2) { height: 5px; }
+    .signal-bar:nth-child(3) { height: 7px; }
+
+    /* ==========================================================================
+       GRÁFICO DOMINANTE (ONE CHART OWNS THE CANVAS)
+       ========================================================================== */
+    .dominant-chart-panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .chart-title-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-primary-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .chart-big-number {
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+      margin-bottom: 4px;
+    }
+
+    .chart-meta-context {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chart-meta-context .trend-positive {
+      color: var(--color-whatsapp);
+      font-weight: 500;
+    }
+
+    /* Leyenda de Canales Omnicanal */
+    .channels-legend-deck {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .legend-channel-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .legend-color-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+    .legend-color-dot.whatsapp  { background-color: var(--color-whatsapp); }
+    .legend-color-dot.instagram { background-color: var(--color-instagram); }
+    .legend-color-dot.ai        { background-color: var(--color-ai); }
+    .legend-color-dot.inbound   { background-color: var(--color-inbound); }
+
+    /* Escenario SVG del Gráfico Dominante */
+    .svg-chart-viewport {
+      width: 100%;
+      height: 250px;
+      position: relative;
+    }
+
+    .chart-svg-element {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* ==========================================================================
+       FILA SECUNDARIA: LISTAS DE BARRAS & TABLA OPERATIVA
+       ========================================================================== */
+    .secondary-metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 14px;
+    }
+
+    .sub-panel-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sub-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sub-panel-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .sub-panel-action {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 140ms var(--ease-craft);
+    }
+    .sub-panel-action:hover {
+      color: var(--text-primary);
+    }
+
+    /* Lista de Barras de Pipeline */
+    .pipeline-stage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pipeline-stage-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .stage-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .stage-name {
+      color: var(--text-secondary);
+    }
+
+    .stage-metrics {
+      display: flex;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+    .stage-deals {
+      color: var(--text-muted);
+    }
+    .stage-value {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .stage-track-bg {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .stage-fill-bar {
+      height: 100%;
+      border-radius: 2px;
+      background-color: var(--color-ai);
+    }
+
+    /* Tabla de Despachos en Vivo */
+    .dispatch-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .dispatch-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .dispatch-table td {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .dispatch-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .contact-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .channel-micro-badge {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .channel-micro-badge.wa {
+      background: rgba(52, 211, 153, 0.12);
+      color: #34d399;
+    }
+    .channel-micro-badge.ig {
+      background: rgba(244, 114, 182, 0.12);
+      color: #f472b6;
+    }
+
+    .agent-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--color-ai);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(56, 189, 248, 0.18);
+    }
+
+    .deal-sum {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .status-badge-clean {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+    }
+    .status-badge-clean .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+    .status-badge-clean.closed {
+      color: var(--color-whatsapp);
+    }
+    .status-badge-clean.closed .dot {
+      background: var(--color-whatsapp);
+    }
+    .status-badge-clean.routing {
+      color: var(--color-ai);
+    }
+    .status-badge-clean.routing .dot {
+      background: var(--color-ai);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       MARCO PRINCIPAL DEL DASHBOARD
+       ========================================================================== -->
+  <div class="dashboard-frame">
+
+    <!-- ========================================================================
+         SIDEBAR IZQUIERDO — QUIET CHROME PURO
+         ======================================================================== -->
+    <aside class="sidebar">
+
+      <!-- Header de Marca: DeviaCRM + Meta Tech Provider -->
+      <div class="brand-header">
+        <a href="#dashboard" class="brand-identity">
+          <div class="brand-monogram">{D}</div>
+          <div class="brand-name-group">
+            <div class="brand-title-row">
+              <span class="brand-name">Devia<span>CRM</span></span>
+              <span class="meta-provider-pill">Meta Tech</span>
+            </div>
+          </div>
+        </a>
+        <button class="sidebar-collapse-toggle" aria-label="Colapsar menú lateral" title="Colapsar menú lateral">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <line x1="9" y1="3" x2="9" y2="21"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Buscador Rápido con Atajo de Teclado -->
+      <div class="search-container">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" class="search-input" placeholder="Buscar contactos o tratos..." aria-label="Buscar contactos o tratos" />
+        <div class="keycap-container">
+          <span class="keycap">⌘</span>
+          <span class="keycap">K</span>
+        </div>
+      </div>
+
+      <!-- Contenedor con Scroll Limpio -->
+      <div class="sidebar-nav-scroll">
+
+        <!-- Sección 1: Operaciones Principales -->
+        <div class="sidebar-section-label">Operaciones</div>
+        <ul class="nav-items-list">
+          <li>
+            <a href="#dashboard" class="nav-link active">
+              <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#contacts" class="nav-link">
+              <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              <span>Contactos</span>
+              <span class="nav-badge-count tabular-num">4,821</span>
+            </a>
+          </li>
+          <li>
+            <a href="#companies" class="nav-link">
+              <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/>
+                <line x1="9" y1="22" x2="9" y2="22.01"/>
+                <line x1="15" y1="22" x2="15" y2="22.01"/>
+                <line x1="9" y1="6" x2="9" y2="6.01"/>
+                <line x1="15" y1="6" x2="15" y2="6.01"/>
+                <line x1="9" y1="10" x2="9" y2="10.01"/>
+                <line x1="15" y1="10" x2="15" y2="10.01"/>
+                <line x1="9" y1="14" x2="9" y2="14.01"/>
+                <line x1="15" y1="14" x2="15" y2="14.01"/>
+              </svg>
+              <span>Empresas</span>
+              <span class="nav-badge-count tabular-num">640</span>
+            </a>
+          </li>
+          <li>
+            <a href="#pipelines" class="nav-link">
+              <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+              </svg>
+              <span>Pipelines</span>
+              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Sección 2: Canales y Automatización Omnicanal -->
+        <div class="sidebar-section-label">Canales & Agentes</div>
+        <ul class="nav-items-list">
+          <li>
+            <a href="#whatsapp" class="nav-link">
+              <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>WhatsApp Business</span>
+              <span class="nav-unread-dot"></span>
+              <span class="nav-badge-count tabular-num">28</span>
+            </a>
+          </li>
+          <li>
+            <a href="#instagram" class="nav-link">
+              <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+              <span>Instagram Direct</span>
+              <span class="nav-badge-count tabular-num">12</span>
+            </a>
+          </li>
+          <li>
+            <a href="#agents" class="nav-link">
+              <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="10" rx="2"/>
+                <circle cx="12" cy="5" r="2"/>
+                <path d="M12 7v4"/>
+                <line x1="8" y1="16" x2="8" y2="16"/>
+                <line x1="16" y1="16" x2="16" y2="16"/>
+              </svg>
+              <span>Agentes Autónomos</span>
+              <span class="nav-badge-count tabular-num">99.4%</span>
+            </a>
+          </li>
+          <li>
+            <a href="#calendar" class="nav-link">
+              <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <span>Calendario</span>
+              <span class="nav-badge-count tabular-num">3</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Sección 3: Telemetría de Red y Enlaces Meta Graph API -->
+        <div class="sidebar-section-label">Telemetría de Red</div>
+        <div class="channel-status-list">
+          <div class="channel-row">
+            <span class="status-dot-pulse green"></span>
+            <span>Meta WABA Cloud</span>
+            <span class="channel-latency tabular-num">38ms</span>
+          </div>
+          <div class="channel-row">
+            <span class="status-dot-pulse green"></span>
+            <span>Instagram Graph v26</span>
+            <span class="channel-latency tabular-num">Conectado</span>
+          </div>
+          <div class="channel-row">
+            <span class="status-dot-pulse cyan"></span>
+            <span>AI Dispatch Engine</span>
+            <span class="channel-latency tabular-num">Activo</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer del Sidebar con Perfil de Usuario -->
+      <div class="sidebar-footer">
+        <a href="#profile" class="user-profile-badge">
+          <div class="user-avatar-circle">MR</div>
+          <div class="user-meta-info">
+            <span class="user-name-text">Matias Riscossa</span>
+            <span class="user-role-text">Devia Agency</span>
+          </div>
+        </a>
+        <div class="footer-actions">
+          <button class="footer-icon-btn" aria-label="Ajustes de la plataforma" title="Ajustes">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ========================================================================
+         CANVAS PRINCIPAL (DERECHO) — DATOS Y ARTESANÍA VISUAL
+         ======================================================================== -->
+    <main class="main-viewport">
+
+      <!-- Barra de Acción y Breadcrumb -->
+      <div class="top-action-bar">
+        <div class="breadcrumb-row">
+          <span class="breadcrumb-segment">DeviaCRM</span>
+          <span>/</span>
+          <span class="breadcrumb-segment">Operaciones</span>
+          <span>/</span>
+          <span class="breadcrumb-current">Consola General</span>
+        </div>
+
+        <div class="top-controls-group">
+          <div class="quiet-select-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span>Últimos 30 días</span>
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+
+          <button class="action-cta-button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            <span>Nueva Conversación</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Titular Bimodal -->
+      <h1 class="temporal-headline">
+        <span class="month-accent">Noviembre</span>
+        <span class="year-muted">2026</span>
+      </h1>
+
+      <!-- Fila de Stat Cards con 1 Momento Físico Integrado -->
+      <section class="stat-cards-grid" aria-label="Métricas Principales">
+
+        <!-- Card 1: Momento Físico (Línea Verificada WhatsApp / Meta Partner) -->
+        <article class="dashboard-card verified-line-layout">
+          <div>
+            <div class="card-label-heading">
+              <span>Conversaciones WhatsApp</span>
+            </div>
+            <div class="card-primary-number tabular-num">18,420</div>
+            <div class="card-delta-row">
+              <span class="delta-positive-val tabular-num">+14.2%</span>
+              <span class="delta-context-ref">vs mes anterior</span>
+            </div>
+          </div>
+
+          <!-- Escenario 3D Isométrico de la Credencial Verificada de Meta -->
+          <div class="terminal-stage-3d">
+            <div class="meta-verified-card">
+              <div class="verified-header-row">
+                <div class="verified-meta-badge">
+                  <svg class="verified-shield-icon" viewBox="0 0 24 24">
+                    <path d="M12 2L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-3zm-2 16l-4-4 1.41-1.41L10 15.17l6.59-6.59L18 10l-8 8z"/>
+                  </svg>
+                  <span>META VERIFIED</span>
+                </div>
+                <div class="verified-chip"></div>
+              </div>
+              <div class="verified-id-number tabular-num font-mono">WABA-9471254</div>
+              <div class="verified-footer-row">
+                <span>API v26 · 38ms</span>
+                <div class="verified-signal-wave">
+                  <div class="signal-bar"></div>
+                  <div class="signal-bar"></div>
+                  <div class="signal-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Pipeline en Negociación -->
+        <article class="dashboard-card">
+          <div class="card-label-heading">
+            <span>Pipeline en Negociación</span>
+          </div>
+          <div class="card-primary-number tabular-num">$248,500</div>
+          <div class="card-delta-row">
+            <span class="delta-positive-val tabular-num">+8.6%</span>
+            <span class="delta-context-ref">34 tratos activos</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Tasa de Despacho IA -->
+        <article class="dashboard-card">
+          <div class="card-label-heading">
+            <span>Resolución de Agentes IA</span>
+          </div>
+          <div class="card-primary-number tabular-num">99.4%</div>
+          <div class="card-delta-row">
+            <span class="delta-positive-val tabular-num">12,890</span>
+            <span class="delta-context-ref">consultas autónomas</span>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- ======================================================================
+           GRÁFICO DOMINANTE (ONE CHART OWNS THE CANVAS)
+           ====================================================================== -->
+      <section class="dominant-chart-panel" aria-label="Flujo de Conversaciones e Ingresos">
+        
+        <div class="chart-header-row">
+          <div class="chart-title-group">
+            <div class="chart-primary-label">Flujo de Conversaciones y Conversiones Omnicanal</div>
+            <div class="chart-big-number tabular-num">$124,860 <span style="font-size: 15px; font-weight: 400; color: var(--text-muted);">USD cerrados</span></div>
+            <div class="chart-meta-context">
+              <span class="trend-positive tabular-num">↑ 4.2%</span>
+              <span>vs período anterior · 48,230 interacciones totales</span>
+            </div>
+          </div>
+
+          <!-- Leyenda Multicanal con Puntos de Color -->
+          <div class="channels-legend-deck">
+            <div class="legend-channel-item">
+              <span class="legend-color-dot whatsapp"></span>
+              <span>WhatsApp (62%)</span>
+            </div>
+            <div class="legend-channel-item">
+              <span class="legend-color-dot instagram"></span>
+              <span>Instagram (24%)</span>
+            </div>
+            <div class="legend-channel-item">
+              <span class="legend-color-dot ai"></span>
+              <span>Agentes IA (88% res)</span>
+            </div>
+            <div class="legend-channel-item">
+              <span class="legend-color-dot inbound"></span>
+              <span>Inbound Orgánico</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Escenario Gráfico SVG con Curvas Gaussianas y Espejo Inferior -->
+        <div class="svg-chart-viewport">
+          <svg class="chart-svg-element" viewBox="0 0 940 250" preserveAspectRatio="none">
+            <defs>
+              <!-- Filtro de Resplandor Capilar Suave (0.8px) -->
+              <filter id="craft-glow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+
+              <!-- Gradientes de Relleno Translúcido Pobre en Opacidad (Anti-Slop) -->
+              <linearGradient id="grad-wa" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#34d399" stop-opacity="0.15" />
+                <stop offset="100%" stop-color="#34d399" stop-opacity="0.0" />
+              </linearGradient>
+              <linearGradient id="grad-ig" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f472b6" stop-opacity="0.10" />
+                <stop offset="100%" stop-color="#f472b6" stop-opacity="0.0" />
+              </linearGradient>
+              <linearGradient id="grad-ai" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.10" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Líneas de Guía Horizontales Sutiles -->
+            <g stroke="rgba(255, 255, 255, 0.04)" stroke-dasharray="3,3">
+              <line x1="70" y1="30" x2="920" y2="30" />
+              <line x1="70" y1="70" x2="920" y2="70" />
+              <line x1="70" y1="110" x2="920" y2="110" />
+              <line x1="70" y1="150" x2="920" y2="150" stroke="rgba(255, 255, 255, 0.08)" stroke-dasharray="none" />
+              <line x1="70" y1="190" x2="920" y2="190" />
+              <line x1="70" y1="225" x2="920" y2="225" />
+            </g>
+
+            <!-- Etiquetas del Eje Y (JetBrains Mono tabular) -->
+            <g font-family="JetBrains Mono" font-size="9" fill="#585966" text-anchor="end">
+              <text x="56" y="34">160k</text>
+              <text x="56" y="74">120k</text>
+              <text x="56" y="114">80k</text>
+              <text x="56" y="153">0</text>
+              <text x="56" y="193">-40k</text>
+              <text x="56" y="228">-80k</text>
+            </g>
+
+            <!-- Curvas Espejadas Inferiores en Tono Carbón/Grafito Neutral (Drop-offs / Tiempos) -->
+            <g fill="none" stroke="#252733" stroke-width="1.5" opacity="0.8">
+              <path d="M 120 150 Q 520 235 840 150" />
+              <path d="M 120 150 Q 520 215 840 150" stroke="#2c2f3d" />
+              <path d="M 120 150 Q 520 195 840 150" stroke="#34384a" />
+              <path d="M 120 150 Q 520 175 840 150" stroke="#3d4256" />
+            </g>
+
+            <!-- Curva 4: Inbound Web (Violeta Suave) -->
+            <path d="M 120 150 C 260 148, 380 135, 520 135 C 660 135, 760 148, 840 150"
+                  fill="none" stroke="#a78bfa" stroke-width="1.8" filter="url(#craft-glow)" opacity="0.85" />
+
+            <!-- Curva 3: Instagram Direct (Rosa Coral Suave) -->
+            <path d="M 120 150 C 260 145, 380 115, 520 115 C 660 115, 760 145, 840 150"
+                  fill="none" stroke="#f472b6" stroke-width="2.2" filter="url(#craft-glow)" />
+
+            <!-- Curva 2: Agentes IA (Cian Instrumental) -->
+            <path d="M 120 150 C 260 140, 380 85, 520 85 C 660 85, 760 140, 840 150"
+                  fill="none" stroke="#38bdf8" stroke-width="2.4" filter="url(#craft-glow)" />
+
+            <!-- Curva 1: WhatsApp Business (Esmeralda Principal Mate con Glow) -->
+            <path d="M 120 150 C 260 135, 380 50, 520 50 C 660 50, 760 135, 840 150"
+                  fill="none" stroke="#34d399" stroke-width="2.8" filter="url(#craft-glow)" />
+
+            <!-- Puntos de Vértice en Noviembre (Pico Operativo) -->
+            <circle cx="520" cy="50" r="3.5" fill="#34d399" stroke="#161720" stroke-width="2" />
+            <circle cx="520" cy="85" r="3.5" fill="#38bdf8" stroke="#161720" stroke-width="2" />
+            <circle cx="520" cy="115" r="3" fill="#f472b6" stroke="#161720" stroke-width="2" />
+            <circle cx="520" cy="135" r="3" fill="#a78bfa" stroke="#161720" stroke-width="2" />
+
+            <!-- Etiquetas del Eje X (Meses) -->
+            <g font-family="Inter" font-size="11" fill="#757684" text-anchor="middle">
+              <text x="120" y="166">Jul</text>
+              <text x="250" y="166">Ago</text>
+              <text x="380" y="166">Sep</text>
+              <text x="520" y="166" font-weight="600" fill="#ededed">Oct</text>
+              <text x="680" y="166">Nov</text>
+              <text x="840" y="166">Dic</text>
+            </g>
+          </svg>
+        </div>
+
+      </section>
+
+      <!-- ======================================================================
+           FILA SECUNDARIA: LISTAS DE BARRAS & TABLA OPERATIVA
+           ====================================================================== -->
+      <section class="secondary-metrics-grid" aria-label="Desglose Operativo">
+
+        <!-- Panel Izquierdo: Salud de Pipelines por Etapa (Bar List sobria) -->
+        <article class="sub-panel-card">
+          <div class="sub-panel-header">
+            <span class="sub-panel-title">Pipelines por Etapa (SwaS)</span>
+            <a href="#pipelines" class="sub-panel-action">Ver tratos →</a>
+          </div>
+
+          <div class="pipeline-stage-list">
+            <!-- Etapa 1 -->
+            <div class="pipeline-stage-item">
+              <div class="stage-label-row">
+                <span class="stage-name">Diagnóstico Inicial SPICED</span>
+                <div class="stage-metrics">
+                  <span class="stage-deals tabular-num">14 tratos</span>
+                  <span class="stage-value tabular-num">$42,000</span>
+                </div>
+              </div>
+              <div class="stage-track-bg">
+                <div class="stage-fill-bar" style="width: 85%; background-color: var(--color-ai);"></div>
+              </div>
+            </div>
+
+            <!-- Etapa 2 -->
+            <div class="pipeline-stage-item">
+              <div class="stage-label-row">
+                <span class="stage-name">Demo de Solución & Arquitectura</span>
+                <div class="stage-metrics">
+                  <span class="stage-deals tabular-num">9 tratos</span>
+                  <span class="stage-value tabular-num">$88,500</span>
+                </div>
+              </div>
+              <div class="stage-track-bg">
+                <div class="stage-fill-bar" style="width: 65%; background-color: var(--color-pipeline);"></div>
+              </div>
+            </div>
+
+            <!-- Etapa 3 -->
+            <div class="pipeline-stage-item">
+              <div class="stage-label-row">
+                <span class="stage-name">Propuesta Comercial Enterprise</span>
+                <div class="stage-metrics">
+                  <span class="stage-deals tabular-num">6 tratos</span>
+                  <span class="stage-value tabular-num">$64,000</span>
+                </div>
+              </div>
+              <div class="stage-track-bg">
+                <div class="stage-fill-bar" style="width: 45%; background-color: var(--color-whatsapp);"></div>
+              </div>
+            </div>
+
+            <!-- Etapa 4 -->
+            <div class="pipeline-stage-item">
+              <div class="stage-label-row">
+                <span class="stage-name">Negociación de Cierre / Legal</span>
+                <div class="stage-metrics">
+                  <span class="stage-deals tabular-num">5 tratos</span>
+                  <span class="stage-value tabular-num">$54,000</span>
+                </div>
+              </div>
+              <div class="stage-track-bg">
+                <div class="stage-fill-bar" style="width: 35%; background-color: var(--color-whatsapp);"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Panel Derecho: Últimos Despachos Omnicanal en Vivo (Tabla Limpia) -->
+        <article class="sub-panel-card">
+          <div class="sub-panel-header">
+            <span class="sub-panel-title">Despachos Omnicanal en Vivo</span>
+            <span style="font-size: 11px; color: var(--color-whatsapp); font-family: 'JetBrains Mono', monospace;">● Sincronizado</span>
+          </div>
+
+          <table class="dispatch-table">
+            <thead>
+              <tr>
+                <th>Contacto</th>
+                <th>Agente IA</th>
+                <th>Canal</th>
+                <th>Valor Estimado</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="contact-cell">
+                    <span class="channel-micro-badge wa">W</span>
+                    <span>Carlos Benítez (Logística Sur)</span>
+                  </div>
+                </td>
+                <td><span class="agent-tag">Agente-Ventas</span></td>
+                <td>WhatsApp</td>
+                <td class="deal-sum tabular-num">$14,500</td>
+                <td>
+                  <span class="status-badge-clean closed">
+                    <span class="dot"></span>
+                    <span>Cerrado</span>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="contact-cell">
+                    <span class="channel-micro-badge ig">I</span>
+                    <span>Dra. Elena Ramos (Clínica Bio)</span>
+                  </div>
+                </td>
+                <td><span class="agent-tag">Agente-Triage</span></td>
+                <td>Instagram</td>
+                <td class="deal-sum tabular-num">$8,200</td>
+                <td>
+                  <span class="status-badge-clean routing">
+                    <span class="dot"></span>
+                    <span>Enrutado</span>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="contact-cell">
+                    <span class="channel-micro-badge wa">W</span>
+                    <span>Martín Morales (FinTech AR)</span>
+                  </div>
+                </td>
+                <td><span class="agent-tag">Agente-Enterprise</span></td>
+                <td>WhatsApp</td>
+                <td class="deal-sum tabular-num">$28,000</td>
+                <td>
+                  <span class="status-badge-clean routing">
+                    <span class="dot"></span>
+                    <span>Demo Agendada</span>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="contact-cell">
+                    <span class="channel-micro-badge wa">W</span>
+                    <span>Sofía Valenzuela (Retail Hub)</span>
+                  </div>
+                </td>
+                <td><span class="agent-tag">Agente-Soporte</span></td>
+                <td>WhatsApp</td>
+                <td class="deal-sum tabular-num">$12,000</td>
+                <td>
+                  <span class="status-badge-clean closed">
+                    <span class="dot"></span>
+                    <span>Resuelto (3m)</span>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+      </section>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
