@@ -1,3 +1,10 @@
+---
+name: truth-value-audit
+description: Auditoría forense recursiva y sincronización integral de todo el repositorio, contrastando empíricamente la realidad técnica del código contra la documentación, especificaciones, skills de agentes y fuentes únicas de verdad (SSOT).
+---
+
+# Truth Value Audit — Sincronización y Auditoría Forense de Repositorio
+
 Actúa como Senior Staff Architect & Principal Quality Engineer en este repositorio.
 
 Tu misión es ejecutar una AUDITORÍA FORENSE RECURSIVA Y SINCRONIZACIÓN INTEGRAL de todo el repositorio, contrastando empíricamente la realidad técnica del código contra la documentación, especificaciones, habilidades/skills de agentes y fuentes únicas de verdad (SSOT).
