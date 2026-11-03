@@ -1,6 +1,6 @@
 ---
 name: anti-slop
-description: Sistema Definitivo de Ingeniería Anti-Slop para Desarrolladores FullStack y Agentes de Código de IA. Fusiona, unifica y reemplaza todos los repositorios anti-slop previos. Elimina patrones genéricos de IA en diseño de UI/Visual (40 reglas, Estándar de Artesanía C-1..C-5, Fórmula de Dirección en 5 Líneas, Pipeline de Rediseño en 9 Pasos, Quiet Chrome, Ley del Radio Anidado, Selectores de Vitalidad, Puerta de Entrega), código y arquitectura TypeScript/JavaScript (18 reglas AST de Oxlint, no-widening, no-module-mocking, no reductores cuadráticos, reglas Effect, comentarios de seguridad), redacción y copywriting (Prueba del Horóscopo, más de 50 patrones léxicos y estructurales, puntuación cuantificable de slop, actualización con Wikipedia), higiene de comentarios de código, accesibilidad WCAG 2.2, diseño adaptable, rendimiento Web Vitals y herramientas Playwright (snapshot y story video).
+description: Sistema Definitivo de Ingeniería Anti-Slop para Desarrolladores FullStack y Agentes de Código de IA. Fusiona, unifica y reemplaza todos los repositorios anti-slop previos. Elimina patrones genéricos de IA en diseño de UI/Visual (40 reglas, Estándar de Artesanía C-1..C-5, Fórmula de Dirección en 5 Líneas, Pipeline de Rediseño en 9 Pasos, Quiet Chrome, Ley del Radio Anidado, Selectores de Vitalidad, Puerta de Entrega), código y arquitectura TypeScript/JavaScript (18 reglas AST de Oxlint, no-widening, no-module-mocking, no reductores cuadráticos, reglas Effect, comentarios de seguridad), microcopy de interfaz (R-15 CTAs orientados a la acción, R-02 sin guiones largos en UI, sentence case y sin emojis en navbar; delegando la redacción extensa en humanizer-unslop), higiene de comentarios de código en codebase, accesibilidad WCAG 2.2, diseño adaptable, rendimiento Web Vitals y herramientas Playwright (snapshot y story video).
 user-invocable: true
 allowed-tools: Read Write Edit Glob Grep Bash
 ---
@@ -8,7 +8,7 @@ allowed-tools: Read Write Edit Glob Grep Bash
 # Sistema Definitivo de Ingeniería Anti-Slop
 
 > **Un Filtro, No una Guía de Estilo. Artesanía Sobre Valores por Defecto. Evidencia Sobre Suposiciones.**
-> El sistema único, autoritativo y unificado que gobierna UI, código TypeScript/JavaScript, textos y redacción, comentarios de código, accesibilidad, maquetación móvil y rendimiento en todos los proyectos de software.
+> El sistema único, autoritativo y unificado que gobierna UI, código TypeScript/JavaScript, microcopy de componentes, comentarios de código, accesibilidad, maquetación móvil y rendimiento en todos los proyectos de software.
 
 ---
 
@@ -54,7 +54,7 @@ Esta skill principal se apoya en 10 módulos de referencia completos en [referen
 | **Diseño de UI y Visual** | [01-ui-design-rules.md](references/01-ui-design-rules.md) | Al diseñar interfaces, paletas de colores, layouts, sombras, iconos, botones, tarjetas, temas y ejecutar la Puerta de Entrega. |
 | **Artesanía Visual & Rediseño** | [10-visual-craft-unslopping.md](references/10-visual-craft-unslopping.md) | Al formular la Dirección en 5 Líneas, aplicar el Pipeline de 9 Pasos, rampas Quiet Chrome, radios anidados, prompts visuales y morphing story. |
 | **Código y Reglas Oxlint AST** | [02-code-architecture-oxlint.md](references/02-code-architecture-oxlint.md) | Al escribir TypeScript/JavaScript, tipar límites de datos, escribir reductores, diseñar costuras de prueba y arquitectura Effect. |
-| **Redacción y Textos** | [03-copywriting-prose-patterns.md](references/03-copywriting-prose-patterns.md) | Al redactar landing pages, titulares, llamadas a la acción (CTAs), documentación, eliminar dejos de IA y calcular puntuación de slop. |
+| **Microcopy de UI & Delimitación SSOT** | [03-copywriting-prose-patterns.md](references/03-copywriting-prose-patterns.md) | Al redactar microcopy de botones, CTAs de acción (R-15), títulos de componentes y delegar prosa en humanizer-unslop. |
 | **Comentarios de Código** | [04-code-comment-hygiene.md](references/04-code-comment-hygiene.md) | Al limpiar comentarios en el código, retirar narraciones/banners de IA y preservar invariantes arquitectónicas y de seguridad. |
 | **Accesibilidad (A11y)** | [05-accessibility-a11y-wcag.md](references/05-accessibility-a11y-wcag.md) | Al calcular ratios de contraste, navegación por teclado, trampas de foco, enlaces de salto, semántica ARIA y affordances. |
 | **Diseño Móvil y Reflujo** | [06-mobile-responsive-reflow.md](references/06-mobile-responsive-reflow.md) | Al estructurar adaptación responsive, tipografía fluida `clamp()`, viewport dinámico `dvh`, áreas táctiles de 44px y menús móviles. |
@@ -78,7 +78,6 @@ Las herramientas automatizadas se encuentran en [scripts/](scripts/) listas para
   ```bash
   node skills/anti-slop/scripts/oxlint-installer.mjs tools/oxlint/anti-slop
   ```
-- **`scripts/pattern-refresh.py`:** Se conecta a la API de Wikipedia (`Wikipedia:Signs_of_AI_writing` y `Wikipedia:WikiProject_AI_Cleanup`) para recolectar patrones lingüísticos emergentes de IA.
 - **`scripts/snapshot.mjs`:** Descarga cualquier página web en vivo y la convierte en un archivo HTML completamente autocontenido con Data URIs y captura testigo `.live.png` para rediseños offline:
   ```bash
   node skills/anti-slop/scripts/snapshot.mjs https://ejemplo.com original.html --dark
@@ -191,22 +190,18 @@ El plugin AST integrado (`assets/anti-slop/`) aplica 18 reglas genéricas y 5 re
 
 ---
 
-## 7. Dominio 3: Textos, Copywriting e Higiene de Prosa
+## 7. Dominio 3: Microcopy de UI y Delimitación SSOT
 
 Gobernado por [references/03-copywriting-prose-patterns.md](references/03-copywriting-prose-patterns.md).
 
-- **La Prueba del Horóscopo:** Rechaza textos universales e intercambiables. Fundamenta cada frase en herramientas específicas, métricas, restricciones y perspectiva de primera mano.
-- **Dejos Lingüísticos de IA (Más de 50 Patrones):**
-  - Elimina cúmulos de vocabulario de Nivel 1 (*delve, leverage, tapestry, vibrant, realm, navigate, underscore, testament, ever-evolving, seamless*).
-  - Erradica ráfagas de oraciones staccato ("Corto. Contundente. Agotador.").
-  - Varía la longitud de las oraciones (evita la uniformidad de 10 a 15 palabras por frase).
-  - Rompe el paralelismo negativo ("No se trata de X, se trata de Y" -> expresa Y directamente).
-  - Elimina la personalidad impostada y el encuadre egocéntrico del autor.
-  - Erradica afirmaciones finales complacientes ("...y eso es algo bueno").
-  - Señala la precisión inventada (estadísticas no citadas como 47% o 3.2x).
-  - Elimina el guion largo en textos creados por el agente (R-02).
-- **Puntuación Cuantificable de Slop:**
-  - 0–5: Riesgo Bajo (Voz Auténtica) | 6–12: Riesgo Medio | 13+: Riesgo Alto (Slop Severo).
+- **Contrato de Delegación SSOT:** Toda redacción editorial extensa, landing pages, documentación de fondo, dejos lingüísticos de IA, Prueba del Horóscopo y cálculo cuantitativo de Slop Score son competencia exclusiva de la skill [`humanizer-unslop`](file:///c:/Users/devia/Documents/Developer-Proyects/Devia_Meta-Skills/.agents/skills/humanizer-unslop/SKILL.md).
+- **Reglas Canónicas de Microcopy de Interfaz:**
+  - **R-15 (CTAs Orientados a la Acción):** Verbos y sustantivos que declaren la acción concreta en botones (`[ Descargar v2.4 ]`, `[ Ver diff del esquema ]`); prohibido "Empezar" o "Saber más".
+  - **R-02 (Prohibición de Guion Largo en UI):** Cero em-dashes (`—`) en botones, tooltips, modales y etiquetas. Usar comas o dos puntos.
+  - **Tipografía y Sentence Case:** Mayúscula inicial solo en la primera palabra de botones y títulos de controles (`Guardar cambios`, nunca `Guardar Cambios`).
+  - **Cero Puntos Finales:** Prohibidos en badges, pills, tooltips y etiquetas cortas.
+  - **Higiene en Cromo:** Erradicación de emojis en pestañas/navegación y saludos decorativos ("Welcome back 👋").
+  - **Marcadores Transparentes:** Cifras y logos pendientes se señalan con `[REAL DATA]` o `[LOGO]`, nunca con estadísticas o testimonios inventados (R-17, R-18, R-38).
 
 ---
 
@@ -283,10 +278,10 @@ Antes de entregar cualquier tarea, ejecuta y emite el **Reporte de Puerta de Ent
 - Ley del Radio Anidado Verificada (inner = outer - padding >= 4px): SÍ
 - Pipeline de 9 Pasos Ejecutado Secuencialmente: SÍ
 
-#### Bloque 4: Calidad en Arquitectura de Código y Texto
+#### Bloque 4: Calidad en Arquitectura de Código, Microcopy y Texto
 - Reglas AST Aplicadas vía Oxlint: PASS (no-array-filter-map, no-reduce-accumulator-copy, no-known-value-widening)
 - Comentarios de Seguridad en Aserciones: PASS (Aserciones no constantes cuentan con comentarios // SAFETY:)
-- Prueba del Horóscopo Aprobada: PASS (Texto específico del dominio, basado en restricciones reales)
-- Puntuación de Slop: 0 (Riesgo Bajo, voz auténtica)
-- Higiene de Comentarios Verificada: PASS (Cero narraciones de IA; invariantes arquitectónicas preservadas)
+- Microcopy de UI Verificado: PASS (Acciones concretas R-15, sin guiones largos R-02, sentence case, sin emojis en navbar)
+- Higiene de Comentarios de Código Verificada: PASS (Cero narraciones de IA; invariantes arquitectónicas y de seguridad preservadas)
+- Prosa General y Documentación Extensa: PASS (Conforme a humanizer-unslop; Prueba del Horóscopo superada, Slop Score ≤ 5)
 ```

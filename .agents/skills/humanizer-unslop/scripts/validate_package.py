@@ -38,6 +38,7 @@ EXPECTED_REFERENCES = [
 
 EXPECTED_SCRIPTS = [
     "scan.py",
+    "pattern-refresh.py",
     "humanize_core.py",
     "stylometry_tool.py",
     "validate_package.py",

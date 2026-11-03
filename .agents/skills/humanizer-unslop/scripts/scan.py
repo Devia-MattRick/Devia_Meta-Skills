@@ -203,6 +203,18 @@ SHAPE_ONE_LINE_CLOSER = re.compile(
     r"\n\n(?:That is the real win|Let that sink in|Read that again|That distinction matters|Esa es la verdadera clave|Piénsalo por un momento|Lee eso de nuevo)\.[ \t]*(?=\n|$)",
     re.IGNORECASE,
 )
+SHAPE_SMUG_CLOSER = re.compile(
+    r"(?:[—\-,\.]\s*and that(?:'s| is) (?:a good thing|exactly what you want)|[—\-,\.]\s*y eso es (?:algo bueno|exactamente lo que buscas))\b",
+    re.IGNORECASE,
+)
+SHAPE_BOLD_LIST = re.compile(
+    r"^\s*[-*]\s+\*\*[A-Za-z0-9áéíóúüñÁÉÍÓÚÜÑ\s]{2,25}:\*\*",
+    re.MULTILINE,
+)
+SHAPE_FABRICATED_PRECISION = re.compile(
+    r"\b(?:\d{2}\.\d%|aument(?:ó|aron)\s+un\s+\d{2}(?:\.\d)?%|ahorr(?:ó|aron)\s+más\s+de\s+\d{1,3},\d{3}\s+horas)\b",
+    re.IGNORECASE,
+)
 FENCED_CODE = re.compile(r"^```[^\n]*\n[\s\S]*?^```\s*$", re.MULTILINE)
 INLINE_CODE = re.compile(r"`[^`\n]+`")
 URL_PATTERN = re.compile(r"https?://[^\s)>\]]+")
@@ -219,6 +231,8 @@ class ScanReport:
     structural_tells: list[str] = field(default_factory=list)
     short_sentences: int = 0
     long_sentences: int = 0
+    slop_score: int = 0
+    slop_breakdown: list[tuple[str, int]] = field(default_factory=list)
 
     @property
     def passed(self) -> bool:
@@ -226,7 +240,17 @@ class ScanReport:
             len(self.high_hits) == 0
             and len(self.structural_tells) == 0
             and (self.total_sentences < 5 or self.sentence_length_stdev >= 6.0)
+            and self.slop_score <= 5
         )
+
+    @property
+    def risk_level(self) -> str:
+        if self.slop_score <= 5:
+            return "BAJO RIESGO (Voz Humana Auténtica)"
+        elif self.slop_score <= 12:
+            return "MEDIO RIESGO (Estructura de IA Detectable)"
+        else:
+            return "ALTO RIESGO (Slop Severo / IA Sin Editar)"
 
 
 def strip_protected(text: str) -> str:
@@ -250,11 +274,45 @@ def scan_text(text: str) -> ScanReport:
         for m in re.finditer(pat, clean_text, re.IGNORECASE | re.MULTILINE):
             report.medium_hits.append(m.group(0).strip())
 
-    # Structural tells
+    # Structural tells and scoring
+    score = 0
+    breakdown = []
+
     if SHAPE_NOT_JUST.search(clean_text):
         report.structural_tells.append("Formula: 'It's not just X, it's Y' / 'No es solo X, es Y'")
+        score += 3
+        breakdown.append(("Comparador / Paralelismo Negativo", 3))
+
     if SHAPE_ONE_LINE_CLOSER.search(text):
         report.structural_tells.append("Formula: Dramatic one-line closer")
+        score += 2
+        breakdown.append(("Cierre Dramático de Una Línea", 2))
+
+    if SHAPE_SMUG_CLOSER.search(clean_text):
+        report.structural_tells.append("Formula: Smug closer ('...y eso es algo bueno')")
+        score += 1
+        breakdown.append(("Afirmación Final Complaciente", 1))
+
+    if SHAPE_BOLD_LIST.search(text):
+        report.structural_tells.append("Formatting: Vertical list with bold inline headers")
+        score += 3
+        breakdown.append(("Lista Vertical con Cabeceras en Negrita", 3))
+
+    if SHAPE_FABRICATED_PRECISION.search(clean_text):
+        report.structural_tells.append("Precision: Fabricated or un-cited metric")
+        score += 2
+        breakdown.append(("Precisión Fabricada", 2))
+
+    if len(report.high_hits) >= 3:
+        score += 4
+        breakdown.append((f"Cúmulo de Dejos Nivel 1 ({len(report.high_hits)} hits)", 4))
+    elif len(report.high_hits) > 0:
+        score += len(report.high_hits) * 1
+        breakdown.append((f"Dejos Nivel 1 Aislados ({len(report.high_hits)} hits)", len(report.high_hits) * 1))
+
+    if len(report.medium_hits) >= 3:
+        score += 2
+        breakdown.append((f"Cúmulo de Hedges/Transiciones Nivel 2 ({len(report.medium_hits)} hits)", 2))
 
     # Sentence tokenization and burstiness analysis (Bilingual: handles .!? and ¿¡)
     raw_sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+|(?<=[¿¡])", clean_text) if s.strip()]
@@ -279,13 +337,39 @@ def scan_text(text: str) -> ScanReport:
         report.sentence_length_mean = float(word_counts[0])
         report.sentence_length_stdev = 0.0
 
+    # Detect staccato bursts: 3+ consecutive short sentences (<= 6 words each)
+    staccato_count = 0
+    current_short_streak = 0
+    for cnt in word_counts:
+        if 1 <= cnt <= 6:
+            current_short_streak += 1
+            if current_short_streak == 3:
+                staccato_count += 1
+        else:
+            current_short_streak = 0
+    if staccato_count > 0:
+        report.structural_tells.append(f"Cadence: Staccato burst ({staccato_count} incidents of 3+ short sentences)")
+        inc_score = 4 * min(staccato_count, 2)
+        score += inc_score
+        breakdown.append((f"Ráfagas Staccato ({staccato_count} incidentes)", inc_score))
+
+    # Sentence length uniformity check
+    if report.total_sentences >= 5 and report.sentence_length_stdev < 4.0:
+        report.structural_tells.append(f"Cadence: Sentence length uniformity (stdev={report.sentence_length_stdev:.2f} < 4.0)")
+        score += 3
+        breakdown.append(("Uniformidad en Longitud de Frases", 3))
+
+    report.slop_score = score
+    report.slop_breakdown = breakdown
+
     return report
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Scan text for AI slop and burstiness metrics.")
+    parser = argparse.ArgumentParser(description="Scan text for AI slop, burstiness, and slop scoring.")
     parser.add_argument("path", help="Path to markdown/text file, or '-' for stdin.")
     parser.add_argument("--strict", action="store_true", help="Fail if MEDIUM hits > 2 or stdev < 8.0.")
+    parser.add_argument("--score", action="store_true", help="Display full quantifiable Slop Score breakdown.")
     args = parser.parse_args()
 
     if args.path == "-":
@@ -308,6 +392,7 @@ def main() -> int:
     print(f"Sentence Length Mean: {report.sentence_length_mean:.1f} words")
     print(f"Sentence Length StDev (Burstiness): {report.sentence_length_stdev:.2f} (Target: >= 6.0, Ideal: >= 8.0)")
     print(f"Extremes: {report.short_sentences} short (<10w), {report.long_sentences} long (>25w)")
+    print(f"Slop Score: {report.slop_score} pts -> {report.risk_level}")
     print(f"-------------------------------------------------------")
 
     if report.high_hits:
@@ -328,6 +413,12 @@ def main() -> int:
         print(f"ℹ️ Medium-Severity Hedges/Fillers ({len(report.medium_hits)}):")
         for hit in report.medium_hits[:10]:
             print(f"   - {hit}")
+
+    if args.score and report.slop_breakdown:
+        print(f"-------------------------------------------------------")
+        print(f"📋 Slop Score Penalty Breakdown:")
+        for name, pts in report.slop_breakdown:
+            print(f"   + {pts} pts: {name}")
 
     print(f"-------------------------------------------------------")
     passed = report.passed

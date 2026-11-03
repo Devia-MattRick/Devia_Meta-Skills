@@ -145,3 +145,35 @@ El perfil de estilo de cualquier texto se extrae analíticamente a través de 17
 │ 17. and_but_opener_rate        │ Oraciones que inician con 'And' o 'But'│
 └────────────────────────────────┴───────────────────────────────────────┘
 ```
+
+---
+
+## 6. El Sistema Cuantificable de Puntuación de Slop (Slop Score)
+
+Mientras que las 17 métricas estilométricas y el vector DivEye analizan la distribución matemática, el **Slop Score** evalúa heurísticamente la presencia de vicios de alineación y retórica sintética mediante un sistema determinista de penalización por puntos.
+
+### 6.1 Tabla Canónica de Puntos de Penalización
+
+Al escanear un documento o pasaje (implementado en `scripts/scan.py --score`), se acumulan puntos de penalización según las infracciones identificadas:
+
+| Infracción / Patrón Detectado | Puntos de Penalización | Justificación y Causa Raíz |
+|:---|:---:|:---|
+| **Prueba del Horóscopo Reprobada** | **+5** | Prosa intercambiable; carece de contexto técnico o evidencia real de primera mano. |
+| **Encuadre Egocéntrico del Autor** | **+5** | El texto promociona el ego o logros del redactor en lugar del problema técnico del lector. |
+| **Cúmulo de Dejos Nivel 1 (3+ palabras)** | **+4** | Concentración densa de firma estadística de IA (`delve`, `tapestry`, `testament to`). |
+| **Ráfagas de Oraciones Staccato** | **+4** | 3+ oraciones telegráficas consecutivas fingiendo dinamismo forzado. |
+| **Personalidad Técnica Impostada** | **+4** | Cinismo o dramatismo artificial de programador de redes sociales. |
+| **Comparador / Paralelismo Negativo** | **+3** | Fórmula *"No es solo X, es Y"* o descarte de alternativas ficticias. |
+| **Uniformidad en Longitud de Frases** | **+3** | Falta de variabilidad rítmica ($\sigma < 5.0$, oraciones planas de 12 a 18 palabras). |
+| **Lista Vertical con Cabeceras en Negrita** | **+3** | Plantilla repetitiva `- **Concepto:** Explicación` en lugar de prosa fluida. |
+| **Precisión Fabricada** | **+2** | Cifras porcentuales sospechosamente exactas o métricas sin fuente citada. |
+| **Frase de Nivel 2 Repetida** | **+2** | Repetición de aperturas como *"vamos a sumergirnos"*, *"al fin y al cabo"*. |
+| **Cúmulo de Transiciones Conectivas** | **+2** | Arranques reiterativos con *Sin embargo, Además, Por otra parte*. |
+| **Palabra Aislada de Nivel 1** | **+1** | Aparición individual de un AI-ism de alta severidad. |
+| **Afirmación Final Complaciente** | **+1** | Coletilla autocomplaciente al final de párrafo (*"...y eso es algo bueno"*). |
+
+### 6.2 Interpretación Diagnóstica y Rangos de Severidad
+
+- **0 – 5 Puntos (Riesgo Bajo / Voz Humana Auténtica):** Texto natural, asimétrico y fundamentado. Correcciones mínimas o aprobación directa.
+- **6 – 12 Puntos (Riesgo Medio / Estructura Sintética):** Presencia evidente de patrones de generación por IA. Requiere reescritura de pasajes y variabilidad rítmica.
+- **13+ Puntos (Riesgo Alto / Slop Severo):** Salida de LLM sin filtrar. Requiere reestructuración integral aplicando el modo `full` o `anti-detector`.

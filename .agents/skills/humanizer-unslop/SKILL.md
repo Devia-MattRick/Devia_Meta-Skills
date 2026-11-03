@@ -2,51 +2,52 @@
 name: humanizer-unslop
 description: |
   Master orchestrator for de-slopping and humanizing AI output in English and Spanish so it reads like a careful, authentic human without changing what it says.
-  Fuses blader/humanizer's 26 Wikipedia-backed structural patterns with unslop's multi-platform multi-tier engine (subtle, balanced, full,
-  voice-match, anti-detector), full bilingual support (English & Spanish), Conventional Commits, direct PR reviews, reasoning-trace sanitization,
-  byte-exact code/URL/heading preservation, and research-backed stylometric/surprisal variance targets.
+  Fuses blader/humanizer's canonical Wikipedia-backed structural patterns with unslop's multi-platform multi-tier engine (subtle, balanced, full,
+  voice-match, anti-detector), full bilingual support (English & Spanish), the 30-second Horoscope Test, quantifiable Slop Score rubric (0-5 / 6-12 / 13+),
+  Conventional Commits, direct PR reviews, reasoning-trace sanitization, byte-exact code/URL preservation, and research-backed stylometric/surprisal variance targets.
   Use when editing prose for AI tells, when asked to "humanize this", "make this sound human", "de-slop this", "match my voice",
   "write a commit", "review this PR", or when invoked via /humanizer, /unslop, /unslop-commit, /unslop-review, /unslop-file, /unslop-reasoning.
 license: MIT
 metadata:
-  version: "4.1.0"
+  version: "4.2.0"
 ---
 
 # Humanizer-Unslop: Master Orchestrator de Des-slopificación y Humanización de IA (Bilingüe EN/ES)
 
-Bienvenido a la **Skill Maestra Orquestadora de Humanización B2B, Técnica y Editorial (Bilingüe Nativo: Español e Inglés)**. Esta especificación técnica y contrato operativo unifica de forma exhaustiva, sin contradicciones y sin pérdida de información, la totalidad del conocimiento, taxonomías, heurísticas y algoritmos de los dos repositorios canónicos de la disciplina, con soporte y calibración de primera clase tanto para **Español** como para **Inglés**:
+Bienvenido a la **Skill Maestra Orquestadora de Humanización B2B, Técnica y Editorial (Bilingüe Nativo: Español e Inglés)**. Esta especificación técnica y contrato operativo unifica de forma exhaustiva, sin contradicciones y sin pérdida de información, la totalidad del conocimiento, taxonomías, heurísticas y algoritmos de los repositorios canónicos de la disciplina, con soporte y calibración de primera clase tanto para **Español** como para **Inglés**:
 
-1. **`blader/humanizer` (v3.1.0):** La taxonomía fundacional de los **26 patrones estructurales de escritura sintética** basada en la guía de Wikipedia (*Signs of AI writing*, WikiProject AI Cleanup), la primacía del lector humano sobre los detectores y la regla de no inventar datos.
-2. **`unslop` (v0.7.x):** La arquitectura multi-plataforma por capas, los **5 modos de intensidad** (`subtle`, `balanced`, `full`, `voice-match`, `anti-detector`), las sub-skills especializadas (`unslop-commit`, `unslop-review`, `unslop-file`, `unslop-reasoning`), el motor determinista de preservación byte por byte, la inyección de variabilidad rítmica (*Burstiness* $\sigma \ge 6.0$), la dinámica de surprisal (*DivEye*, TMLR 2026), la memoria de estilo numérica inmune a la adulación (*CHI 2026*), y el corpus empírico de 20 categorías y 38 citas científicas.
+1. **`blader/humanizer` (v3.1.0) & Wikipedia AI Cleanup:** La taxonomía fundacional de los **27 patrones estructurales de escritura sintética**, la heurística preliminar de **La Prueba del Horóscopo (The Horoscope Test)**, la primacía del lector humano sobre los detectores y la regla de no inventar datos ni precisión.
+2. **`unslop` (v0.7.x):** La arquitectura multi-plataforma por capas, los **5 modos de intensidad** (`subtle`, `balanced`, `full`, `voice-match`, `anti-detector`), el **Sistema Cuantificable de Puntuación de Slop** (penalización ponderada de 0–5, 6–12, 13+), las sub-skills especializadas (`unslop-commit`, `unslop-review`, `unslop-file`, `unslop-reasoning`), el motor determinista de preservación byte por byte, la inyección de variabilidad rítmica (*Burstiness* $\sigma \ge 6.0$), la dinámica de surprisal (*DivEye*, TMLR 2026), la memoria de estilo numérica inmune a la adulación (*CHI 2026*), y el corpus empírico de 20 categorías y 38 citas científicas.
 3. **Calibración Lingüística Bilingüe Integral (EN/ES):** Detección y des-sintetización nativa del dialecto de IA en español (*sumergirse en*, *tapiz*, *testimonio de*, *cabe destacar que*, *es importante señalar*, *en conclusión*, apertura complaciente, perífrasis verbales infladas y puntuación RAE).
 
 ---
 
 ## 🏛️ 1. Índice Canónico de Referencias SSOT por Dimensión
 
-Para garantizar modularidad estricta y trazabilidad forense, la documentación técnica detallada se organiza en 8 referencias especializadas dentro de [`references/`](file:///k:/Devia_Meta-Skills/.agents/skills/humanizer-unslop/references/):
+Para garantizar modularidad estricta y trazabilidad forense, la documentación técnica detallada se organiza en 8 referencias especializadas dentro de [`references/`](references/):
 
 | Ref. | Dimensión / Área Temática | Enlace Autoritativo | Contenido Fundamental |
 |:---:|:---|:---|:---|
-| **01** | **Los 26 Patrones de Escritura de IA** | [`01-signs-of-ai-writing-patterns.md`](file:///k:/Devia_Meta-Skills/.agents/skills/humanizer-unslop/references/01-signs-of-ai-writing-patterns.md) | Desglose pormenorizado de los 26 patrones divididos en 6 dimensiones (A: Puesta en escena, B: Ritmo por regla, C: Inflación y autoridad prestada, D: Formateo por regla, E: Residuos del chat/borrador, F: Lector equivocado) con ejemplos Antes/Después y reglas de intervención. |
-| **02** | **Lista de Exclusión Léxica (Anti-AI-isms)** | [`02-anti-aiisms-lexical-banlist.md`](file:///k:/Devia_Meta-Skills/.agents/skills/humanizer-unslop/references/02-anti-aiisms-lexical-banlist.md) | Clasificación en 3 tiers de severidad (ALTA, MEDIA, BAJA), vocabulario proscrito (`delve`, `tapestry`, `testament`), conectores prohibidos, fórmulas de cortesía vacías, acumulaciones abstractas y advertencias para autores no nativos (ESL). |
-| **03** | **Sub-Skills y Flujos Especializados** | [`03-sub-skills-and-specialized-workflows.md`](file:///k:/Devia_Meta-Skills/.agents/skills/humanizer-unslop/references/03-sub-skills-and-specialized-workflows.md) | Especificación de `unslop-commit` (Conventional Commits), `unslop-review` (comentarios de PR con prefijos de severidad), `unslop-file` (reescritura de archivos con rollback) y el protocolo de seguridad **Auto-Clarity**. |
-| **04** | **Estilometría, Burstiness y Surprisal** | [`04-stylometrics-burstiness-surprisal.md`](file:///k:/Devia_Meta-Skills/.agents/skills/humanizer-unslop/references/04-stylometrics-burstiness-surprisal.md) | Fundamento matemático de la variabilidad de longitud de oraciones ($\sigma$), división segura de oraciones largas, fusión de viñetas, vector DivEye de 10 señales de surprisal, e inyección de contracciones (*Soul*). |
-| **05** | **Clonación de Voz y Memoria de Estilo** | [`05-voice-matching-and-style-memory.md`](file:///k:/Devia_Meta-Skills/.agents/skills/humanizer-unslop/references/05-voice-matching-and-style-memory.md) | Extracción de voz en 6 señales, esquema cerrado JSON v1 de `style-memory.json`, blindaje de memoria contra envenenamiento (OWASP 2026), regla anti-adulación (CHI 2026) y mitigación de la deriva de persona en turnos 8/16/24/32. |
-| **06** | **Carrera de Detectores, Ley y Ética** | [`06-ai-detection-arms-race-and-regulations.md`](file:///k:/Devia_Meta-Skills/.agents/skills/humanizer-unslop/references/06-ai-detection-arms-race-and-regulations.md) | Desmitificación de detectores (Turnitin, TMR, GPTZero, DAMAGE), por qué el parafraseo entre familias es la técnica #1, defensa ante el sesgo de falsos positivos en ESL (>50%), EU AI Act Art. 50, California SB 243 y prohibición de fraude académico. |
-| **07** | **Corpus de Investigación y Trazabilidad** | [`07-research-corpus-and-implementation-trace.md`](file:///k:/Devia_Meta-Skills/.agents/skills/humanizer-unslop/references/07-research-corpus-and-implementation-trace.md) | Catálogo de las 20 áreas de investigación, 38 citas formales verificadas, matriz de trazabilidad empírica de 25 hallazgos a código, y fronteras futuras declaradas. |
-| **08** | **Plantillas de Prompts y Evaluación** | [`08-prompt-templates-and-harnesses.md`](file:///k:/Devia_Meta-Skills/.agents/skills/humanizer-unslop/references/08-prompt-templates-and-harnesses.md) | Las 5 plantillas listas para usar (General, Voice-Match, 3-Pass Edit, Adversarial Paraphrase, Chatbot Persona) y protocolo de evaluación a ciegas (Blind LLM-as-Judge) con orden aleatorio. |
+| **01** | **Los Patrones de Escritura de IA & Prueba del Horóscopo** | [`01-signs-of-ai-writing-patterns.md`](references/01-signs-of-ai-writing-patterns.md) | Desglose pormenorizado de los 27 patrones en 6 dimensiones (A: Puesta en escena, B: Ritmo por regla, C: Inflación y autoridad prestada, D: Formateo por regla, E: Residuos del chat/borrador, F: Lector equivocado) con ejemplos Antes/Después, Prueba del Horóscopo y reglas de intervención. |
+| **02** | **Lista de Exclusión Léxica (Anti-AI-isms)** | [`02-anti-aiisms-lexical-banlist.md`](references/02-anti-aiisms-lexical-banlist.md) | Clasificación en 3 tiers de severidad (ALTA, MEDIA, BAJA), vocabulario proscrito (`delve`, `tapestry`, `testament`), conectores prohibidos, fórmulas de cortesía vacías, acumulaciones abstractas y advertencias para autores no nativos (ESL). |
+| **03** | **Sub-Skills y Flujos Especializados** | [`03-sub-skills-and-specialized-workflows.md`](references/03-sub-skills-and-specialized-workflows.md) | Especificación de `unslop-commit` (Conventional Commits), `unslop-review` (comentarios de PR con prefijos de severidad), `unslop-file` (reescritura de archivos con rollback), protocolo de seguridad **Auto-Clarity** y delimitación estricta de codebase (delegando higiene de comentarios en código a `anti-slop-practices`). |
+| **04** | **Estilometría, Burstiness, Surprisal y Slop Score** | [`04-stylometrics-burstiness-surprisal.md`](references/04-stylometrics-burstiness-surprisal.md) | Fundamento matemático de variabilidad ($\sigma$), división segura de oraciones largas, vector DivEye de 10 señales de surprisal, inyección de contracciones (*Soul*) y la **Tabla Cuantificable de Puntuación de Slop** (+5 a +1 pts con rangos 0-5 / 6-12 / 13+). |
+| **05** | **Clonación de Voz y Memoria de Estilo** | [`05-voice-matching-and-style-memory.md`](references/05-voice-matching-and-style-memory.md) | Extracción de voz en 6 señales, esquema cerrado JSON v1 de `style-memory.json`, blindaje de memoria contra envenenamiento (OWASP 2026), regla anti-adulación (CHI 2026) y mitigación de la deriva de persona en turnos 8/16/24/32. |
+| **06** | **Carrera de Detectores, Ley y Ética** | [`06-ai-detection-arms-race-and-regulations.md`](references/06-ai-detection-arms-race-and-regulations.md) | Desmitificación de detectores (Turnitin, TMR, GPTZero, DAMAGE), por qué el parafraseo entre familias es la técnica #1, defensa ante el sesgo de falsos positivos en ESL (>50%), EU AI Act Art. 50, California SB 243 y prohibición de fraude académico. |
+| **07** | **Corpus de Investigación y Trazabilidad** | [`07-research-corpus-and-implementation-trace.md`](references/07-research-corpus-and-implementation-trace.md) | Catálogo de las 20 áreas de investigación, 38 citas formales verificadas, matriz de trazabilidad empírica de 25 hallazgos a código, y fronteras futuras declaradas. |
+| **08** | **Plantillas de Prompts y Evaluación** | [`08-prompt-templates-and-harnesses.md`](references/08-prompt-templates-and-harnesses.md) | Las 5 plantillas listas para usar (General, Voice-Match, 3-Pass Edit, Adversarial Paraphrase, Chatbot Persona) y protocolo de evaluación a ciegas (Blind LLM-as-Judge) con orden aleatorio. |
 
 ---
 
 ## 🛠️ 2. Índice de Herramientas y Scripts Ejecutables
 
-La skill incorpora utilidades autónomas en Python 3.9+ (biblioteca estándar, cero dependencias pesadas obligatorias) en [`scripts/`](file:///k:/Devia_Meta-Skills/.agents/skills/humanizer-unslop/scripts/):
+La skill incorpora utilidades autónomas en Python 3.9+ (biblioteca estándar, cero dependencias pesadas obligatorias) en [`scripts/`](scripts/):
 
-1. **[`scripts/scan.py`](file:///k:/Devia_Meta-Skills/.agents/skills/humanizer-unslop/scripts/scan.py):** Diagnóstico rápido de AI-isms por severidad, cálculo de Burstiness ($\sigma$), conteo de oraciones extremas (<10w / >25w) y reporte de aprobación/fallo.
-2. **[`scripts/humanize_core.py`](file:///k:/Devia_Meta-Skills/.agents/skills/humanizer-unslop/scripts/humanize_core.py):** Motor determinista integral con preservación de bloques opacos, reescritura de vocabulario, división estructural, inyección de contracciones, poda de razonamiento y diffs interactivos.
-3. **[`scripts/stylometry_tool.py`](file:///k:/Devia_Meta-Skills/.agents/skills/humanizer-unslop/scripts/stylometry_tool.py):** Extracción de las 17 métricas estilométricas de una muestra, guardado en `style-memory.json` (0600, anti-symlink) y matriz comparativa de estilo.
-4. **[`scripts/validate_package.py`](file:///k:/Devia_Meta-Skills/.agents/skills/humanizer-unslop/scripts/validate_package.py):** Verificador de integridad de la skill, enlaces y sintaxis de scripts.
+1. **[`scripts/scan.py`](scripts/scan.py):** Diagnóstico rápido de AI-isms por severidad, cálculo de Burstiness ($\sigma$), Slop Score ponderado (flag `--score`), conteo de oraciones extremas (<10w / >25w) y reporte de aprobación/fallo.
+2. **[`scripts/pattern-refresh.py`](scripts/pattern-refresh.py):** Protocolo de actualización periódica que consulta la API de Wikipedia (`Signs of AI writing` y `WikiProject AI Cleanup`) para indexar patrones emergentes.
+3. **[`scripts/humanize_core.py`](scripts/humanize_core.py):** Motor determinista integral con preservación de bloques opacos, reescritura de vocabulario, división estructural, inyección de contracciones, poda de razonamiento y diffs interactivos.
+4. **[`scripts/stylometry_tool.py`](scripts/stylometry_tool.py):** Extracción de las 17 métricas estilométricas de una muestra, guardado en `style-memory.json` (0600, anti-symlink) y matriz comparativa de estilo.
+5. **[`scripts/validate_package.py`](scripts/validate_package.py):** Verificador de integridad de la skill, enlaces y sintaxis de scripts.
 
 ---
 
@@ -78,9 +79,9 @@ Toda operación del agente bajo esta skill debe regirse por estos seis principio
 │    El razonamiento interno debe ser analítico y estructurado; solo la  │
 │    salida final que lee el usuario se somete al pulido humanizado.     │
 ├────────────────────────────────────────────────────────────────────────┤
-│ 6. PRESERVACIÓN TÉCNICA INMUTABLE (Byte-Exact Contract)                │
-│    Código cercado, inline code, URLs, rutas, encabezados, tablas y     │
-│    frontmatter YAML deben salir exactamente idénticos byte por byte.   │
+│ 6. PRESERVACIÓN TÉCNICA Y LÍMITE DE CODEBASE (Byte-Exact Contract)     │
+│    Código cercado, inline code, URLs, rutas y tablas son byte-exact.   │
+│    La higiene de comentarios en código fuente se delega a anti-slop.   │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 

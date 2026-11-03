@@ -79,6 +79,9 @@ Closes #1290
 ### 2.1 Propósito y Tono
 Generar o reescribir comentarios de Pull Requests para sonar como un compañero de equipo técnico, no como un motor de cortesía corporativa desbordada. El principio rector es: **Directo con el problema técnico, concreto con la solución, considerado y respetuoso con la persona**.
 
+> [!NOTE]
+> **Frontera de Competencia SSOT:** `unslop-review` aplica estrictamente a los comentarios conversacionales de feedback emitidos en la interfaz de Pull Request (GitHub, GitLab, Bitbucket). **NO modifica ni audita los comentarios dentro de los archivos de código fuente**. La inspección, refactorización e higiene de comentarios embebidos dentro de archivos de código fuente (`//`, `/* */`, JSDoc en `.ts`, `.py`, `.js`, etc.) es competencia exclusiva de la skill `anti-slop-practices` (SSOT: [`04-code-comment-hygiene.md`](file:///c:/Users/devia/Documents/Developer-Proyects/Devia_Meta-Skills/.agents/skills/anti-slop-practices/references/04-code-comment-hygiene.md)).
+
 ### 2.2 Estructura y Prefijos de Severidad
 Formato estándar: `L<línea>: <severidad> <observación técnica>. <solución concreta>.`
 - Si abarca múltiples archivos: `<archivo>:L<línea>: <severidad> <observación>. <solución>.`
@@ -129,6 +132,9 @@ BIEN: L23: risk: no retry on 429. Wrap the call in `withBackoff(3)` so we don't 
 
 ### 3.1 Propósito
 Reescribir archivos completos de texto natural o documentación (`CLAUDE.md`, `README.md`, `AGENTS.md`, manuales, notas técnicas) eliminando el tono de IA pero **garantizando paridad byte por byte en todos los bloques de código, comandos, URLs y tablas**.
+
+> [!IMPORTANT]
+> **Aislamiento de Código e Invarianza Byte-Exact:** `unslop-file` reescribe únicamente prosa y documentación Markdown. No audita ni altera archivos de código fuente ejecutable (`.ts`, `.py`, `.js`, `.go`) ni comentarios dentro del codebase. Para inspección e higiene de comentarios dentro de archivos de código, consultar y delegar en `anti-slop-practices`.
 
 ### 3.2 Contrato de Preservación Inmutable (Byte-Exact Preservation)
 Antes de que cualquier regla léxica o de transformación toque el texto, el motor extrae y reemplaza por marcadores opacos (`\x00KIND#idx\x00`) los siguientes elementos, restaurándolos en orden inverso al finalizar:

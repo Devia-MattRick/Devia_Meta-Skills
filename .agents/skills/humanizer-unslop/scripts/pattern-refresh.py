@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Protocolo de Actualización de Patrones Anti-Slop.
+"""Protocolo de Actualización de Patrones de IA para Humanizer-Unslop.
 
 Obtiene investigaciones empíricas y patrones lingüísticos recientes
 desde Wikipedia:Signs_of_AI_writing y Wikipedia:WikiProject_AI_Cleanup.
-Emite nuevas señales detectadas y actualiza el catálogo de patrones.
+Emite nuevas señales detectadas para mantener al día el catálogo de dejos sintéticos.
 """
+
+from __future__ import annotations
 
 import json
 import os
@@ -16,18 +18,17 @@ SIGNS_URL = "https://en.wikipedia.org/w/api.php?action=parse&page=Wikipedia:Sign
 CLEANUP_URL = "https://en.wikipedia.org/w/api.php?action=parse&page=Wikipedia:WikiProject_AI_Cleanup&prop=wikitext&format=json"
 
 
-def fetch_wikitext(url):
+def fetch_wikitext(url: str) -> str:
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "AntiSlopPatternUpdater/4.0 (https://github.com/anti-slop)"}
+        headers={"User-Agent": "HumanizerUnslopPatternUpdater/4.1 (https://github.com/humanizer-unslop)"}
     )
     with urllib.request.urlopen(req, timeout=15) as resp:
         data = json.loads(resp.read().decode("utf-8"))
         return data.get("parse", {}).get("wikitext", {}).get("*", "")
 
 
-def extract_key_terms(text):
-    # Coincidir con viñetas, citas y términos destacados en negrita/cursiva
+def extract_key_terms(text: str) -> set[str]:
     terms = set()
     for match in re.finditer(r"'''?([A-Za-z\s\-]{3,30})'''?", text):
         term = match.group(1).strip().lower()
@@ -36,21 +37,20 @@ def extract_key_terms(text):
     return terms
 
 
-def main():
-    print("[anti-slop] Iniciando Protocolo de Actualización de Patrones de IA...")
+def main() -> int:
+    print("[humanizer-unslop] Iniciando Protocolo de Actualización de Patrones de IA...")
     try:
-        print("[anti-slop] Consultando Wikipedia:Signs_of_AI_writing...")
+        print("[humanizer-unslop] Consultando Wikipedia:Signs_of_AI_writing...")
         signs_text = fetch_wikitext(SIGNS_URL)
-        print(f"[anti-slop] Se recibieron {len(signs_text)} bytes.")
+        print(f"[humanizer-unslop] Se recibieron {len(signs_text)} bytes.")
 
-        print("[anti-slop] Consultando Wikipedia:WikiProject_AI_Cleanup...")
+        print("[humanizer-unslop] Consultando Wikipedia:WikiProject_AI_Cleanup...")
         cleanup_text = fetch_wikitext(CLEANUP_URL)
-        print(f"[anti-slop] Se recibieron {len(cleanup_text)} bytes.")
+        print(f"[humanizer-unslop] Se recibieron {len(cleanup_text)} bytes.")
 
         terms = extract_key_terms(signs_text) | extract_key_terms(cleanup_text)
-        print(f"[anti-slop] Se detectaron {len(terms)} términos e indicadores de estilo indexados.")
+        print(f"[humanizer-unslop] Se detectaron {len(terms)} términos e indicadores indexados.")
 
-        # Filtrar términos comunes de estructura de artículos
         common_words = {"see also", "external links", "references", "notes", "background", "history"}
         filtered = sorted([t for t in terms if t not in common_words])
 
@@ -58,10 +58,10 @@ def main():
         for t in filtered[:25]:
             print(f"  - {t}")
 
-        print("\n[anti-slop] Protocolo de actualización finalizado exitosamente.")
+        print("\n[humanizer-unslop] Protocolo de actualización finalizado exitosamente.")
         return 0
     except Exception as exc:
-        print(f"[anti-slop] Error al obtener patrones remotos: {exc}", file=sys.stderr)
+        print(f"[humanizer-unslop] Error al obtener patrones remotos: {exc}", file=sys.stderr)
         return 1
 
 

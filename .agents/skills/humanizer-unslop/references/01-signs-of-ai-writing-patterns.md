@@ -1,6 +1,6 @@
-# Referencia SSOT: Los 26 Patrones Canónicos de Escritura de IA ("Signs of AI Writing")
+# Referencia SSOT: Los Patrones Canónicos de Escritura de IA ("Signs of AI Writing")
 
-Esta referencia consolida la taxonomía autoritativa de los **26 patrones de escritura de IA** derivada de Wikipedia (*Signs of AI writing*, mantenido por WikiProject AI Cleanup) y la implementación canónica de `blader/humanizer` (v3.1.0) con sus extensiones en `unslop`.
+Esta referencia consolida la taxonomía autoritativa de los **27 patrones de escritura de IA** derivada de Wikipedia (*Signs of AI writing*, mantenido por WikiProject AI Cleanup), la implementación canónica de `blader/humanizer` (v3.1.0) y la integración cohesionada de heurísticas de ingeniería y producto.
 
 ---
 
@@ -20,6 +20,23 @@ Un escritor humano, por el contrario, escribe para **un lector específico y sob
 ### Leyes de Intervención
 - **Regla del Dato Nuevo:** Toda oración conservada debe aportar información no disponible previamente en el texto o en el contexto conversacional.
 - **Jerarquía de Certeza:** Los patrones están ordenados por frecuencia e intensidad de delación. Los patrones **§1 a §5** justifican una edición inmediata con un único avistamiento. Los patrones marcados como *(Débil en solitario)* requieren la concurrencia de otros síntomas en el mismo pasaje antes de intervenir.
+
+### 1.1 La Heurística Preliminar: La Prueba del Horóscopo (The Horoscope Test)
+
+Antes de analizar patrones léxicos o sintácticos individuales, aplica la **Prueba del Horóscopo de 30 Segundos**:
+
+> *"¿Podría cualquiera haber escrito esto, para cualquiera?"*
+
+Si la respuesta es afirmativa, es slop. Al igual que un horóscopo, el texto resulta técnicamente plausible para cualquiera, pero no aporta valor ni contexto a nadie en particular.
+
+- **Reprueba la Prueba:**
+  - Afirmaciones intercambiables donde cualquier competidor o marca podría estampar su logotipo.
+  - Consejos universales que suenan profundos pero carecen de restricciones operativas o herramientas reales.
+  - Generalidades abstractas sin números medidos ni fechas.
+- **Supera la Prueba:**
+  - Detalles operativos específicos, herramientas concretas nombradas y cifras reales comprobables.
+  - Perspectiva técnica genuina de primera mano que expone limitaciones y fallos documentados.
+  - Criterios claros con compensaciones (*trade-offs*) con los que no todo el mundo coincidirá.
 
 ---
 
@@ -58,14 +75,18 @@ Los delatores más frecuentes y ruidosos de los modelos contemporáneos. Interve
 - **Ejemplo Cola Negativa Después:**
   > Las opciones provienen del elemento seleccionado sin obligar al usuario a adivinar.
 
-#### 2. Cierres de una Línea y Fragmentos Dramáticos (One-line Closers and Dramatic Fragments)
-- **Manifestaciones:** Párrafos de una sola oración que repiten el párrafo previo (*"Esa es la verdadera victoria."*, *"Esa distinción importa."*, *"Lee eso de nuevo."*, *"Deja que eso se asimile."*); el mismo remate tras varias secciones; oraciones tras un ejemplo o dato que explican la lección moraleja (*"Esto demuestra la importancia de..."*, *"El mensaje fue claro:"*, *"Fue una lección de paciencia."*); ráfagas de fragmentos (*"Sin sesgo estético. Sin nostalgia."*); palabras con puntos entre letras (*"cada. maldito. día."*).
-- **Problema:** Exige al lector pausar para reflexionar en lugar de aportar contenido. 
-- **Acción:** Eliminar el cierre que reitera o explica el ejemplo recién visto. Conservar una oración breve solo cuando introduzca un hecho nuevo o una consecuencia no evidente. Fusionar fragmentos en una afirmación concreta.
+#### 2. Cierres de una Línea, Fragmentos Dramáticos y Afirmaciones Complacientes (One-line Closers, Dramatic Fragments & Smug Closers)
+- **Manifestaciones:** Párrafos de una sola oración que repiten el párrafo previo (*"Esa es la verdadera victoria."*, *"Esa distinción importa."*, *"Lee eso de nuevo."*, *"Deja que eso se asimile."*); el mismo remate tras varias secciones; oraciones tras un ejemplo o dato que explican la lección moraleja (*"Esto demuestra la importancia de..."*, *"El mensaje fue claro:"*, *"Fue una lección de paciencia."*); ráfagas de fragmentos (*"Sin sesgo estético. Sin nostalgia."*); palabras con puntos entre letras (*"cada. maldito. día."*); **afirmaciones finales complacientes** donde el autor busca autoaprobarse o tranquilizar al lector al cierre (*"...y eso es algo bueno"*, *"...y eso es exactamente lo que buscas"*, *"...lo cual marca toda la diferencia"*).
+- **Problema:** Exige al lector pausar para reflexionar o simula complicidad condescendiente en lugar de aportar contenido. 
+- **Acción:** Eliminar el cierre que reitera, moraliza o busca autoaprobación sobre el ejemplo recién visto. Conservar una oración breve solo cuando introduzca un hecho nuevo o una consecuencia no evidente. Fusionar fragmentos en una afirmación concreta.
 - **Ejemplo Antes:**
   > Entonces llegó AlphaEvolve. No tenía preferencia por la simetría. Sin sesgo estético. Sin nostalgia por el gusto humano. Las viejas reglas habían desaparecido.
 - **Ejemplo Después:**
   > AlphaEvolve cambió la búsqueda al no favorecer la simetría ni los diseños de apariencia humana, restando utilidad a varios supuestos anteriores.
+- **Ejemplo Complaciente Antes:**
+  > El sistema reintenta peticiones automáticamente ante errores de red — y eso es exactamente lo que buscas.
+- **Ejemplo Complaciente Después:**
+  > El sistema reintenta peticiones automáticamente ante errores de red.
 - **Ejemplo Repetido Antes:**
   > El almacenamiento en caché reduce el trabajo duplicado.
   > 
@@ -131,14 +152,18 @@ Estructuras sintácticas y puntuación aplicadas mecánicamente por el modelo.
 - **Ejemplo Después:**
   > El evento incluye conferencias y mesas de debate, además de espacios para networking informal entre sesiones.
 
-#### 7. Aperturas de Oración Repetitivas (Repeated Sentence Openings)
-- **Manifestaciones:** Múltiples oraciones seguidas que inician con el mismo sujeto o pronombre (*"Ella notó... Ella vio... Ella archivó..."*).
-- **Problema:** Falta de variación sintáctica y musicalidad natural.
-- **Acción:** Fusionar oraciones subordinadas, alternar la voz o comenzar por la acción o circunstancia.
-- **Ejemplo Antes:**
+#### 7. Aperturas de Oración Repetitivas y Ráfagas Staccato (Repeated Sentence Openings & Staccato Bursts)
+- **Manifestaciones:** Múltiples oraciones seguidas que inician con el mismo sujeto o pronombre (*"Ella notó... Ella vio... Ella archivó..."*), o **ráfagas de oraciones staccato**: secuencias de 3 o más oraciones telegráficas cortas consecutivas fingiendo dinamismo y ritmo (*"El motor es veloz. El código es limpio. Los resultados hablan por sí solos."* / *"Corto. Contundente. Agotador."*).
+- **Problema:** Falta de variación sintáctica y musicalidad natural. El staccato artificial intenta simular fuerza dramática pero genera fatiga de lectura y revela generación mecánica.
+- **Acción:** Fusionar oraciones subordinadas, alternar la voz, comenzar por la acción o circunstancia y conectar cláusulas en una respiración rítmica natural.
+- **Ejemplo Apertura Antes:**
   > Ella notó la puerta. Ella notó la cerradura rota. Ella archivó ambos detalles.
-- **Ejemplo Después:**
+- **Ejemplo Apertura Después:**
   > Notó la puerta y su cerradura rota, y archivó ambos detalles en su memoria.
+- **Ejemplo Staccato Antes:**
+  > El motor es veloz. El código es limpio. Los resultados hablan por sí solos.
+- **Ejemplo Staccato Después:**
+  > El motor procesa a 60 fps y emite código ensamblador optimizado sin sobrecarga en tiempo de ejecución.
 
 #### 8. Guiones Largos como Conector Universal (Dashes as Universal Connector) — *Débil en solitario*
 - **Manifestaciones:** Abuso de em-dashes (`—`) o en-dashes (`–`) uniendo cláusulas que deberían resolverse con puntos, comas, dos puntos o paréntesis.
@@ -231,23 +256,34 @@ El dato subyacente suele ser válido; la patología radica en el adorno publicit
 - **Ejemplo Después:**
   > Alamata es un municipio ubicado en la región de Gonder, Etiopía.
 
-#### 17. Autoridad Prestada y Atribuciones Vagas (Borrowed Authority)
-- **Manifestaciones:** `los expertos sostienen`, `los observadores coinciden`, `informes de la industria`, `varias publicaciones prestigiosas`; listas de medios prestigiosos (*"citada en NYT, BBC y FT"*); menciones de métricas de vanidad (*"cuenta con presencia activa en redes y más de 100k seguidores"*).
-- **Problema:** Nombres genéricos o listas de reputación como sustitutos del argumento.
-- **Acción:** Citar la fuente concreta y lo que dijo exactamente, o suprimir la apelación genérica a la autoridad.
-- **Ejemplo Antes:**
+#### 17. Autoridad Prestada, Precisión Fabricada y Atribuciones Vagas (Borrowed Authority & Fabricated Precision)
+- **Manifestaciones:** `los expertos sostienen`, `los observadores coinciden`, `informes de la industria`, `varias publicaciones prestigiosas`; listas de medios prestigiosos (*"citada en NYT, BBC y FT"*); menciones de métricas de vanidad (*"cuenta con presencia activa en redes y más de 100k seguidores"*); y **precisión fabricada**: estadísticas o porcentajes sospechosamente exactos inventados sin citar (*"aumentó la velocidad de desarrollo un 47.3%"*, *"ahorró más de 10,000 horas de ingeniería"*), testimonios ficticios de clientes o certificaciones inventadas.
+- **Problema:** Nombres genéricos, reputación inflada o números inventados como sustitutos de evidencia empírica real.
+- **Acción:** Citar la fuente concreta con autor, fecha o estudio verificado. Si una cifra no cuenta con cita comprobable, exprésala como un rango honesto o utiliza marcadores explícitos (`[REAL DATA]`). Prohibido generar citas o testimonios ficticios.
+- **Ejemplo Cita Antes:**
   > Debido a sus propiedades, el río es de alto interés. Los expertos creen que desempeña un rol crucial en el ecosistema regional.
-- **Ejemplo Después:**
+- **Ejemplo Cita Después:**
   > Investigadores ambientales estudian el río por su inusual salinidad estacional.
+- **Ejemplo Precisión Fabricada Antes:**
+  > Nuestra arquitectura distribuida aumentó la resiliencia del equipo un 52.4% y ahorró 8,200 horas en el primer trimestre.
+- **Ejemplo Precisión Fabricada Después:**
+  > La arquitectura redujo la frecuencia de incidentes críticos en producción [REAL DATA].
 
-#### 18. Evasión de Verbos Simples: Ser, Estar y Tener (Avoiding Copulas: Is, Are, Has)
-- **Manifestaciones:** `sirve como`, `opera como`, `actúa como`, `se erige como`, `funciona como`, `representa`, `alberga`, `cuenta con`, `hace gala de`, `presume de`.
-- **Problema:** Reemplazo innecesario de verbos nucleares por perífrasis burocráticas.
-- **Acción:** Utilizar `es`, `son`, `está`, `tiene`.
-- **Ejemplo Antes:**
+#### 18. Evasión de Verbos Simples, Antropomorfismo y Rotación de Sinónimos (Avoiding Copulas, Anthropomorphism & Synonym Cycling)
+- **Manifestaciones:**
+  1. *Evasión de cópula:* `sirve como`, `opera como`, `actúa como`, `se erige como`, `funciona como`, `representa`, `alberga`, `cuenta con`, `hace gala de`, `presume de`.
+  2. *Antropomorfización de sistemas inanimados:* Atribuir entendimiento, psicología o intencionalidad humana a componentes de software (*"La arquitectura entiende tu intención"*, *"El microservicio decide inteligentemente"*).
+  3. *Rotación cíclica mecánica de sinónimos:* Alternar artificialmente sinónimos contiguos (*el usuario*, *el desarrollador*, *el operador*, *el profesional*, *el especialista*) únicamente para evitar la repetición natural, confundiendo los roles reales del sistema.
+- **Problema:** Reemplazo innecesario de verbos nucleares por rodeos burocráticos, atribución mágica a sistemas y ambigüedad de actores.
+- **Acción:** Utilizar verbos directos (`es`, `son`, `está`, `tiene`, `procesa`, `valida`), emplear verbos técnicos sobrios para software y fijar un término consistente para cada actor.
+- **Ejemplo Cópula Antes:**
   > La Galería 825 sirve como el espacio de exposición principal y hace gala de más de 300 metros cuadrados.
-- **Ejemplo Después:**
+- **Ejemplo Cópula Después:**
   > La Galería 825 es el espacio de exposiciones principal y tiene cuatro salas que suman 300 metros cuadrados.
+- **Ejemplo Antropomorfismo Antes:**
+  > Nuestra arquitectura comprende el estado de tu pipeline y decide cuál réplica lanzar.
+- **Ejemplo Antropomorfismo Después:**
+  > El balanceador consulta la telemetría de carga y enruta la petición a la réplica con menor latencia.
 
 ---
 
@@ -342,6 +378,21 @@ El modelo asume que el lector no tiene contexto compartido previo, reconstruyend
   > Tienes razón, esto es un parche temporal. La solución definitiva está en `MergeService`: al reubicar un elemento hijo, deberíamos actualizar `pipeline_id` junto con `parent_id`. Verifiqué la base: de 123 fusiones pasadas solo 6 filas quedaron mal, así que la limpieza es menor. Dado que `MergeService` es código compartido, prefiero abrir un ticket aparte antes que ampliar este PR. Dejemos el fallback por ahora.
 - **Ejemplo Después:**
   > De acuerdo, mantengamos el parche en este PR para no ampliar su alcance y abramos un ticket específico para corregir `MergeService` y migrar las 6 filas afectadas. ¿Te parece bien?
+
+#### 27. Encuadre Egocéntrico y Personalidad Técnica Impostada (Egocentric Framing & Performed Persona)
+- **Manifestaciones:**
+  1. *Encuadre egocéntrico del autor:* Poner los supuestos logros o productividad del redactor como gancho en lugar de enfocarse en el problema operativo del lector (*"Publiqué 14 librerías este fin de semana. Aquí te cuento mi secreto."*).
+  2. *Personalidad técnica impostada:* Cinismo, dramatismo o falsa fatiga de programador (*"Cinco microservicios. Cinco repositorios. Cinco dolores de cabeza diarios. Se volvió insoportable muy rápido."*).
+- **Problema:** Proyecta un personaje de redes sociales en lugar de autoridad técnica serena orientada a la solución. Genera desconfianza inmediata en lectores expertos.
+- **Acción:** Reencuadrar la oración hacia el impacto concreto para el lector o la restricción de ingeniería real.
+- **Ejemplo Ego Antes:**
+  > Publiqué 14 librerías de código abierto este fin de semana. Aquí te cuento mi secreto para automatizar todo.
+- **Ejemplo Ego Después:**
+  > La automatización del etiquetado y versionado reduce la carga de mantenimiento en arquitecturas monorepo.
+- **Ejemplo Dramatismo Antes:**
+  > Cinco microservicios. Cinco repositorios. Cinco dolores de cabeza diarios. Eso se volvió insoportable muy rápido.
+- **Ejemplo Dramatismo Después:**
+  > Gestionar cinco repositorios independientes generaba fricción y cuellos de botella en los despliegues continuos.
 
 ---
 
