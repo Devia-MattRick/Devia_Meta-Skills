@@ -1,0 +1,14 @@
+{
+  "name": "devia-agentic-workflow",
+  "displayName": "Devia Agentic Workflow — Universal Tri-Phasic Engineering Suite",
+  "description": "Suite agéntica universal y agnóstica de ingeniería de software. Orquesta el ciclo de vida completo de desarrollo en 3 fases continuas: ideación y diagnóstico (devia-brainstorm-draft con Heilmeier y TRIZ), evaluación pre-vuelo y generación de planes (devia-plan-suite-creator con Zero-Decision Rule y UPC v7.0), y ejecución determinista multilingüe (devia-pso-execution con autodetección de stack y verificación PPV). Cero dependencias externas ($0.00).",
+  "version": "1.0.0",
+  "author": {
+    "name": "Devia Agency"
+  },
+  "suggestedPrompts": [
+    "Iniciar requerimiento o diagnosticar un bug en docs/briefs/ con devia-brainstorm-draft",
+    "Evaluar concepts_brief contra Git HEAD y generar suite de planes UPC con devia-plan-suite-creator",
+    "Ejecutar y certificar la suite de planes con bucle determinista y PPV en devia-pso-execution"
+  ]
+}
