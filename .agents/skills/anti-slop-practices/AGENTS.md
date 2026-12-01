@@ -66,12 +66,14 @@ La skill canónica definitiva reside en [`SKILL.md`](SKILL.md). No leas todo el 
 ### Matriz Detallada de Lectura
 
 1. **Al Diseñar o Modificar Interfaces de Usuario (Web, Móvil, Escritorio):**
-   - Lee [`references/01-ui-design-rules.md`](references/01-ui-design-rules.md) para consultar R-01..R-40, C-1..C-5 y los Selectores de Vitalidad (Liveliness Dials).
+   - Si existe `.anti-slop/chart.md`, léelo primero para respetar contexto, tareas principales, marca y excepciones aceptadas (`Accepted` / `Off limits`).
+   - Lee [`references/01-ui-design-rules.md`](references/01-ui-design-rules.md) para consultar R-01..R-40, C-1..C-5, el "Nuevo Default", triaje `Heavy/Light/Healthy` y los Selectores de Vitalidad.
+   - Si el proyecto es móvil nativo o híbrido (iOS, Android, RN/Expo, Flutter, Ionic), lee [`references/11-mobile-native-stacks.md`](references/11-mobile-native-stacks.md).
    - Lee [`references/10-visual-craft-unslopping.md`](references/10-visual-craft-unslopping.md) para aplicar el **Pipeline de 9 Pasos Secuenciales**, la **Fórmula de Dirección en 5 Líneas**, las rampas de **Quiet Chrome**, la **Ley del Radio Anidado**, y recetas visuales.
    - Lee [`references/05-accessibility-a11y-wcag.md`](references/05-accessibility-a11y-wcag.md) para criterios WCAG 2.2 y patrones ARIA listos para usar.
    - Lee [`references/06-mobile-responsive-reflow.md`](references/06-mobile-responsive-reflow.md) para adaptación en 3 estados, `clamp()` fluido y botones táctiles de 44px.
-   - Lee [`references/07-web-performance-vitals.md`](references/07-web-performance-vitals.md) para LCP/INP/CLS y priorización de imagen principal (hero).
-   - **Acción:** Ejecuta `python scripts/contrast-check.py <fg> <bg>` en todos los pares de color de la paleta.
+   - Lee [`references/07-web-performance-vitals.md`](references/07-web-performance-vitals.md) para LCP/INP/CLS, pistas estáticas y la regla `Performance: Not profiled.`.
+   - **Acción:** Ejecuta `node scripts/ui-detect.js <src> --json` para detección estática multi-stack y `python scripts/contrast-check.py <fg> <bg>` en todos los pares de color de la paleta.
 2. **Al Crear o Refactorizar Lógica en TypeScript / JavaScript:**
    - Lee [`references/02-code-architecture-oxlint.md`](references/02-code-architecture-oxlint.md) para patrones AST, mutaciones en reducers y reglas Effect.
    - Lee [`references/09-oxlint-vendoring-migration.md`](references/09-oxlint-vendoring-migration.md) al configurar o actualizar `tools/oxlint/anti-slop/`.
@@ -90,11 +92,12 @@ La skill canónica definitiva reside en [`SKILL.md`](SKILL.md). No leas todo el 
 ## 4. Flujo Operativo Diario
 
 ### Fase 1: Resolución de Modo y Preparación
-1. Verifica si hay una instrucción explícita en la sesión o lee `%APPDATA%\antislop\settings.json`.
-2. Anuncia el modo activo una sola vez: `anti-slop activo: <during|after|audit> (<origen>).`
-3. Redacta la **Fórmula de Dirección en 5 Líneas** ([10-visual-craft-unslopping.md](references/10-visual-craft-unslopping.md)):
+1. Verifica si hay una instrucción explícita en la sesión o lee `%APPDATA%\antislop\settings.json`. Si existe `.anti-slop/chart.md`, léelo para cargar marca, tareas clave y excepciones (`Accepted` / `Off limits`).
+2. Anuncia el modo activo una sola vez: `anti-slop activo: <during|after|audit|scan|chart> (<origen>).`
+3. Ejecuta el **Walk-through de 3 Personas** y `node scripts/ui-detect.js <src> --json` (si hay código de UI) para realizar el triaje (`Heavy` / `Light` / `Healthy`).
+4. Redacta la **Fórmula de Dirección en 5 Líneas** ([10-visual-craft-unslopping.md](references/10-visual-craft-unslopping.md)):
    *Product*, *Character*, *World*, *Moments* y *Signature*.
-4. Declara la Lectura de Diseño (Design Read) en una sola línea combinada con los selectores de vitalidad:
+5. Declara la Lectura de Diseño (Design Read) en una sola línea combinada con los selectores de vitalidad:
    `Lectura de diseño: <tipo de página> para <audiencia>, en estilo <lenguaje visual>, selectores ENERGY <1-3> / RHYTHM <1-3> / MOTION <1-3>.`
 
 ### Fase 2: Implementación y Filtrado Activo

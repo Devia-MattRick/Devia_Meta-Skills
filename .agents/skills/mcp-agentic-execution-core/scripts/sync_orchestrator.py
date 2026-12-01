@@ -110,6 +110,65 @@ def detect_agent_skill_roots() -> dict[str, Path]:
     return roots
 
 
+_INTERNAL_META_KEYS = ("_execution_role", "codeModeGateway", "directFallback")
+
+
+def detect_native_code_mode_harnesses(targets: Optional[dict[str, Path]] = None) -> set[str]:
+    """Detects target agent harnesses that operate native Code Mode (Single Location Rule)."""
+    active: set[str] = set()
+    if os.environ.get("CLAUDE_CODE_EXPERIMENTAL_CODE_MODE", "").strip() == "1":
+        active.add("claude_code")
+
+    for agent_name, target_path in (targets or {}).items():
+        if not target_path.exists():
+            continue
+        try:
+            cfg = json.loads(target_path.read_text(encoding="utf-8"))
+            if isinstance(cfg, dict) and (
+                cfg.get("codeMode") is True
+                or cfg.get("experimentalCodeMode") is True
+                or str(cfg.get("env", {}).get("CLAUDE_CODE_EXPERIMENTAL_CODE_MODE", "")).strip() == "1"
+            ):
+                active.add(agent_name)
+        except (OSError, json.JSONDecodeError):
+            continue
+    return active
+
+
+def filter_servers_for_agent(
+    agent_name: str,
+    source_servers: dict[str, Any],
+    native_code_mode_agents: Optional[set[str]] = None,
+) -> tuple[dict[str, Any], list[str], list[str]]:
+    """Enforces Speakeasy's Single Location Rule when propagating servers across harnesses."""
+    has_native_cm = agent_name in (native_code_mode_agents or set())
+    filtered: dict[str, Any] = {}
+    skipped: list[str] = []
+    fallbacks: list[str] = []
+
+    for srv_name, srv_cfg in source_servers.items():
+        if not isinstance(srv_cfg, dict):
+            filtered[srv_name] = srv_cfg
+            continue
+
+        is_cm_gateway = (
+            srv_cfg.get("codeModeGateway") is True
+            or srv_cfg.get("_execution_role") == "code-mode-gateway"
+        )
+        if has_native_cm and is_cm_gateway:
+            fallback_cfg = srv_cfg.get("directFallback")
+            if isinstance(fallback_cfg, dict) and fallback_cfg:
+                filtered[srv_name] = {k: v for k, v in fallback_cfg.items() if k not in _INTERNAL_META_KEYS}
+                fallbacks.append(srv_name)
+            else:
+                skipped.append(srv_name)
+            continue
+
+        filtered[srv_name] = {k: v for k, v in srv_cfg.items() if k not in _INTERNAL_META_KEYS}
+
+    return filtered, skipped, fallbacks
+
+
 def sync_servers(config_file: Optional[Path] = None, dry_run: bool = False) -> dict[str, Any]:
     if config_file is None:
         config_file = get_home() / ".mcptoon" / "config.json"
@@ -124,25 +183,38 @@ def sync_servers(config_file: Optional[Path] = None, dry_run: bool = False) -> d
 
     source_servers = source_data.get("mcpServers", source_data.get("servers", {}))
     targets = detect_agent_configs()
-    report = {"synced": {}, "dry_run": dry_run}
+    native_cm_agents = detect_native_code_mode_harnesses(targets)
+    report: dict[str, Any] = {
+        "synced": {},
+        "native_code_mode_detected": sorted(native_cm_agents),
+        "dry_run": dry_run,
+    }
 
     for agent_name, target_path in targets.items():
-        existing = {}
+        existing: dict[str, Any] = {}
         if target_path.exists():
             try:
                 existing = json.loads(target_path.read_text(encoding="utf-8"))
-            except Exception:
+            except (OSError, json.JSONDecodeError):
                 existing = {}
 
         key = "context_servers" if agent_name == "zed" else "mcpServers"
         current_servers = existing.get(key, {})
-        # Merge: source_servers take precedence, keep others
-        merged_servers = {**current_servers, **source_servers}
+        scoped_servers, skipped_cm, fallback_cm = filter_servers_for_agent(
+            agent_name, source_servers, native_cm_agents
+        )
+
+        # Merge: scoped_servers take precedence, preserve manual entries, remove skipped CM gateways
+        merged_servers = {**current_servers, **scoped_servers}
+        for s_skip in skipped_cm:
+            merged_servers.pop(s_skip, None)
         existing[key] = merged_servers
 
         report["synced"][agent_name] = {
             "path": str(target_path),
             "servers_count": len(merged_servers),
+            "skipped_single_location": skipped_cm,
+            "direct_fallback_applied": fallback_cm,
         }
 
         if not dry_run:

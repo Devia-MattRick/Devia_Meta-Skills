@@ -17,6 +17,8 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import hmac
+import ipaddress
 import json
 import os
 import queue
@@ -26,6 +28,7 @@ import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any, Optional
@@ -41,9 +44,38 @@ import sanitizer
 import toon_codec
 
 PROTOCOL_VERSION = "2026-07-28"
+GATEWAY_VERSION = "3.6.0"
 CALL_TIMEOUT = 30
 MAX_RECOMMENDED_TOOLS = 128
 TOOL_NAME_PATTERN = re.compile(r"^[a-zA-Z0-9_.-]{1,128}$")
+
+
+def build_jsonrpc_request(
+    req_id: int | str,
+    method: str,
+    params: Optional[dict[str, Any]] = None,
+    traceparent: Optional[str] = None,
+    client_capabilities: Optional[dict[str, Any]] = None,
+) -> dict[str, Any]:
+    """Build MCP 2026-07-28 compliant JSON-RPC 2.0 request with mandatory params._meta (SEP-2575 / SEP-414)."""
+    tp = traceparent if traceparent is not None else os.environ.get("TRACEPARENT", "")
+    existing_meta = dict((params or {}).get("_meta") or {})
+    meta_obj: dict[str, Any] = {
+        **existing_meta,
+        "io.modelcontextprotocol/protocolVersion": PROTOCOL_VERSION,
+        "io.modelcontextprotocol/clientCapabilities": client_capabilities if client_capabilities is not None else {},
+        "io.modelcontextprotocol/clientInfo": {"name": "agentic-core-gateway", "version": GATEWAY_VERSION},
+    }
+    if tp and tp != "none":
+        meta_obj["traceparent"] = tp
+
+    enriched_params = {**(params or {}), "_meta": meta_obj}
+    return {
+        "jsonrpc": "2.0",
+        "id": req_id,
+        "method": method,
+        "params": enriched_params,
+    }
 
 
 class StdioServerClient:
@@ -189,16 +221,7 @@ class StdioServerClient:
                 raise RuntimeError(f"Server '{self.name}' failed to start or crashed. Stderr tail:\n{tail or '<empty>'}")
 
             req_id = self._next_id()
-            msg = {
-                "jsonrpc": "2.0",
-                "id": req_id,
-                "method": method,
-                "params": params,
-                "_meta": {
-                    "io.modelcontextprotocol/protocolVersion": PROTOCOL_VERSION,
-                    "traceparent": os.environ.get("TRACEPARENT", "none"),
-                },
-            }
+            msg = build_jsonrpc_request(req_id, method, params)
             try:
                 raw_payload = json.dumps(msg).encode("utf-8") + b"\n"
                 self.proc.stdin.write(raw_payload)
@@ -287,17 +310,7 @@ class HttpServerClient:
         with self._lock:
             req_id = self._next_id()
             tp = os.environ.get("TRACEPARENT", "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01")
-            payload = {
-                "jsonrpc": "2.0",
-                "id": req_id,
-                "method": method,
-                "params": params,
-                "_meta": {
-                    "io.modelcontextprotocol/protocolVersion": PROTOCOL_VERSION,
-                    "clientInfo": {"name": "agentic-core-gateway", "version": "3.2.0"},
-                    "traceparent": tp,
-                },
-            }
+            payload = build_jsonrpc_request(req_id, method, params, traceparent=tp)
             body = json.dumps(payload).encode("utf-8")
             req_headers = {
                 "Content-Type": "application/json",
@@ -353,6 +366,171 @@ def audit_tool_poisoning(tool_dict: dict[str, Any]) -> list[str]:
     if len(desc) > 1500:
         flags.append("oversized_description")
     return flags
+
+
+def validate_l7_headers(headers: dict[str, str], rpc_body: dict[str, Any]) -> tuple[bool, str]:
+    """Enforce SEP-2243 L7 header matching against JSON-RPC body (Anti-Request Smuggling)."""
+    norm = {k.lower(): v for k, v in headers.items()}
+    header_method = norm.get("mcp-method", "")
+    body_method = rpc_body.get("method", "")
+    if not header_method or header_method != body_method:
+        return False, f"L7 mismatch: header Mcp-Method='{header_method}' != body method='{body_method}'"
+
+    params = rpc_body.get("params") or {}
+    body_name = params.get("name", "") if isinstance(params, dict) else ""
+    header_name = norm.get("mcp-name", "")
+    if body_name and header_name != body_name:
+        return False, f"L7 mismatch: header Mcp-Name='{header_name}' != body params.name='{body_name}'"
+
+    proto_ver = norm.get("mcp-protocol-version")
+    if proto_ver and proto_ver != PROTOCOL_VERSION:
+        return False, f"UnsupportedProtocolVersionError (-32022): '{proto_ver}' != '{PROTOCOL_VERSION}'"
+
+    return True, "ok"
+
+
+def validate_stateless_envelope(headers: dict[str, str], rpc_body: dict[str, Any]) -> tuple[bool, int, str]:
+    """Validate full MCP 2026-07-28 JSON-RPC 2.0 envelope: no root _meta, mandatory params._meta keys, L7 match."""
+    if "_meta" in rpc_body:
+        return False, -32602, "Invalid params (-32602): '_meta' must reside inside 'params._meta', never at JSON-RPC root."
+
+    ok, msg = validate_l7_headers(headers, rpc_body)
+    if not ok:
+        code = -32022 if "UnsupportedProtocolVersionError" in msg else -32602
+        return False, code, msg
+
+    params = rpc_body.get("params")
+    if not isinstance(params, dict) or not isinstance(params.get("_meta"), dict):
+        return False, -32602, "Invalid params (-32602): 'params._meta' (RequestMetaObject) is required in MCP 2026-07-28."
+
+    meta = params["_meta"]
+    meta_ver = meta.get("io.modelcontextprotocol/protocolVersion")
+    if not meta_ver:
+        return False, -32602, "Invalid params (-32602): missing 'io.modelcontextprotocol/protocolVersion' in params._meta."
+
+    norm = {k.lower(): v for k, v in headers.items()}
+    hdr_ver = norm.get("mcp-protocol-version")
+    if hdr_ver and hdr_ver != meta_ver:
+        return False, -32020, f"Protocol version mismatch (-32020): header '{hdr_ver}' != params._meta '{meta_ver}'."
+    if meta_ver != PROTOCOL_VERSION:
+        return False, -32022, f"UnsupportedProtocolVersionError (-32022): '{meta_ver}' != '{PROTOCOL_VERSION}'."
+
+    if "io.modelcontextprotocol/clientCapabilities" not in meta or not isinstance(
+        meta.get("io.modelcontextprotocol/clientCapabilities"), dict
+    ):
+        return (
+            False,
+            -32021,
+            "MissingRequiredClientCapabilityError (-32021): 'io.modelcontextprotocol/clientCapabilities' is required in params._meta.",
+        )
+
+    return True, 0, "ok"
+
+
+def sanitize_header_value(value: Any) -> str:
+    """Reject CR/LF/NUL control characters in projected x-mcp-header values."""
+    text = str(value)
+    if any(ch in text for ch in ("\r", "\n", "\x00")):
+        raise ValueError("CRLF/NUL injection detected in x-mcp-header value.")
+    return text
+
+
+def validate_x_mcp_headers(input_schema: dict[str, Any]) -> list[str]:
+    """Validate x-mcp-header schema rules: unique case-insensitively and no float 'number' type."""
+    errors: list[str] = []
+    props = input_schema.get("properties", {}) if isinstance(input_schema, dict) else {}
+    seen_headers: set[str] = set()
+    allowed_types = {"integer", "string", "boolean"}
+
+    for prop_name, prop_def in props.items():
+        if not isinstance(prop_def, dict):
+            continue
+        hdr = prop_def.get("x-mcp-header")
+        if not hdr:
+            continue
+        hdr_key = str(hdr).strip().lower()
+        if hdr_key in seen_headers:
+            errors.append(f"Duplicate x-mcp-header '{hdr}' on property '{prop_name}'.")
+        seen_headers.add(hdr_key)
+
+        prop_type = prop_def.get("type")
+        if prop_type not in allowed_types:
+            errors.append(
+                f"Invalid type '{prop_type}' for x-mcp-header '{hdr}' on '{prop_name}': "
+                f"must be one of {sorted(allowed_types)} (float 'number' is prohibited)."
+            )
+    return errors
+
+
+def validate_outbound_url_anti_ssrf(url: str) -> tuple[bool, str]:
+    """Validate outbound webhook/callback URLs against SSRF (HTTPS only, no RFC1918/loopback/metadata)."""
+    try:
+        parsed = urllib.parse.urlparse(url)
+    except ValueError as exc:
+        return False, f"Malformed URL: {exc}"
+
+    if parsed.scheme.lower() != "https":
+        return False, f"Disallowed scheme '{parsed.scheme}': only 'https' is permitted."
+
+    host = (parsed.hostname or "").strip().lower()
+    if not host:
+        return False, "Missing hostname in URL."
+    if host in ("localhost", "ip6-localhost") or host.endswith(".local"):
+        return False, f"Blocked local hostname '{host}' (Anti-SSRF)."
+
+    try:
+        ip_obj = ipaddress.ip_address(host)
+        if (
+            ip_obj.is_private
+            or ip_obj.is_loopback
+            or ip_obj.is_link_local
+            or ip_obj.is_multicast
+            or ip_obj.is_reserved
+            or str(ip_obj) == "169.254.169.254"
+        ):
+            return False, f"Blocked reserved/private IP '{host}' (Anti-SSRF)."
+    except ValueError:
+        # Hostname is a DNS name rather than a raw IP literal
+        pass
+
+    return True, "ok"
+
+
+def verify_webhook_hmac(raw_body: bytes, signature_header: str, secret: str, max_drift_seconds: int = 300) -> bool:
+    """Verify HMAC-SHA256 webhook signature in constant time with anti-replay timestamp check."""
+    if not signature_header or not secret:
+        return False
+    try:
+        parts = dict(item.split("=", 1) for item in signature_header.split(",") if "=" in item)
+        timestamp = int(parts.get("t", "0"))
+        received_sig = parts.get("v1", "")
+    except (ValueError, TypeError):
+        return False
+
+    if not received_sig or abs(time.time() - timestamp) > max_drift_seconds:
+        return False
+
+    payload_to_verify = f"{timestamp}.".encode("utf-8") + raw_body
+    expected_sig = hmac.new(secret.encode("utf-8"), payload_to_verify, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected_sig, received_sig)
+
+
+def format_business_error(message: str, incident_id: Optional[str] = None) -> dict[str, Any]:
+    """Build sanitized CallToolResult(isError=True) without leaking stack traces or internal DB errors."""
+    suffix = f" [incident_id={incident_id}]" if incident_id else ""
+    return {
+        "isError": True,
+        "content": [{"type": "text", "text": f"{message}{suffix}"}],
+    }
+
+
+def format_protocol_error(req_id: Any, code: int, message: str) -> dict[str, Any]:
+    """Build JSON-RPC 2.0 protocol error response (-32602, -32601, -32700, -32600)."""
+    return {
+        "jsonrpc": "2.0",
+        "id": req_id,
+        "error": {"code": code, "message": message},
+    }
 
 
 class CoreGateway:
@@ -426,8 +604,9 @@ class CoreGateway:
                         self.security_warnings.append(msg)
                         sys.stderr.write(f"SECURITY ALERT: {msg}\n")
 
+                    out_schema = t.get("outputSchema")
                     if self.exposure == "compact":
-                        aggregated.append({
+                        entry: dict[str, Any] = {
                             "name": qualified,
                             "description": t.get("description", "")[:120],
                             "inputSchema": {
@@ -435,26 +614,25 @@ class CoreGateway:
                                 "properties": {},
                                 "additionalProperties": False,
                             },
-                        })
+                        }
+                        if isinstance(out_schema, dict) and out_schema:
+                            entry["outputSchema"] = self._slim_schema(out_schema, compact_mode=True)
+                        aggregated.append(entry)
                     elif self.exposure == "slim":
-                        props = t.get("inputSchema", {}).get("properties", {})
-                        slim_props = {k: {"type": v.get("type", "any")} for k, v in props.items()}
-                        aggregated.append({
+                        entry = {
                             "name": qualified,
                             "description": t.get("description", ""),
-                            "inputSchema": {
-                                "type": "object",
-                                "properties": slim_props,
-                                "required": t.get("inputSchema", {}).get("required", []),
-                                "additionalProperties": False,
-                            },
-                        })
+                            "inputSchema": self._slim_schema(t.get("inputSchema", {})),
+                        }
+                        if isinstance(out_schema, dict) and out_schema:
+                            entry["outputSchema"] = self._slim_schema(out_schema)
+                        aggregated.append(entry)
                     else:
                         aggregated.append({**t, "name": qualified})
             except Exception as e:
                 sys.stderr.write(f"Warning: Discovery failed for {s_name}: {e}\n")
 
-        # Expose search and execute primitives in Code Mode
+        # Expose search and execute primitives in Code Mode with explicit outputSchema contracts
         aggregated.append({
             "name": "core:search",
             "description": "Progressive discovery primitive: BM25 search over tools and API schemas returning TypeScript .d.ts signatures.",
@@ -462,6 +640,21 @@ class CoreGateway:
                 "type": "object",
                 "properties": {"query": {"type": "string", "description": "Keywords or intent to discover tools for."}},
                 "required": ["query"],
+                "additionalProperties": False,
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "matches": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {"tool": {"type": "string"}, "dts": {"type": "string"}},
+                            "required": ["tool", "dts"],
+                        },
+                    }
+                },
+                "required": ["matches"],
                 "additionalProperties": False,
             },
         })
@@ -472,6 +665,19 @@ class CoreGateway:
                 "type": "object",
                 "properties": {"code": {"type": "string", "description": "Procedural Python/JS code to execute in sandbox."}},
                 "required": ["code"],
+                "additionalProperties": False,
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "success": {"type": "boolean"},
+                    "output": {"type": "string"},
+                    "ccr_handles": {"type": "array", "items": {"type": "string"}},
+                    "error": {"type": "string"},
+                    "execution_ms": {"type": "number"},
+                    "runtime": {"type": "string"},
+                },
+                "required": ["success", "output"],
                 "additionalProperties": False,
             },
         })
@@ -485,31 +691,93 @@ class CoreGateway:
 
         return aggregated
 
+    @staticmethod
+    def _slim_schema(schema: dict[str, Any], compact_mode: bool = False) -> dict[str, Any]:
+        """Projects a JSON Schema preserving structural return/input shape without verbose descriptions."""
+        props = schema.get("properties", {}) if isinstance(schema, dict) else {}
+        slim_props: dict[str, Any] = {}
+        for k, v in props.items():
+            if not isinstance(v, dict):
+                slim_props[k] = {"type": "any"}
+                continue
+            prop_type = v.get("type", "any")
+            prop_entry: dict[str, Any] = {"type": prop_type}
+            if prop_type == "array" and isinstance(v.get("items"), dict) and not compact_mode:
+                prop_entry["items"] = {"type": v["items"].get("type", "any")}
+            slim_props[k] = prop_entry
+
+        result: dict[str, Any] = {
+            "type": schema.get("type", "object") if isinstance(schema, dict) else "object",
+            "properties": slim_props,
+            "additionalProperties": False,
+        }
+        if isinstance(schema, dict) and "required" in schema and not compact_mode:
+            result["required"] = schema["required"]
+        return result
+
+    @classmethod
+    def _schema_to_ts_type(cls, schema: Optional[dict[str, Any]]) -> str:
+        """Converts JSON Schema (including outputSchema) into a compact TypeScript return/param type."""
+        if not isinstance(schema, dict) or not schema:
+            return "unknown"
+        s_type = schema.get("type", "unknown")
+        if s_type == "string":
+            return "string"
+        if s_type in ("number", "integer"):
+            return "number"
+        if s_type == "boolean":
+            return "boolean"
+        if s_type == "null":
+            return "null"
+        if s_type == "array":
+            item_ts = cls._schema_to_ts_type(schema.get("items"))
+            return f"Array<{item_ts}>"
+        if s_type == "object":
+            props = schema.get("properties", {})
+            if not props:
+                return "Record<string, unknown>"
+            req = set(schema.get("required", []))
+            fields = []
+            for k, v in props.items():
+                opt = "" if k in req else "?"
+                fields.append(f"{k}{opt}: {cls._schema_to_ts_type(v)}")
+            return "{ " + "; ".join(fields) + " }"
+        return "unknown"
+
     def generate_dts(self, qualified_tool: str) -> str:
-        """Synthesize TypeScript .d.ts interface from tool schema."""
+        """Synthesize TypeScript .d.ts interface from tool inputSchema and outputSchema."""
         t = self.raw_tools.get(qualified_tool)
         if not t:
             return f"// Tool {qualified_tool} not found"
 
         s_name, raw_name = qualified_tool.split(":", 1) if ":" in qualified_tool else ("global", qualified_tool)
+        safe_ns = re.sub(r"[^a-zA-Z0-9_]", "_", s_name)
+        safe_fn = re.sub(r"[^a-zA-Z0-9_]", "_", raw_name)
         props = t.get("inputSchema", {}).get("properties", {})
         required = set(t.get("inputSchema", {}).get("required", []))
 
         ts_props = []
         for p_name, p_def in props.items():
-            p_type = p_def.get("type", "any")
-            ts_type = "string" if p_type == "string" else "number" if p_type in ("number", "integer") else "boolean" if p_type == "boolean" else "any"
+            ts_type = self._schema_to_ts_type(p_def)
             opt = "" if p_name in required else "?"
-            desc = f" // {p_def.get('description')}" if p_def.get("description") else ""
+            desc = f" // {p_def.get('description')}" if isinstance(p_def, dict) and p_def.get("description") else ""
             ts_props.append(f"    {p_name}{opt}: {ts_type};{desc}")
+
+        out_schema = t.get("outputSchema")
+        if isinstance(out_schema, dict) and out_schema:
+            return_ts = self._schema_to_ts_type(out_schema)
+            return_comment = ""
+        else:
+            return_ts = "unknown"
+            return_comment = " /* CodeModeReturnSchemaWarning: missing outputSchema */"
 
         desc_block = f"  /** {t.get('description', '')} */\n" if t.get("description") else ""
         return (
-            f"declare namespace {s_name} {{\n"
+            f"declare namespace {safe_ns} {{\n"
             f"{desc_block}"
-            f"  function {raw_name}(params: {{\n"
+            f"  function {safe_fn}(params: {{\n"
             + "\n".join(ts_props)
-            + f"\n  }}): Promise<any>;\n"
+            + f"\n  }}): Promise<{return_ts}>;{return_comment}\n"
             f"}}"
         )
 

@@ -82,3 +82,22 @@ Todos los Core Web Vitals se miden en el **percentil 75** de las visitas de usua
    ```
 2. **Espacio Reservado para Inyecciones Dinámicas:**
    Declara contenedores con altura mínima (`min-height`) para alertas, banners o widgets asíncronos para evitar saltos bruscos en el contenido inferior.
+
+---
+
+## 5. Regla Estricta de Reporte y Sospechas Estáticas por Stack
+
+### Regla de No-Alucinación de Rendimiento
+> **El rendimiento jamás se califica como "sano" desde lectura estática de código.**
+> Toda auditoría o reporte de entrega que no haya ejecutado un profiler real en compilación de producción/release debe incluir explícitamente la línea:
+> `Performance: Not profiled.` (junto con las sospechas estáticas encontradas, etiquetadas como *suspected*).
+> Si se perfiló realmente, indicar dispositivo/navegador, tipo de build y herramienta:
+> `Performance: Profiled on <dispositivo/navegador>, <build type>, with <herramienta>: LCP X, INP Y, CLS Z.`
+
+### Pistas Estáticas de Bajo Rendimiento (Sospechas en Código)
+Reportar bajo severidad *Noticeable* como sospecha hasta confirmar con profiler:
+- **Listas sin virtualización (`unvirtualized-list`):** Mapear colecciones largas dentro de contenedores con scroll plano en lugar de usar listas virtualizadas (`FlatList`/`FlashList`, `LazyColumn`, `ListView.builder`, virtual scroller web), o `FlatList` sin `keyExtractor` ni `renderItem` memoizado.
+- **Trabajo pesado en hilo principal:** Parseo de JSON, ordenamiento o filtrado complejo directamente dentro de `render`, `body`, `build` o getters de plantilla; lecturas síncronas de almacenamiento (`AsyncStorage` en bucle, `UserDefaults` grandes).
+- **Imágenes:** Descargar imágenes remotas de tamaño completo para mostrar miniaturas sin redimensionamiento ni caché.
+- **Arranque (Startup):** Inicializar todos los SDKs, analíticas y configuración remota de forma bloqueante antes del primer frame.
+- **Animación:** Animaciones manejadas por JS en React Native existiendo driver nativo/Reanimated, o animaciones de layout aplicadas a cada fila de una lista.

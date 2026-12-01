@@ -178,16 +178,31 @@ class ToolProxy:
 
 
 class SandboxRuntime:
-    """Safe execution sandbox managing memory, timeouts, and safe builtins."""
+    """Safe execution sandbox managing memory, timeouts, pre-flight AST checks, and safe builtins."""
 
     def __init__(
         self,
         tools_dispatcher: Optional[Callable[[str, dict[str, Any]], Any]] = None,
         prefer_wasm: bool = True,
+        strict_multi_tenant: bool = False,
+        tool_contracts: Optional[dict[str, dict[str, Any]]] = None,
     ):
         self.tools_dispatcher = tools_dispatcher or (lambda name, args: {"status": "mock", "name": name, "args": args})
         self.prefer_wasm = prefer_wasm
+        self.strict_multi_tenant = strict_multi_tenant
+        self.tool_contracts = tool_contracts or {}
         self._wasm_available = self._check_wasm_runtime()
+
+    @staticmethod
+    def _truncate_output(raw_output: str, output_token_limit: int) -> str:
+        """Enforces unified hard output ceiling across Tier 1 WASM and Tier 0 Python."""
+        if not raw_output:
+            return ""
+        est_tokens = toon_codec.estimate_tokens(raw_output)
+        if est_tokens > output_token_limit:
+            max_chars = max(256, output_token_limit * 4)
+            return f"{raw_output[:max_chars]}\n... [Output truncated to {output_token_limit} tokens]\n--- TRUNCATED ---"
+        return raw_output
 
     def _check_wasm_runtime(self) -> bool:
         runner_path = SCRIPT_DIR / "wasm_runner.mjs"
@@ -205,7 +220,6 @@ class SandboxRuntime:
 
     def detect_language(self, code: str) -> str:
         """Determines whether code is JavaScript/TypeScript or Python."""
-        # Strong Python indicators
         py_patterns = [
             r"^\s*def\s+\w+\(",
             r"^\s*import\s+\w+",
@@ -215,7 +229,6 @@ class SandboxRuntime:
             r"for\s+\w+\s+in\s+range\(",
             r"#\s*",
         ]
-        # Strong JS/TS indicators
         js_patterns = [
             r"\bconst\s+\w+",
             r"\blet\s+\w+",
@@ -239,6 +252,8 @@ class SandboxRuntime:
         timeout_sec: float = 5.0,
         output_token_limit: int = 4000,
         runtime_mode: str = "auto",  # auto, wasm, python
+        strict_multi_tenant: Optional[bool] = None,
+        enforce_hitl_veto: bool = False,
     ) -> ExecutionResult:
         lang = self.detect_language(code)
         use_wasm = False
@@ -248,22 +263,76 @@ class SandboxRuntime:
         elif runtime_mode == "python":
             use_wasm = False
         elif runtime_mode == "auto":
-            # Use WASM if JS was detected, or if prefer_wasm is enabled and JS runtime is available
             if lang == "javascript" and self._wasm_available:
                 use_wasm = True
 
-        if use_wasm and self._wasm_available:
+        target_lang = "javascript" if (use_wasm and self._wasm_available) else "python"
+        target_runtime = "quickjs-wasm" if target_lang == "javascript" else "cpython-safe-ast"
+
+        # Unified Pre-Flight AST / Lexical Inspection BEFORE branching to Tier 1 or Tier 0
+        start_time = time.perf_counter()
+        audit = ast_guard.inspect_code(
+            code,
+            tool_contracts=self.tool_contracts,
+            fail_closed=enforce_hitl_veto,
+            language=target_lang,
+        )
+        if not audit.allowed:
+            elapsed = (time.perf_counter() - start_time) * 1000
+            return ExecutionResult(
+                success=False,
+                output="",
+                ccr_handles=[],
+                error=f"Security Veto: {'; '.join(audit.violations)}",
+                execution_ms=elapsed,
+                runtime=target_runtime,
+            )
+
+        if enforce_hitl_veto and audit.requires_approval:
+            elapsed = (time.perf_counter() - start_time) * 1000
+            return ExecutionResult(
+                success=False,
+                output="",
+                ccr_handles=[],
+                error=f"HITL Approval Required: {'; '.join(audit.approvals_needed)}",
+                execution_ms=elapsed,
+                runtime=target_runtime,
+            )
+
+        is_multi_tenant = self.strict_multi_tenant if strict_multi_tenant is None else strict_multi_tenant
+        if target_lang == "python" and is_multi_tenant:
+            elapsed = (time.perf_counter() - start_time) * 1000
+            return ExecutionResult(
+                success=False,
+                output="",
+                ccr_handles=[],
+                error=(
+                    "Security Veto: Tier 0 in-process CPython fallback is restricted to single-tenant local execution. "
+                    "Use Tier 1 WASM, Monty, or container+MicroVM isolation for multi-tenant workloads."
+                ),
+                execution_ms=elapsed,
+                runtime="cpython-safe-ast",
+            )
+
+        if target_lang == "javascript":
             return self._run_wasm(code, timeout_sec, output_token_limit)
-        else:
-            return self._run_python(code, timeout_sec, output_token_limit)
+        return self._run_python(code, timeout_sec, output_token_limit)
 
     def _run_wasm(self, code: str, timeout_sec: float, output_token_limit: int) -> ExecutionResult:
         """Executes JavaScript/TypeScript inside Tier 1 QuickJS WebAssembly Sandbox."""
         runner_path = SCRIPT_DIR / "wasm_runner.mjs"
         timeout_ms = int(timeout_sec * 1000)
+        max_output_chars = max(256, output_token_limit * 4)
         node_bin = shutil.which("node") or "node"
 
-        cmd = [node_bin, str(runner_path), "--timeout", str(timeout_ms)]
+        cmd = [
+            node_bin,
+            str(runner_path),
+            "--timeout",
+            str(timeout_ms),
+            "--max-output-chars",
+            str(max_output_chars),
+        ]
         try:
             proc = subprocess.run(
                 cmd,
@@ -287,12 +356,12 @@ class SandboxRuntime:
                     runtime="quickjs-wasm",
                 )
 
-            # Parse JSON result emitted by wasm_runner.mjs
             try:
                 data = json.loads(raw_stdout)
+                bounded_output = self._truncate_output(data.get("output", ""), output_token_limit)
                 return ExecutionResult(
                     success=data.get("success", False),
-                    output=data.get("output", ""),
+                    output=bounded_output,
                     ccr_handles=[],
                     error=data.get("error"),
                     execution_ms=data.get("execution_ms", 0.0),
@@ -302,7 +371,7 @@ class SandboxRuntime:
             except json.JSONDecodeError:
                 return ExecutionResult(
                     success=proc.returncode == 0,
-                    output=raw_stdout,
+                    output=self._truncate_output(raw_stdout, output_token_limit),
                     ccr_handles=[],
                     error=proc.stderr.strip() if proc.returncode != 0 else None,
                     execution_ms=0.0,
@@ -329,11 +398,11 @@ class SandboxRuntime:
             )
 
     def _run_python(self, code: str, timeout_sec: float, output_token_limit: int) -> ExecutionResult:
-        """Executes Python inside Tier 0 In-Process Safe AST Sandbox."""
+        """Executes Python inside Tier 0 Single-Tenant In-Process Safe AST Sandbox."""
         start_time = time.perf_counter()
 
-        # Step 1: Pre-flight AST Inspection
-        audit = ast_guard.inspect_code(code)
+        # Defense-in-depth re-check if _run_python is invoked directly
+        audit = ast_guard.inspect_code(code, tool_contracts=self.tool_contracts, language="python")
         if not audit.allowed:
             elapsed = (time.perf_counter() - start_time) * 1000
             return ExecutionResult(
@@ -347,7 +416,6 @@ class SandboxRuntime:
 
         ccr_handles: list[str] = []
 
-        # Step 2: Build safe execution environment
         safe_builtins = {
             "abs": abs,
             "all": all,
@@ -376,10 +444,7 @@ class SandboxRuntime:
             "json": json,
         }
 
-        # Inject root tool proxies
         proxy_root = ToolProxy("", self.tools_dispatcher, ccr_handles)
-
-        # Staging context for filesystem 2PC
         staging = StagingContext()
         sandbox_globals: dict[str, Any] = {
             "__builtins__": safe_builtins,
@@ -396,25 +461,30 @@ class SandboxRuntime:
 
         stdout_buf = io.StringIO()
         stderr_buf = io.StringIO()
+        deadline = time.perf_counter() + max(0.05, timeout_sec)
 
-        # Step 3: Execute with stdout/stderr redirection and 2PC cleanup
+        def _wall_clock_trace(frame: Any, event: str, arg: Any) -> Any:
+            if time.perf_counter() > deadline:
+                raise TimeoutError(f"Tier 0 Python sandbox exceeded wall-clock timeout ({timeout_sec}s)")
+            return _wall_clock_trace
+
+        prev_trace = sys.gettrace()
         with staging:
             try:
                 compiled = compile(code, "<sandbox>", "exec")
-                with contextlib.redirect_stdout(stdout_buf), contextlib.redirect_stderr(stderr_buf):
-                    exec(compiled, sandbox_globals)
+                sys.settrace(_wall_clock_trace)
+                try:
+                    with contextlib.redirect_stdout(stdout_buf), contextlib.redirect_stderr(stderr_buf):
+                        exec(compiled, sandbox_globals)
+                finally:
+                    sys.settrace(prev_trace)
 
                 elapsed = (time.perf_counter() - start_time) * 1000
-                raw_output = stdout_buf.getvalue()
-
-                # Truncate if output exceeds safety limits
-                est_tokens = toon_codec.estimate_tokens(raw_output)
-                if est_tokens > output_token_limit:
-                    raw_output = raw_output[: output_token_limit * 4] + f"\n... [Output truncated to {output_token_limit} tokens]"
+                bounded_output = self._truncate_output(stdout_buf.getvalue(), output_token_limit)
 
                 return ExecutionResult(
                     success=True,
-                    output=raw_output,
+                    output=bounded_output,
                     ccr_handles=ccr_handles,
                     error=None,
                     execution_ms=elapsed,
@@ -427,7 +497,7 @@ class SandboxRuntime:
                 err_msg = f"{type(e).__name__}: {e}\n{traceback.format_exc(limit=2)}"
                 return ExecutionResult(
                     success=False,
-                    output=stdout_buf.getvalue(),
+                    output=self._truncate_output(stdout_buf.getvalue(), output_token_limit),
                     ccr_handles=ccr_handles,
                     error=err_msg,
                     execution_ms=elapsed,

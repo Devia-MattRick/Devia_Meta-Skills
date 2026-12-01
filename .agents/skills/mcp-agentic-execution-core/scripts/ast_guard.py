@@ -160,30 +160,7 @@ class CodeVisitor(ast.NodeVisitor):
 
         if call_name:
             self.call_graph.append(call_name)
-
-            # Contract-First check if tool contract metadata exists
-            contract = self.tool_contracts.get(call_name)
-            if contract:
-                if (
-                    contract.get("is_mutating")
-                    or contract.get("requires_approval")
-                    or contract.get("risk_level") in ("HIGH", "CRITICAL")
-                    or contract.get("side_effects")
-                ):
-                    self.approvals_needed.append(
-                        f"Contract-declared mutating operation: '{call_name}()' at line {node.lineno}"
-                    )
-            elif MUTATIVE_PATTERNS.search(call_name):
-                self.approvals_needed.append(
-                    f"Destructive/mutative operation detected: '{call_name}()' at line {node.lineno}"
-                )
-            elif self.fail_closed and (call_name.startswith("tools.") or call_name.startswith("api.")):
-                # Fail-closed: if not in read-only prefixes, require approval
-                method_part = call_name.split(".")[-1]
-                if not any(method_part.lower().startswith(p) for p in READ_ONLY_PREFIXES):
-                    self.approvals_needed.append(
-                        f"Unverified external call requiring approval (Fail-Closed): '{call_name}()' at line {node.lineno}"
-                    )
+            _classify_call(call_name, node.lineno, self.tool_contracts, self.fail_closed, self.approvals_needed)
 
         self.generic_visit(node)
 
@@ -195,13 +172,246 @@ class CodeVisitor(ast.NodeVisitor):
         return "<?>"
 
 
-def inspect_code(
+JS_PROHIBITED_IDENTIFIERS = frozenset({
+    "eval",
+    "Function",
+    "WebAssembly",
+    "__proto__",
+    "__log",
+    "require",
+    "process",
+    "child_process",
+})
+
+JS_PROHIBITED_CHAINS = (
+    "Reflect.construct",
+    "Object.setPrototypeOf",
+    "Object.defineProperty",
+    "globalThis.eval",
+    "globalThis.Function",
+    "globalThis.__log",
+)
+
+
+def _classify_call(
+    call_name: str,
+    lineno: int,
+    tool_contracts: dict[str, dict[str, Any]],
+    fail_closed: bool,
+    approvals_needed: list[str],
+) -> None:
+    """Shared Contract-First + Mutative + Fail-Closed HITL classifier for Python & JS."""
+    contract = tool_contracts.get(call_name)
+    if contract:
+        if (
+            contract.get("is_mutating")
+            or contract.get("requires_approval")
+            or contract.get("risk_level") in ("HIGH", "CRITICAL")
+            or contract.get("side_effects")
+        ):
+            approvals_needed.append(
+                f"Contract-declared mutating operation: '{call_name}()' at line {lineno}"
+            )
+    elif MUTATIVE_PATTERNS.search(call_name):
+        approvals_needed.append(
+            f"Destructive/mutative operation detected: '{call_name}()' at line {lineno}"
+        )
+    elif fail_closed and (call_name.startswith("tools.") or call_name.startswith("api.")):
+        method_part = call_name.split(".")[-1]
+        if not any(method_part.lower().startswith(p) for p in READ_ONLY_PREFIXES):
+            approvals_needed.append(
+                f"Unverified external call requiring approval (Fail-Closed): '{call_name}()' at line {lineno}"
+            )
+
+
+def _scan_js_tokens(source_code: str) -> tuple[list[tuple[str, str, int]], list[tuple[str, int]]]:
+    """Deterministic state-machine lexer for JS/TS extracting code tokens & string literals."""
+    tokens: list[tuple[str, str, int]] = []  # (kind, value, line)
+    strings: list[tuple[str, int]] = []
+    i = 0
+    n = len(source_code)
+    line = 1
+
+    while i < n:
+        ch = source_code[i]
+        if ch == "\n":
+            line += 1
+            i += 1
+            continue
+        if ch.isspace():
+            i += 1
+            continue
+        # Line comment
+        if ch == "/" and i + 1 < n and source_code[i + 1] == "/":
+            end = source_code.find("\n", i)
+            i = n if end == -1 else end
+            continue
+        # Block comment
+        if ch == "/" and i + 1 < n and source_code[i + 1] == "*":
+            end = source_code.find("*/", i + 2)
+            if end == -1:
+                break
+            line += source_code[i:end + 2].count("\n")
+            i = end + 2
+            continue
+        # String or template literal
+        if ch in ("'", '"', "`"):
+            quote = ch
+            start_line = line
+            i += 1
+            buf: list[str] = []
+            while i < n:
+                c = source_code[i]
+                if c == "\\" and i + 1 < n:
+                    buf.append(source_code[i:i + 2])
+                    if source_code[i + 1] == "\n":
+                        line += 1
+                    i += 2
+                    continue
+                if c == "\n":
+                    line += 1
+                if quote == "`" and c == "$" and i + 1 < n and source_code[i + 1] == "{":
+                    # Recurse-scan template interpolation expression inside ${...}
+                    i += 2
+                    depth = 1
+                    expr_start = i
+                    while i < n and depth > 0:
+                        if source_code[i] == "{":
+                            depth += 1
+                        elif source_code[i] == "}":
+                            depth -= 1
+                            if depth == 0:
+                                break
+                        elif source_code[i] == "\n":
+                            line += 1
+                        i += 1
+                    sub_tokens, sub_strings = _scan_js_tokens(source_code[expr_start:i])
+                    for kind, val, _ in sub_tokens:
+                        tokens.append((kind, val, start_line))
+                    for sval, _ in sub_strings:
+                        strings.append((sval, start_line))
+                    i += 1
+                    continue
+                if c == quote:
+                    i += 1
+                    break
+                buf.append(c)
+                i += 1
+            strings.append(("".join(buf), start_line))
+            tokens.append(("STR", "", start_line))
+            continue
+        # Identifier / keyword
+        if ch.isalpha() or ch in ("_", "$"):
+            start = i
+            while i < n and (source_code[i].isalnum() or source_code[i] in ("_", "$")):
+                i += 1
+            tokens.append(("ID", source_code[start:i], line))
+            continue
+        # Punctuation
+        tokens.append(("PUNCT", ch, line))
+        i += 1
+
+    return tokens, strings
+
+
+def inspect_js_code(
     source_code: str,
     registered_tools: list[str] | None = None,
     tool_contracts: dict[str, dict[str, Any]] | None = None,
     fail_closed: bool = False,
 ) -> AuditResult:
-    """Inspect source code for security violations and HITL checkpoints."""
+    """Deterministic Pre-Flight Lexical/Call-Chain Inspector for Tier 1 JS/TS scripts."""
+    _ = registered_tools
+    contracts = tool_contracts or {}
+    violations: list[str] = []
+    approvals_needed: list[str] = []
+    call_graph: list[str] = []
+
+    tokens, strings = _scan_js_tokens(source_code)
+
+    # 1. Anti-SSRF RFC 1918 check on all string/template literals
+    for s_val, s_line in strings:
+        if PRIVATE_IP_PATTERN.search(s_val):
+            violations.append(
+                f"Egress Zero-Trust violation (Anti-SSRF RFC 1918 private target '{s_val}') at line {s_line}"
+            )
+
+    # 2. Scan identifier chains, dynamic import(), constructor.constructor, and calls
+    idx = 0
+    t_len = len(tokens)
+    while idx < t_len:
+        kind, val, lineno = tokens[idx]
+        if kind == "ID":
+            # Build dotted chain (a.b.c)
+            chain = [val]
+            look = idx
+            while look + 2 < t_len and tokens[look + 1][1] == "." and tokens[look + 2][0] == "ID":
+                chain.append(tokens[look + 2][1])
+                look += 2
+            dotted = ".".join(chain)
+
+            # Check prohibited identifiers (as root or standalone) and chains
+            if val in JS_PROHIBITED_IDENTIFIERS:
+                violations.append(f"Prohibited JS identifier/primitive: '{val}' at line {lineno}")
+            elif any(dotted == ch or dotted.startswith(ch + ".") for ch in JS_PROHIBITED_CHAINS):
+                violations.append(f"Prohibited JS reflective/prototype chain: '{dotted}' at line {lineno}")
+            elif "constructor" in chain and len(chain) >= 2:
+                violations.append(f"Prohibited JS prototype-chain escape: '{dotted}' at line {lineno}")
+            elif val == "import" and look + 1 < t_len and tokens[look + 1][1] == "(":
+                violations.append(f"Prohibited dynamic import() at line {lineno}")
+
+            # Check call invocation: dotted(...)
+            if look + 1 < t_len and tokens[look + 1][1] == "(":
+                call_graph.append(dotted)
+                _classify_call(dotted, lineno, contracts, fail_closed, approvals_needed)
+
+            idx = look + 1
+            continue
+        idx += 1
+
+    return AuditResult(
+        allowed=len(violations) == 0,
+        requires_approval=len(approvals_needed) > 0,
+        violations=violations,
+        approvals_needed=approvals_needed,
+        call_graph=call_graph,
+    )
+
+
+def inspect_code(
+    source_code: str,
+    registered_tools: list[str] | None = None,
+    tool_contracts: dict[str, dict[str, Any]] | None = None,
+    fail_closed: bool = False,
+    language: str = "auto",
+) -> AuditResult:
+    """Inspect Python or JS/TS source code for security violations and HITL checkpoints."""
+    if language == "javascript":
+        return inspect_js_code(
+            source_code,
+            registered_tools=registered_tools,
+            tool_contracts=tool_contracts,
+            fail_closed=fail_closed,
+        )
+    if language == "auto":
+        js_markers = sum(
+            1
+            for p in (r"\bconst\s+\w+", r"\blet\s+\w+", r"=>", r"console\.log\(", r"===|!==", r"\bnew\s+Function\b")
+            if re.search(p, source_code)
+        )
+        py_markers = sum(
+            1
+            for p in (r"^\s*def\s+\w+\(", r"^\s*import\s+\w+", r"^\s*from\s+\w+\s+import", r"^\s*elif\s+")
+            if re.search(p, source_code, re.MULTILINE)
+        )
+        if js_markers > py_markers:
+            return inspect_js_code(
+                source_code,
+                registered_tools=registered_tools,
+                tool_contracts=tool_contracts,
+                fail_closed=fail_closed,
+            )
+
     try:
         tree = ast.parse(source_code)
     except SyntaxError as e:

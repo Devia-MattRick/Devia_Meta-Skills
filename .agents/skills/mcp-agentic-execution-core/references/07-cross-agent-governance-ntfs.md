@@ -1,7 +1,7 @@
-# Dimensión 07: Gobernanza Cross-Agent, Matriz de 12+ Agentes y Junctions NTFS
+# Dimensión 07: Gobernanza Cross-Agent, Regla de Ubicación Única, Matriz de 12+ Agentes y Junctions NTFS
 
-> **Autoridad:** Módulo de referencia técnica especializada para la skill `agentic-execution-core`.  
-> **Propósito:** Formalizar la propagación unificada de servidores MCP y catálogos de skills a través de múltiples agentes de IA (Cursor, Windsurf, Claude Code, Cline, Roo, Zed, Antigravity) sin duplicación de almacenamiento, garantizando operación sin elevación de privilegios en Windows mediante NTFS Directory Junctions y aplicando la directiva inmutable *Archive, Never Delete*.
+> **Autoridad:** Módulo de referencia técnica especializada para la skill `mcp-agentic-execution-core` (v3.6.0).  
+> **Propósito:** Formalizar la propagación unificada de servidores MCP y catálogos de skills a través de múltiples agentes de IA (Cursor, Windsurf, Claude Code, Cline, Roo, Zed, Antigravity) sin duplicación de almacenamiento, garantizando operación sin elevación de privilegios en Windows mediante NTFS Directory Junctions, cumplimiento determinista de la **Regla de Ubicación Única** de Code Mode y la directiva *Archive, Never Delete*.
 
 ---
 
@@ -19,6 +19,11 @@ El Plano de Control lee una única fuente de verdad (`~/.mcptoon/config.json`) y
 | **Roo-Code (VS Code)** | `%APPDATA%\Code\User\globalStorage\rooveterinaryinc.roo-cline\settings\cline_mcp_settings.json` | `mcpServers` |
 | **Zed Editor** | `~/.config/zed/settings.json` | `context_servers` |
 | **Antigravity / Gemini CLI** | `~/.gemini/antigravity/` / `.agents/skills/` | `mcpServers` |
+
+### 1.1 Regla de Ubicación Única en Sincronización Cross-Agent (Speakeasy)
+Al propagar configuraciones MCP hacia múltiples harnesses (en especial **Claude Code** con `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` o harnesses con `REPL`/PTC nativo), `sync_orchestrator.py` aplica determinísticamente la **Regla de Ubicación Única**:
+- **Prohibido habilitar Code Mode simultáneamente en el harness del cliente y en el MCP Gateway/Servidor** (ver [`01-unified-architecture-planes.md`](01-unified-architecture-planes.md)).
+- `detect_native_code_mode_harnesses()` inspecciona variables de entorno y configuraciones de destino (`codeMode` / `experimentalCodeMode`), y `filter_servers_for_agent()` omite automáticamente servidores marcados con `codeModeGateway: true` o `_execution_role: "code-mode-gateway"` (o los reemplaza por su perfil `directFallback` si existe) cuando el cliente destino ya opera Code Mode nativo, evitando doble indirección (`execute` dentro de `execute`) y pérdida de trazabilidad por subllamada.
 
 ---
 

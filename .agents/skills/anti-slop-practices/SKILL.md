@@ -1,6 +1,6 @@
 ---
 name: anti-slop
-description: Sistema Definitivo de Ingeniería Anti-Slop para Desarrolladores FullStack y Agentes de Código de IA. Fusiona, unifica y reemplaza todos los repositorios anti-slop previos. Elimina patrones genéricos de IA en diseño de UI/Visual (40 reglas, Estándar de Artesanía C-1..C-5, Fórmula de Dirección en 5 Líneas, Pipeline de Rediseño en 9 Pasos, Quiet Chrome, Ley del Radio Anidado, Selectores de Vitalidad, Puerta de Entrega), código y arquitectura TypeScript/JavaScript (18 reglas AST de Oxlint, no-widening, no-module-mocking, no reductores cuadráticos, reglas Effect, comentarios de seguridad), microcopy de interfaz (R-15 CTAs orientados a la acción, R-02 sin guiones largos en UI, sentence case y sin emojis en navbar; delegando la redacción extensa en humanizer-unslop), higiene de comentarios de código en codebase, accesibilidad WCAG 2.2, diseño adaptable, rendimiento Web Vitals y herramientas Playwright (snapshot y story video).
+description: Sistema Definitivo de Ingeniería Anti-Slop para Desarrolladores FullStack y Agentes de Código de IA. Fusiona, unifica y reemplaza todos los repositorios anti-slop previos. Elimina patrones genéricos de IA en diseño de UI/Visual Web y Móvil Nativo/Cross-Platform (40 reglas, detector estático ui-detect.js de 33 reglas, Estándar de Artesanía C-1..C-5, Fórmula de Dirección en 5 Líneas, Pipeline de Rediseño en 9 Pasos, Quiet Chrome, Ley del Radio Anidado, Selectores de Vitalidad, Puerta de Entrega, memoria .anti-slop/chart.md y scoring 0-24), código y arquitectura TypeScript/JavaScript (18 reglas AST de Oxlint, no-widening, no-module-mocking, no reductores cuadráticos, reglas Effect, comentarios de seguridad), microcopy de interfaz (R-15 CTAs orientados a la acción, R-02 sin guiones largos en UI, sentence case y sin emojis en navbar; delegando la redacción extensa en humanizer-unslop), higiene de comentarios de código en codebase, accesibilidad WCAG 2.2, diseño adaptable, rendimiento Web Vitals y herramientas Playwright (snapshot y story video).
 user-invocable: true
 allowed-tools: Read Write Edit Glob Grep Bash
 ---
@@ -40,8 +40,10 @@ En la primera activación de anti-slop en cualquier sesión, resuelve el modo de
    Si no existe configuración previa, formula la pregunta:
    > **¿Cómo deseas ejecutar anti-slop para esta tarea?**
    > 1. **DURING (Constructor Activo):** Aplica todas las reglas en tiempo real durante el diseño y la implementación bajo el **Pipeline de 9 Pasos Secuenciales**; concluye con el reporte obligatorio de la Puerta de Entrega en 4 Bloques.
-   > 2. **AFTER / EDITOR (Remediación Directa):** Escanea los archivos existentes, formula la **Dirección en 5 Líneas**, aplica reescrituras automáticas anti-slop en 9 pasos (UI, código, textos, comentarios) y presenta diffs antes/después con reducción del puntaje de Slop.
-   > 3. **AUDIT ONLY (Reporte de Diagnóstico):** Genera un registro numerado de hallazgos (`anti-slop/audit-XXX.md`) con niveles de severidad sin modificar archivos.
+   > 2. **AFTER / EDITOR (Remediación Directa):** Escanea los archivos existentes, realiza el triaje (`Heavy` / `Light` / `Healthy`), formula la **Dirección en 5 Líneas**, aplica reescrituras automáticas anti-slop en 9 pasos (UI, código, textos, comentarios), ejecuta verificación con **ojos frescos (subagente)** y presenta diffs antes/después con reducción del puntaje de Slop.
+   > 3. **AUDIT ONLY (Reporte de Diagnóstico y Follow-up):** Genera un registro numerado de hallazgos (`anti-slop/visits/<YYYY-MM-DD-HHmm>-<scope>.md`) con **scoring 0–24 en 6 dimensiones** y severidades (`Critical`, `Noticeable`, `Minor` máx. 8, `Ask first`) sin modificar archivos; permite `follow-up` para comparar visitas previas.
+   > 4. **SCAN (Detección Estática Rápida):** Ejecuta únicamente `node scripts/ui-detect.js <src> --json` (y/o `oxlint`) y tria los hallazgos reales en contexto sin capturas ni edición.
+   > 5. **CHART (Memoria del Proyecto):** Crea o actualiza `.anti-slop/chart.md` (<1 página) con stack, plataformas, tareas principales, reglas de marca, excepciones aceptadas (`Accepted`) y zonas intocables (`Off limits`).
 
 ---
 
@@ -61,6 +63,7 @@ Esta skill principal se apoya en 10 módulos de referencia completos en [referen
 | **Rendimiento y Web Vitals** | [07-web-performance-vitals.md](references/07-web-performance-vitals.md) | Al optimizar Core Web Vitals (LCP, INP, CLS), Speculation Rules API y eliminar desplazamientos de diseño. |
 | **Línea Base Web y Seguridad** | [08-web-baseline-security.md](references/08-web-baseline-security.md) | Al estructurar documentos HTML, HTTPS, CSP, integridad de subrecursos, sanitización DOM y protección de secretos. |
 | **Vendoring de Oxlint** | [09-oxlint-vendoring-migration.md](references/09-oxlint-vendoring-migration.md) | Al integrar el plugin AST anti-slop en proyectos, fijar dependencias y ejecutar actualizaciones con fusión de 3 vías. |
+| **Móvil Nativo & Cross-Platform** | [11-mobile-native-stacks.md](references/11-mobile-native-stacks.md) | Al auditar o construir apps SwiftUI, UIKit, Compose, React Native/Expo, Flutter, Ionic/Capacitor o NativeScript. |
 
 ---
 
@@ -77,6 +80,11 @@ Las herramientas automatizadas se encuentran en [scripts/](scripts/) listas para
 - **`scripts/oxlint-installer.mjs`:** Copia las reglas AST de Oxlint integradas desde `assets/anti-slop/` hacia el proyecto destino y genera snippets de configuración:
   ```bash
   node skills/anti-slop/scripts/oxlint-installer.mjs tools/oxlint/anti-slop
+  ```
+- **`scripts/ui-detect.js`:** Detector estático multi-stack (0 dependencias, 33 reglas) para React, Vue, Svelte, Astro, Angular, HTML/CSS/Tailwind, SwiftUI, UIKit, Compose, Android XML, React Native, Flutter e Ionic. Soporta `--json`, `--platform web|mobile|universal`, `--fail-on critical|noticeable|minor`, `--list-rules` e ignores en `.anti-slop/config.json` o inline (`anti-slop-ignore <rule-id>`).
+  ```bash
+  node scripts/ui-detect.js src/ --json
+  node scripts/ui-detect.js --list-rules
   ```
 - **`scripts/snapshot.mjs`:** Descarga cualquier página web en vivo y la convierte en un archivo HTML completamente autocontenido con Data URIs y captura testigo `.live.png` para rediseños offline:
   ```bash
@@ -163,6 +171,13 @@ Antes de editar código, redacta:
 - **Los 3 Selectores (Dials):** Declara `ENERGY (1-3)`, `RHYTHM (1-3)` y `MOTION (1-3)`.
 - **La Lectura de Diseño:** Declarar antes de escribir código combinada con la Dirección:
   `Lectura de diseño: <tipo de página> para <audiencia>, en estilo <lenguaje visual>, selectores ENERGY <1-3> / RHYTHM <1-3> / MOTION <1-3>.`
+
+### Protocolos de Diagnóstico, Memoria y Verificación (Adaptado de `unslop-anything`)
+1. **Memoria de Proyecto (`.anti-slop/chart.md`):** Si existe, léelo antes de auditar o editar. Almacena Stack, Plataformas, Top 1–3 Tareas, Contexto de uso, Reglas de marca, Excepciones aceptadas (`Accepted`: regla, motivo, autor, fecha) y Zonas intocables (`Off limits`). No vuelvas a reportar excepciones registradas.
+2. **Walk-through de 3 Personas (Antes del detector):** Recorre la tarea principal como: (a) usuario nuevo, (b) usuario recurrente con prisa (1 pulgar en móvil / solo teclado en web), y (c) usuario con texto al máximo (200% / accessibility-XXXL) y lector de pantalla.
+3. **Detección Estática y Triaje (`Heavy` / `Light` / `Healthy`):** Ejecuta `node scripts/ui-detect.js <src> --json`. Confirma cada hit en contexto antes de reportarlo. Clasifica la pantalla antes de editar; nunca modifiques una pantalla `Healthy` sin autorización. Respeta la severidad `Ask first` antes de mover o redefinir controles frecuentes, URLs o navegación.
+4. **Verificación con Ojos Frescos (Fresh-Context Reviewer):** Al finalizar un rediseño (`AFTER`/`DURING`), si dispones de subagentes, pasa a un subagente **únicamente** las capturas finales y una descripción de 1 línea del producto para validar la prueba de identidad (*Cover the logo / Neighbor test*).
+5. **Scoring Diagnóstico 0–24 (Modo `AUDIT ONLY` y `follow-up`):** Puntúa 6 dimensiones de 0 a 4 (`Task path`, `Truth`, `Native fit`, `States and input`, `Access`, `Specificity`), marcando con `~` las estimadas sin ejecución en vivo. Bandas: `21–24 Discharged`, `16–20 Outpatient`, `11–15 Admitted`, `0–10 Intensive care`. Limita `Minor` a un máximo de 8 ítems y guarda la visita en `anti-slop/visits/<YYYY-MM-DD-HHmm>-<scope>.md`.
 
 ---
 
@@ -256,7 +271,7 @@ Antes de entregar cualquier tarea, ejecuta y emite el **Reporte de Puerta de Ent
 - R-37 (Dirección Resuelta): PASS - 5 Líneas articuladas (Product, Character, World, Moments, Signature); selectores ENERGY X / RHYTHM Y / MOTION Z.
 - R-38 (Contenido Real): PASS - Todo el texto representa datos reales o marcadores transparentes.
 - R-39 (Affordances): PASS - Cursor tipo puntero en capa base, etiquetas ARIA en iconos, soporte a prefers-reduced-motion.
-- R-40 (Rendimiento): PASS - Dimensiones intrínsecas en medios, hero con fetchpriority="high", cero scripts bloqueantes.
+- R-40 (Rendimiento): PASS - Dimensiones intrínsecas en medios, hero con fetchpriority="high", cero scripts bloqueantes. Performance: <"Not profiled." + pistas estáticas | métricas reales medidas>.
 
 #### Bloque 2: Purpose-Gate (Auditoría de Justificaciones)
 - R-01 (Paleta & Quiet Chrome): PASS - Cromo neutro; saturación concentrada exclusivamente en los Moments.

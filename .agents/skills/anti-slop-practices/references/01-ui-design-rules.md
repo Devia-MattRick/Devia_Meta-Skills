@@ -172,6 +172,40 @@ La técnica está permitida, pero FALLA si se aplica por inercia o sin una justi
 
 ---
 
+## 3.5 El "Nuevo Default" (Slop Minimalista Silencioso) y Reglas Granulares de Fricción
+
+El slop moderno ya no siempre usa gradientes púrpura ni brillos de neón; muchas IAs lo reemplazan por un aspecto limpio y calmado que sigue siendo una plantilla genérica intercambiable:
+
+- **El "Nuevo Default" (Checklist de detección):**
+  - Todo sobre blanco o gris claro, cada grupo encerrado en una tarjeta redondeada con borde gris de 1px, sombra suave y un solo radio en todas partes.
+  - **Iconos en cuadrado tintado (`icon-tile`):** Un icono metido en un cuadrado redondeado de color suave al inicio de cada fila o tarjeta de característica.
+  - **Puntos de estado decorativos (`status-dot`):** Pequeños puntos de color junto a etiquetas que no comunican un estado accionable con respaldo textual o de forma.
+  - **Etiquetas en mayúsculas con tracking (`tracked-caps-label`):** Encabezados de sección tipo `OVERVIEW`, `QUICK ACTIONS`, `RECENT ACTIVITY` en gris pequeño con letter-spacing.
+  - Subtítulos grises bajo cada título que repiten el título con otras palabras, y filas de 3 stat tiles en la parte superior de cada pantalla principal.
+  - *Prueba de identidad:* Cubre el logotipo y el nombre. ¿Podría esta pantalla pertenecer igual a una app bancaria, de fitness y de tareas? Si sí, es el nuevo default.
+
+- **Reglas Granulares de Fricción, Verdad y Web Floor:**
+  - **Verdad en estados de red:** Prohibido disfrazar una carga fallida como estado vacío (*"Sin registros aún"* cuando el fetch falló) o calcular totales globales desde una sola página de resultados paginados.
+  - **Errores accionables (`oops-error`):** Prohibido `"Oops! Something went wrong"`. Todo error debe explicar qué falló en el lenguaje del producto y ofrecer el siguiente paso (reintentar, revisar conexión, contactar soporte).
+  - **Zoom habilitado (`zoom-disabled`):** Prohibido `maximum-scale=1` o `user-scalable=no` en el viewport; los inputs deben tener `font-size >= 16px` en móvil para evitar zoom automático en iOS sin bloquear el pellizco del usuario.
+  - **Etiquetas reales en formularios (`placeholder-label`):** Prohibido usar `placeholder` como única etiqueta de un `<input>`. Todo campo requiere `<label>`, `label[for]` o `aria-label`.
+  - **URLs con estado real:** El botón atrás del navegador debe volver a la vista previa; filtros, pestañas, búsquedas y paginación compartibles deben vivir en la URL y funcionar al abrir en nueva pestaña.
+  - **Movimiento sin hábito (`transition-all`, `hover-scale`, `decorative-pulse`):** Prohibido `transition-all` (nombrar propiedades explícitas), tarjetas que crecen al hacer hover (`hover:scale-*`) y puntos/badges con animación infinita (`animate-pulse` / `animate-ping`).
+
+---
+
+## 3.6 Triaje de Intervención y Severidad `Ask first`
+
+Antes de refactorizar una pantalla existente, clasifica el caso con honestidad:
+- **Heavy:** Señales generadas en color, tipografía, iconos, copy y layout, o bloqueo grave de flujo/verdad. Aplica el Pipeline completo de 9 Pasos tras aprobar la Dirección en 5 Líneas.
+- **Light:** Pantalla mayormente diseñada con pocos hallazgos aislados. Corrige únicamente los hallazgos manteniendo paleta, tipografía y layout actuales.
+- **Healthy:** Pantalla sana. Decláralo explícitamente, ofrece 2–3 ajustes menores opcionales con valores exactos y **no la modifiques** sin autorización (nunca cambies una pantalla sana solo para que se vea distinta).
+
+**Regla de Severidad `Ask first`:**
+Nunca muevas, elimines ni redefinas un control de uso frecuente, gesto familiar, URL existente, estructura de navegación o identidad visual sin preguntar primero al usuario y listar el impacto bajo la sección `Ask first`.
+
+---
+
 ## 4. El Kit de Vitalidad: Artesanía Positiva
 
 Eliminar el contenido genérico deja un vacío. La vitalidad debe **añadirse** de manera deliberada a través de parámetros explícitos:
