@@ -59,7 +59,7 @@
 ### 5. TODOs Vagos y Sin Acción
 - **Manifestación:** `// TODO: Optimizar esto`, `// TODO: Agregar más validaciones`, `// Mejoras futuras`.
 - **Por qué es slop:** Expresan intenciones abandonadas y ruido mental.
-- **Corrección:** Elimina. Conserva un `TODO:` únicamente cuando especifique una tarea técnica clara, accionable y con condiciones concretas.
+- **Corrección:** Elimina. Conserva un `TODO:` únicamente cuando especifique una tarea técnica clara, accionable y con condiciones concretas. *(Nota: Los marcadores deliberados de deuda con techo operativo y disparador `// shortcut: <techo>, <disparador>` o `// atajo: <techo>, <disparador>` NO son slop; están protegidos en la Sección 3 y rastreados por `scripts/ponytail_debt.py`).*
 
 ### 6. Ecos de Firma en Documentación
 - **Manifestación:** Bloques JSDoc que repiten mecánicamente nombres de parámetros sin añadir contexto:
@@ -106,6 +106,7 @@ Nunca elimines ni trunques comentarios que documenten:
 5. **Comportamientos Atípicos de Protocolos y Hardware:** Orden de bytes (endianness), alineación de memoria, peculiaridades de APIs externas.
 6. **Justificaciones de Tipado Estricto:** Comentarios obligatorios de Oxlint `// SAFETY: <razón>` en aserciones de tipos.
 7. **Avisos Legales y Licencias:** Declaraciones de licencias Apache-2.0, MIT, avisos de copyright.
+8. **Atajos Deliberados y Deuda Técnica Rastreada (Modo Ponytail):** Comentarios `// shortcut: <techo operativo>, <disparador de actualización>`, `// atajo: <techo operativo>, <disparador de actualización>` y el histórico `// ponytail:`. Documentan compensaciones conscientes de ingeniería auditables con `scripts/ponytail_debt.py` (ver [12-lean-engineering-ponytail.md](12-lean-engineering-ponytail.md) y [13-code-review-audit-debt.md](13-code-review-audit-debt.md)).
 
 ### La Prueba de Oro del Valor:
 > *"¿Explica este comentario algo que el código ejecutable no puede comunicar por sí mismo?"*

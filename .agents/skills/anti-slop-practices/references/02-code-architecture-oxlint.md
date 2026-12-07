@@ -15,6 +15,8 @@ Los agentes de programación basados en IA suelen introducir vicios sutiles de c
 
 Estas reglas utilizan el motor de AST y alcance léxico de Oxlint para exigir disciplina de ingeniería estricta.
 
+> **Cohesión Lean (Modo Ponytail):** Estas reglas AST en TypeScript/JavaScript se complementan en el nivel de diseño y dependencias con la **Escalera de Decisión de 6 peldaños** y el catálogo de **11 primitivas nativas vs. dependencias** (`<dialog>`, `structuredClone`, `Object.groupBy`, `Intl`, `URLSearchParams`, `IntersectionObserver`) en [12-lean-engineering-ponytail.md](12-lean-engineering-ponytail.md), así como con los protocolos de revisión/auditoría en 6 dimensiones de [13-code-review-audit-debt.md](13-code-review-audit-debt.md). En proyectos TypeScript que ya cuentan con Zod, ArkType o Effect Schema instalado (peldaño 4), la validación de fronteras siempre utiliza el esquema existente en lugar de expresiones regulares manuales sueltas.
+
 ---
 
 ## 2. Catálogo de Reglas Genéricas de Código

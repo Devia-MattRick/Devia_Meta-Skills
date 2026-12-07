@@ -62,6 +62,7 @@ input[type="submit"], input[type="button"], input[type="reset"], input[type="ran
 ```
 
 ### 2. Trampa de Foco en Modales (R-32)
+> **Jerarquía Normativa (Nativo Primero):** Para todos los diálogos modales estándar, utiliza primero el elemento HTML nativo `<dialog>` con `dialog.showModal()` (el navegador gestiona nativamente el atrapamiento de foco, `::backdrop`, la tecla `Escape` y la capa superior *top-layer*; ver [12-lean-engineering-ponytail.md](12-lean-engineering-ponytail.md) §5.1). Reserva el helper manual `trapFocus()` a continuación únicamente como fallback para contenedores interactivos no-`<dialog>` (drawers laterales, menús móviles o popovers custom):
 ```js
 function trapFocus(modal, onClose) {
   const focusable = modal.querySelectorAll(

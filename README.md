@@ -10,10 +10,9 @@ Repositorio central de **Meta-Skills de Ingeniería Agéntica** de alto rendimie
 
 ## Skills Disponibles (`.agents/skills/`)
 
-- **`anti-slop-practices`**: Sistema de ingeniería Anti-Slop para desarrollo FullStack y agentes de código de IA (UI/Visual, TypeScript/JavaScript, microcopy, accesibilidad WCAG 2.2, rendimiento y Playwright).
+- **`anti-slop-practices`**: Sistema de ingeniería Anti-Slop para desarrollo FullStack y agentes de código de IA (UI/Visual, TypeScript/JavaScript Oxlint AST, ingeniería Lean y anti-sobreingeniería Modo Ponytail, revisión/auditoría de código y deuda técnica con `ponytail_debt.py`, microcopy, accesibilidad WCAG 2.2, rendimiento y Playwright).
 - **`antigravity-plugin-engineering`**: Protocolo procedimental de arquitectura, adopción, empaquetado, mitigación de fallos y ciclo de vida de Plugins para Google Antigravity.
 - **`humanizer-unslop`**: Orquestador bilingüe (EN/ES) de des-sintetización y humanización de texto generado por IA, fusionando patrones estructurales canónicos con múltiples modos de intensidad, variabilidad estilométrica y utilidades CLI en Python.
 - **`mcp-agentic-execution-core`**: Motor agéntico de ejecución unificada, optimización de tokens (Code Mode / QuickJS WASM / TOON), Two-Phase Commit (2PC), seguridad y gobernanza cross-agent.
-- **`ponytail-practices`**: Enfoque pragmático de ingeniería senior orientado a entregar el cambio más pequeño y completo que resuelve la tarea sin sobreingeniería.
 - **`truth-value-audit`**: Auditoría forense de veracidad, trazabilidad y consistencia empírica entre código, documentación y fuentes únicas de verdad (SSOT).
 - **`universal-reverse-engineer`**: Skill de ingeniería inversa, auditoría forense profunda y reconstrucción clean-room multi-formato (binarios nativos, JS/Electron, móviles, VMs, modelos de IA, tráfico y hardware).

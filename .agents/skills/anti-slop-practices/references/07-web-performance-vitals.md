@@ -65,7 +65,7 @@ Todos los Core Web Vitals se miden en el **percentil 75** de las visitas de usua
    }
    ```
 2. **Evitar Re-renderizados Pesados en Respuestas a Entradas:**
-   Aplica debounce en campos de búsqueda y gestiona actualizaciones masivas de interfaz mediante `React.startTransition`, Signals de Angular o Web Workers.
+   Aplica debounce en campos de búsqueda (prefiriendo la clausura nativa de 6 líneas con `setTimeout`/`clearTimeout` sobre `lodash.debounce`; ver [12-lean-engineering-ponytail.md](12-lean-engineering-ponytail.md) §5.2) y gestiona actualizaciones masivas de interfaz mediante `React.startTransition`, Signals de Angular o Web Workers.
 
 ---
 
@@ -88,7 +88,7 @@ Todos los Core Web Vitals se miden en el **percentil 75** de las visitas de usua
 ## 5. Regla Estricta de Reporte y Sospechas Estáticas por Stack
 
 ### Regla de No-Alucinación de Rendimiento
-> **El rendimiento jamás se califica como "sano" desde lectura estática de código.**
+> **El rendimiento jamás se califica como "sano" desde lectura estática de código.** *(Alineado con la Frontera de Honestidad en [12-lean-engineering-ponytail.md](12-lean-engineering-ponytail.md) §7.3: jamás inventes métricas de ahorro o rendimiento no medidas).*
 > Toda auditoría o reporte de entrega que no haya ejecutado un profiler real en compilación de producción/release debe incluir explícitamente la línea:
 > `Performance: Not profiled.` (junto con las sospechas estáticas encontradas, etiquetadas como *suspected*).
 > Si se perfiló realmente, indicar dispositivo/navegador, tipo de build y herramienta:

@@ -1,6 +1,6 @@
 ---
 name: anti-slop
-description: Sistema Definitivo de Ingeniería Anti-Slop para Desarrolladores FullStack y Agentes de Código de IA. Fusiona, unifica y reemplaza todos los repositorios anti-slop previos. Elimina patrones genéricos de IA en diseño de UI/Visual Web y Móvil Nativo/Cross-Platform (40 reglas, detector estático ui-detect.js de 33 reglas, Estándar de Artesanía C-1..C-5, Fórmula de Dirección en 5 Líneas, Pipeline de Rediseño en 9 Pasos, Quiet Chrome, Ley del Radio Anidado, Selectores de Vitalidad, Puerta de Entrega, memoria .anti-slop/chart.md y scoring 0-24), código y arquitectura TypeScript/JavaScript (18 reglas AST de Oxlint, no-widening, no-module-mocking, no reductores cuadráticos, reglas Effect, comentarios de seguridad), microcopy de interfaz (R-15 CTAs orientados a la acción, R-02 sin guiones largos en UI, sentence case y sin emojis en navbar; delegando la redacción extensa en humanizer-unslop), higiene de comentarios de código en codebase, accesibilidad WCAG 2.2, diseño adaptable, rendimiento Web Vitals y herramientas Playwright (snapshot y story video).
+description: Sistema Definitivo de Ingeniería Anti-Slop para Desarrolladores FullStack y Agentes de Código de IA. Fusiona, unifica y reemplaza todos los repositorios anti-slop previos y absorbe el modo Ponytail (Ingeniería Lean / senior dev perezoso). Elimina patrones genéricos de IA en diseño de UI/Visual Web y Móvil Nativo/Cross-Platform (40 reglas, detector estático ui-detect.js de 33 reglas, Estándar de Artesanía C-1..C-5, Fórmula de Dirección en 5 Líneas, Pipeline de Rediseño en 9 Pasos, Quiet Chrome, Ley del Radio Anidado, Selectores de Vitalidad, Puerta de Entrega, memoria .anti-slop/chart.md y scoring 0-24), código y arquitectura TypeScript/JavaScript (18 reglas AST de Oxlint, no-widening, no-module-mocking, no reductores cuadráticos, reglas Effect, comentarios de seguridad), ingeniería Lean y anti-sobreingeniería (Escalera de Decisión de 6 peldaños, primitivas nativas vs dependencias, niveles lite/full/ultra, revisión de código /ponytail review, auditoría de repositorio /ponytail audit, libro mayor de deuda técnica /ponytail debt con ponytail_debt.py y tablero empírico /ponytail gain), microcopy de interfaz (R-15 CTAs orientados a la acción, R-02 sin guiones largos en UI, sentence case y sin emojis en navbar; delegando la redacción extensa en humanizer-unslop), higiene de comentarios de código en codebase, accesibilidad WCAG 2.2, diseño adaptable, rendimiento Web Vitals y herramientas Playwright (snapshot y story video).
 user-invocable: true
 allowed-tools: Read Write Edit Glob Grep Bash
 ---
@@ -23,6 +23,7 @@ Los asistentes de programación basados en IA recurren habitualmente a patrones 
 4. **La Prueba del Horóscopo para Textos:** *"¿Podría cualquiera haber escrito esto, para cualquiera?"* Si la respuesta es sí, es slop.
 5. **Evidencia Estricta en AST para el Código:** Los tipos deben reflejar la realidad; nada de aserciones de tipos dobles (`as object as T`), nada de mockeo de módulos en lugar de costuras reales, y comentarios `// SAFETY:` obligatorios para las aserciones.
 6. **Cero Contratos Rotos:** Los botones muertos, los enlaces fantasma en barras de navegación, los estados de interfaz no manejados y las métricas de rendimiento no medidas son defectos, no entregables.
+7. **El Cambio Más Pequeño y Completo (Disciplina Lean / Ponytail):** El mejor código es el código que nunca se escribe. Resuelve el problema al 100% deteniéndote en el primer peldaño viable de la Escalera de Decisión (reutilización local y primitivas nativas sobre paquetes inflados), prueba toda lógica no trivial con riesgo y registra simplificaciones deliberadas con `// shortcut:` o `// atajo:`.
 
 ---
 
@@ -41,15 +42,18 @@ En la primera activación de anti-slop en cualquier sesión, resuelve el modo de
    > **¿Cómo deseas ejecutar anti-slop para esta tarea?**
    > 1. **DURING (Constructor Activo):** Aplica todas las reglas en tiempo real durante el diseño y la implementación bajo el **Pipeline de 9 Pasos Secuenciales**; concluye con el reporte obligatorio de la Puerta de Entrega en 4 Bloques.
    > 2. **AFTER / EDITOR (Remediación Directa):** Escanea los archivos existentes, realiza el triaje (`Heavy` / `Light` / `Healthy`), formula la **Dirección en 5 Líneas**, aplica reescrituras automáticas anti-slop en 9 pasos (UI, código, textos, comentarios), ejecuta verificación con **ojos frescos (subagente)** y presenta diffs antes/después con reducción del puntaje de Slop.
-   > 3. **AUDIT ONLY (Reporte de Diagnóstico y Follow-up):** Genera un registro numerado de hallazgos (`anti-slop/visits/<YYYY-MM-DD-HHmm>-<scope>.md`) con **scoring 0–24 en 6 dimensiones** y severidades (`Critical`, `Noticeable`, `Minor` máx. 8, `Ask first`) sin modificar archivos; permite `follow-up` para comparar visitas previas.
+   > 3. **AUDIT ONLY (Reporte de Diagnóstico y Follow-up):** Enrutamiento dual por dominio:
+   >    - **AUDIT UI:** Genera un registro numerado de hallazgos (`anti-slop/visits/<YYYY-MM-DD-HHmm>-<scope>.md`) con **scoring 0–24 en 6 dimensiones UX** y severidades (`Critical`, `Noticeable`, `Minor` máx. 8, `Ask first`) sin modificar archivos; permite `follow-up` para comparar visitas previas.
+   >    - **CODE REVIEW / CODE AUDIT (`/ponytail review` | `/ponytail audit`):** Inspección de ingeniería en **6 dimensiones de código** (`Bug`, `Riesgo`, `Escala/Concurrencia`, `Tests Faltantes`, `Velocidad`, `Lean`) con esquema de 4 partes y máximo 20 hallazgos. En auditorías FullStack se ejecutan ambos en secciones separadas.
    > 4. **SCAN (Detección Estática Rápida):** Ejecuta únicamente `node scripts/ui-detect.js <src> --json` (y/o `oxlint`) y tria los hallazgos reales en contexto sin capturas ni edición.
    > 5. **CHART (Memoria del Proyecto):** Crea o actualiza `.anti-slop/chart.md` (<1 página) con stack, plataformas, tareas principales, reglas de marca, excepciones aceptadas (`Accepted`) y zonas intocables (`Off limits`).
+   > 6. **LEAN / PONYTAIL (`lite` | `full` | `ultra` | `review` | `audit` | `debt` | `gain` | `help`):** Activa la ingeniería pragmática anti-sobreingeniería, revisión de PRs/diffs en 6 dimensiones de código, auditoría de repositorio completo (máx. 20 hallazgos) o escaneo de deuda técnica (`scripts/ponytail_debt.py`).
 
 ---
 
 ## 3. Directorio de Referencias Autoritativas
 
-Esta skill principal se apoya en 10 módulos de referencia completos en [references/](references/). Consúltalos y aplícalos según el dominio activo:
+Esta skill principal se apoya en 14 módulos de referencia completos en [references/](references/). Consúltalos y aplícalos según el dominio activo:
 
 | Dominio | Referencia Autoritativa | Cuándo Consultar |
 | :--- | :--- | :--- |
@@ -57,13 +61,16 @@ Esta skill principal se apoya en 10 módulos de referencia completos en [referen
 | **Artesanía Visual & Rediseño** | [10-visual-craft-unslopping.md](references/10-visual-craft-unslopping.md) | Al formular la Dirección en 5 Líneas, aplicar el Pipeline de 9 Pasos, rampas Quiet Chrome, radios anidados, prompts visuales y morphing story. |
 | **Código y Reglas Oxlint AST** | [02-code-architecture-oxlint.md](references/02-code-architecture-oxlint.md) | Al escribir TypeScript/JavaScript, tipar límites de datos, escribir reductores, diseñar costuras de prueba y arquitectura Effect. |
 | **Microcopy de UI & Delimitación SSOT** | [03-copywriting-prose-patterns.md](references/03-copywriting-prose-patterns.md) | Al redactar microcopy de botones, CTAs de acción (R-15), títulos de componentes y delegar prosa en humanizer-unslop. |
-| **Comentarios de Código** | [04-code-comment-hygiene.md](references/04-code-comment-hygiene.md) | Al limpiar comentarios en el código, retirar narraciones/banners de IA y preservar invariantes arquitectónicas y de seguridad. |
+| **Comentarios de Código** | [04-code-comment-hygiene.md](references/04-code-comment-hygiene.md) | Al limpiar comentarios en el código, retirar narraciones/banners de IA y preservar invariantes arquitectónicas, de seguridad y marcadores `shortcut:`/`atajo:`. |
 | **Accesibilidad (A11y)** | [05-accessibility-a11y-wcag.md](references/05-accessibility-a11y-wcag.md) | Al calcular ratios de contraste, navegación por teclado, trampas de foco, enlaces de salto, semántica ARIA y affordances. |
 | **Diseño Móvil y Reflujo** | [06-mobile-responsive-reflow.md](references/06-mobile-responsive-reflow.md) | Al estructurar adaptación responsive, tipografía fluida `clamp()`, viewport dinámico `dvh`, áreas táctiles de 44px y menús móviles. |
 | **Rendimiento y Web Vitals** | [07-web-performance-vitals.md](references/07-web-performance-vitals.md) | Al optimizar Core Web Vitals (LCP, INP, CLS), Speculation Rules API y eliminar desplazamientos de diseño. |
 | **Línea Base Web y Seguridad** | [08-web-baseline-security.md](references/08-web-baseline-security.md) | Al estructurar documentos HTML, HTTPS, CSP, integridad de subrecursos, sanitización DOM y protección de secretos. |
 | **Vendoring de Oxlint** | [09-oxlint-vendoring-migration.md](references/09-oxlint-vendoring-migration.md) | Al integrar el plugin AST anti-slop en proyectos, fijar dependencias y ejecutar actualizaciones con fusión de 3 vías. |
 | **Móvil Nativo & Cross-Platform** | [11-mobile-native-stacks.md](references/11-mobile-native-stacks.md) | Al auditar o construir apps SwiftUI, UIKit, Compose, React Native/Expo, Flutter, Ionic/Capacitor o NativeScript. |
+| **Ingeniería Lean & Ponytail** | [12-lean-engineering-ponytail.md](references/12-lean-engineering-ponytail.md) | Al aplicar la Escalera de Decisión (6 peldaños), primitivas nativas vs dependencias, niveles `lite/full/ultra`, ejemplos antes/después y Frontera de Honestidad. |
+| **Revisión, Auditoría y Deuda** | [13-code-review-audit-debt.md](references/13-code-review-audit-debt.md) | Al ejecutar `/ponytail review`, `/ponytail audit` (6 dimensiones de ingeniería) o `/ponytail debt` (`ponytail_debt.py`). |
+| **Contradicciones Pendientes** | [14-contradictions-pending-resolution.md](references/14-contradictions-pending-resolution.md) | Búfer de arbitraje (0 activas tras consolidar `CONTRA-AS-01`..`CONTRA-AS-06`); usar al detectar nuevas divergencias futuras. |
 
 ---
 
@@ -94,6 +101,12 @@ Las herramientas automatizadas se encuentran en [scripts/](scripts/) listas para
   ```bash
   node skills/anti-slop/scripts/story.mjs story.html story.mp4
   node skills/anti-slop/scripts/story.mjs story.html --play
+  ```
+- **`scripts/ponytail_debt.py`:** Escáner CLI autónomo en Python 3 estándar (0 dependencias) que rastrea marcadores `shortcut:`, `atajo:`, `ponytail:` (o `--marker` personalizado), analiza techos operativos y disparadores de actualización, alerta `sin-disparador` y exporta en texto, JSON o Markdown:
+  ```bash
+  python .agents/skills/anti-slop-practices/scripts/ponytail_debt.py
+  python .agents/skills/anti-slop-practices/scripts/ponytail_debt.py --out PONYTAIL-DEBT.md
+  python .agents/skills/anti-slop-practices/scripts/ponytail_debt.py --marker TODO --json
   ```
 
 ---
@@ -242,9 +255,27 @@ Gobernado por [references/04-code-comment-hygiene.md](references/04-code-comment
 
 ---
 
-## 10. La Puerta de Entrega Unificada (Obligatoria)
+## 10. Dominio 6: Ingeniería Lean, Revisión de Código y Deuda Técnica (Modo Ponytail)
 
-Antes de entregar cualquier tarea, ejecuta y emite el **Reporte de Puerta de Entrega en 4 Bloques** con evidencia demostrable:
+Gobernado por [references/12-lean-engineering-ponytail.md](references/12-lean-engineering-ponytail.md) y [references/13-code-review-audit-debt.md](references/13-code-review-audit-debt.md).
+
+- **La Escalera de Decisión (6 Peldaños):** Detente en el primero que resuelva el 100%: (1) ¿Hace falta que exista? (2) ¿Ya existe en este código base? (3) ¿Lo hace la librería estándar o plataforma (`<dialog>`, `structuredClone`, `Intl`, `URLSearchParams`, `IntersectionObserver`, `Object.groupBy`)? (4) ¿Existe una dependencia ya instalada? (5) ¿Puede ser una sola línea clara? (6) Mínimo absoluto de código que funcione.
+- **Reglas de Ejecución y Límites Innegociables:** Perezoso con la solución, nunca con el cambio (actualiza cada caller, test y fixture); eliminar supera a añadir; corrige bugs de raíz con `grep` de callers; prueba toda lógica no trivial con riesgo; propaga la directiva a subagentes; marca simplificaciones deliberadas con `// shortcut: <techo>, <disparador>` o `// atajo: <techo>, <disparador>`. Jamás recortes validación en límites de confianza, prevención de pérdida de datos, seguridad, accesibilidad básica ni calibraciones de hardware.
+- **Niveles Operativos (`PONYTAIL_DEFAULT_MODE`):** `lite` (construye y nombra alternativa más simple), `full` (por defecto: cambio mínimo completo + tests críticos + cierre de 1–2 líneas con omitido y riesgos), `ultra` (cuestiona el requerimiento antes de codificar), `off` (desactiva).
+- **Flujos Especializados:**
+  - **`/ponytail review`:** Revisión de diffs/PRs en 6 dimensiones (`Bug`, `Riesgo`, `Escala/Concurrencia`, `Tests Faltantes`, `Velocidad`, `Lean`) bajo la Regla del Caso Concreto, esquema de 4 partes y cierre `Veredicto / Lean / No comprobado`.
+  - **`/ponytail audit`:** Auditoría de solo lectura del repositorio completo (máximo 20 hallazgos priorizados en *Hay que arreglarlo*, *Conviene arreglarlo*, *Estaría bien*).
+  - **`/ponytail debt`:** Escaneo de atajos deliberados mediante `scripts/ponytail_debt.py`.
+  - **`/ponytail gain` y Frontera de Honestidad:** Muestra el benchmark medido (39 tareas × 5 ejecuciones, Opus 5.5: -53% código, -45% tokens, -26% costo, -41% tiempo, 98% tests en lógica crítica); prohíbe inventar ahorros por repositorio.
+  - **`/ponytail help`:** Tarjeta de referencia rápida de comandos y niveles.
+
+---
+
+## 11. La Puerta de Entrega Unificada y Enrutamiento de Cierre
+
+El formato de cierre se enruta automáticamente según el alcance de la entrega:
+- **Entregas de UI, Frontend o FullStack completos:** Emite obligatoriamente el **Reporte de Puerta de Entrega en 4 Bloques** con evidencia demostrable.
+- **Código puro, bugfixes quirúrgicos o modo Ponytail explícito:** Emite el **cierre compacto de 1–2 líneas** (`Qué se omitió o no se comprobó` + `Riesgos que el usuario debe conocer`) o el cierre `Veredicto / Lean / No comprobado` en revisiones/auditorías de código.
 
 ```markdown
 ### Reporte de Puerta de Entrega Anti-Slop
@@ -297,6 +328,7 @@ Antes de entregar cualquier tarea, ejecuta y emite el **Reporte de Puerta de Ent
 - Reglas AST Aplicadas vía Oxlint: PASS (no-array-filter-map, no-reduce-accumulator-copy, no-known-value-widening)
 - Comentarios de Seguridad en Aserciones: PASS (Aserciones no constantes cuentan con comentarios // SAFETY:)
 - Microcopy de UI Verificado: PASS (Acciones concretas R-15, sin guiones largos R-02, sentence case, sin emojis en navbar)
-- Higiene de Comentarios de Código Verificada: PASS (Cero narraciones de IA; invariantes arquitectónicas y de seguridad preservadas)
+- Higiene de Comentarios de Código Verificada: PASS (Cero narraciones de IA; invariantes arquitectónicas, de seguridad y marcadores shortcut:/atajo: preservados)
+- Ingeniería Lean y Deuda Técnica (Modo Ponytail): PASS (Escalera de Decisión aplicada; primitivas nativas priorizadas; lógica de riesgo probada; atajos registrados vía shortcut:/atajo:)
 - Prosa General y Documentación Extensa: PASS (Conforme a humanizer-unslop; Prueba del Horóscopo superada, Slop Score ≤ 5)
 ```

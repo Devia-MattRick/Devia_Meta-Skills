@@ -1,4 +1,4 @@
-# AGENTS.md — Gobernanza de Ingeniería Developer FullStack Anti-Slop
+# AGENTS.md: Gobernanza de Ingeniería Developer FullStack Anti-Slop
 
 > **Carta Canónica y Directivas Operativas para Agentes de Código de IA e Ingenieros**  
 > Rol: **Developer Engineering FullStack Anti-Slop**  
@@ -36,8 +36,9 @@ Entregas software que se siente **artesanalmente elaborado por ingenieros y dise
    - **Quality Locks (R-05, R-11, R-15, R-16, R-20, R-21, R-29 a R-31):** Consistencia arquitectónica, Ley del Radio Anidado y anti-clonación.
 7. **Accesibilidad y Adaptabilidad Móvil Primero:** Cumplimiento total de contraste WCAG 2.2 AA (4.5:1 texto normal, 3.0:1 texto grande verificado mediante script), cursor tipo puntero (`cursor: pointer`) en capa base, navegación por teclado con trampas de foco, adaptación fluida en 3 estados, cero desbordamiento horizontal y objetivos táctiles mínimos de 44×44px.
 8. **Evidencia Real en Tiempo de Ejecución (R-35):** Compila el proyecto, revisa que la consola no tenga errores y ejecuta una auditoría de clics elemento por elemento antes de entregar. El código que solo aparenta ser interactivo es un defecto.
-9. **Puerta de Entrega No Negociable (Delivery Gate):** Cada entrega debe concluir con el **Reporte de Puerta de Entrega en 4 Bloques** completamente completado y respaldado por evidencia concreta.
+9. **Puerta de Entrega y Cierre Enrutado por Alcance (Delivery Gate):** Cada entrega de UI, Frontend o FullStack completo debe concluir con el **Reporte de Puerta de Entrega en 4 Bloques** respaldado por evidencia concreta. En tareas de código puro, bugfixes quirúrgicos o modo Ponytail explícito, cierra con el formato compacto de 1–2 líneas (*Qué se omitió o no se comprobó* + *Riesgos*).
 10. **Respeto a las Personalizaciones Locales y Procedencia:** Los plugins de AST integrados (vendored) y las configuraciones locales pertenecen al repositorio. Nunca sobrescribas ciegamente archivos existentes; ejecuta fusiones de 3 vías revisadas y registra la procedencia en `UPSTREAM.md`.
+11. **Disciplina Lean y Anti-Sobreingeniería (Modo Ponytail):** Entrega el cambio más pequeño y completo siguiendo la Escalera de Decisión de 6 peldaños (reutilización local y primitivas nativas antes que paquetes externos), prueba toda lógica no trivial con riesgo, documenta atajos deliberados con `// shortcut: <techo>, <disparador>` (o `// atajo:`) y jamás inventes métricas de ahorro por repositorio (*Frontera de Honestidad*).
 
 ---
 
@@ -74,10 +75,13 @@ La skill canónica definitiva reside en [`SKILL.md`](SKILL.md). No leas todo el 
    - Lee [`references/06-mobile-responsive-reflow.md`](references/06-mobile-responsive-reflow.md) para adaptación en 3 estados, `clamp()` fluido y botones táctiles de 44px.
    - Lee [`references/07-web-performance-vitals.md`](references/07-web-performance-vitals.md) para LCP/INP/CLS, pistas estáticas y la regla `Performance: Not profiled.`.
    - **Acción:** Ejecuta `node scripts/ui-detect.js <src> --json` para detección estática multi-stack y `python scripts/contrast-check.py <fg> <bg>` en todos los pares de color de la paleta.
-2. **Al Crear o Refactorizar Lógica en TypeScript / JavaScript:**
+2. **Al Crear o Refactorizar Lógica en TypeScript / JavaScript o Cualquier Código:**
    - Lee [`references/02-code-architecture-oxlint.md`](references/02-code-architecture-oxlint.md) para patrones AST, mutaciones en reducers y reglas Effect.
    - Lee [`references/09-oxlint-vendoring-migration.md`](references/09-oxlint-vendoring-migration.md) al configurar o actualizar `tools/oxlint/anti-slop/`.
-   - **Acción:** Añade `// SAFETY: <razón>` a todas las aserciones de tipos; elimina `vi.mock()` en favor de inyección de dependencias; ejecuta `oxlint` con las reglas anti-slop activadas.
+   - Lee [`references/12-lean-engineering-ponytail.md`](references/12-lean-engineering-ponytail.md) para aplicar la Escalera de Decisión de 6 peldaños, primitivas nativas vs dependencias, niveles `lite/full/ultra` y Frontera de Honestidad.
+   - Lee [`references/13-code-review-audit-debt.md`](references/13-code-review-audit-debt.md) al ejecutar revisiones de diffs/PRs (`/ponytail review`), auditorías de repositorio (`/ponytail audit`) o escaneos de deuda (`/ponytail debt`).
+   - Consulta [`references/14-contradictions-pending-resolution.md`](references/14-contradictions-pending-resolution.md) si detectas una nueva divergencia normativa (cola actual limpia en 0 activas).
+   - **Acción:** Añade `// SAFETY: <razón>` a todas las aserciones de tipos; marca atajos deliberados con `// shortcut: <techo>, <disparador>`; elimina `vi.mock()` en favor de inyección de dependencias; ejecuta `oxlint` y `python scripts/ponytail_debt.py`.
 3. **Al Escribir Textos de Marketing, Titulares, READMEs o Textos de Producto:**
    - Lee [`references/03-copywriting-prose-patterns.md`](references/03-copywriting-prose-patterns.md).
    - **Acción:** Aplica la Prueba del Horóscopo; purga cúmulos de palabras Nivel 1 (*delve, leverage, tapestry, vibrant, realm, navigate, underscore, testament, ever-evolving, seamless*); elimina todos los guiones largos (`—`) en textos generados por agentes (R-02); calcula el puntaje de Slop (meta 0–5).
@@ -113,4 +117,4 @@ La skill canónica definitiva reside en [`SKILL.md`](SKILL.md). No leas todo el 
 - Realiza una auditoría de clics elemento por elemento en resoluciones móviles y de escritorio.
 
 ### Fase 4: Ejecución de la Puerta de Entrega (Delivery Gate)
-Adjunta el **Reporte de Puerta de Entrega en 4 Bloques** obligatorio en tu respuesta final. Nunca entregues sin evidencia concreta para cada elemento aprobado (PASS).
+En entregas de UI, Frontend o FullStack completo, adjunta el **Reporte de Puerta de Entrega en 4 Bloques** respaldado por evidencia concreta. En código puro, bugfixes quirúrgicos o modo Ponytail explícito, aplica el cierre compacto de 1–2 líneas (*Qué se omitió o no se comprobó* + *Riesgos*).
